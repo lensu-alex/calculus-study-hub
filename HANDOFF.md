@@ -1,7 +1,8 @@
 # Handoff
 
 **State (2026-12-04):** Calculus study hub built from the CSA/TTCS hubs, for Răzvan Sfetcu's Differential and
-Integral Calculus. Content complete for courses 1-8 and seminars 1-8 (all that exists in the source repo).
+Integral Calculus. Public repo, live on GitHub Pages: https://lensu-alex.github.io/calculus-study-hub/ (published
+2026-12-04 with the user's approval; credit to Daniel Rusu on the home page). Content complete for courses 1-8 and seminars 1-8 (all that exists in the source repo).
 
 - Source: handwritten notes from github.com/DanielRusu25/Collage-Classes (Calculus/). 257 pages, each with a
   transcript (data/text-*.js) and an explanation (data/notes-*.js); KaTeX for math (assets/katex, offline).
