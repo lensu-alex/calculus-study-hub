@@ -23,7 +23,7 @@ c3: [
 ],
 c4: [
   { q: "Which inclusion always holds?", o: ["$A' \\subseteq \\overline{A}$", "$\\overline{A} \\subseteq A'$", "$A' \\subseteq A$", "$A \\subseteq A'$"], e: "Every accumulation point is adherent. $A' \\subseteq A$ fails: e.g. $(0,1)' = [0,1]$.", p: 1 },
-  { q: "Which formula is correct?", o: ["$\\overline{A} = A \\cup A'$", "$\\overline{A} = A \\cap A'$", "$\\overline{A} = A'$", "$\\overline{A} = \\mathring{A} \\cup A'$ only for open $A$"], e: "Property 2 of the derived set: $\\overline{A} = A \\cup A'$.", p: 2 },
+  { q: "Which formula is correct?", o: ["$\\overline{A} = A \\cup A'$", "$\\overline{A} = A \\cap A'$", "$\\overline{A} = A'$", "$\\overline{A} = \\mathring{A}$"], e: "Property 2 of the derived set: $\\overline{A} = A \\cup A'$.", p: 2 },
   { q: "For $A = \\{\\frac{1}{n} \\mid n \\in \\mathbb{N}^{\\ast}\\}$ in $\\mathbb{R}$, what is $A'$?", o: ["$\\{0\\}$", "$A$", "$A \\cup \\{0\\}$", "$\\emptyset$"], e: "Only $0$ is approached by other points of $A$. Each $\\frac{1}{n}$ is isolated.", p: 2 },
   { q: "Which is NOT one of the axioms of a metric?", o: ["$d(x,y) \\leq 1$ for all $x,y$", "$d(x,y) = d(y,x)$", "$d(x,y) = 0 \\iff x = y$", "$d(x,z) \\leq d(x,y) + d(y,z)$"], e: "Metrics can take any non-negative value. The other three are axioms (plus $d \\geq 0$).", p: 3 },
   { q: "In the discrete metric, what is $d(3,7)$?", o: ["$1$", "$4$", "$0$", "$\\frac{1}{4}$"], e: "Distinct points are at distance $1$.", p: 4 },
