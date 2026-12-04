@@ -1,0 +1,181 @@
+{
+ "source": "https://github.com/DanielRusu25/Collage-Classes/blob/main/Calculus/",
+ "docs": [
+  {
+   "id": "c1",
+   "pdf": "Course 1.pdf",
+   "src": "Courses/Course 1.pdf",
+   "kind": "lecture",
+   "n": 1,
+   "label": "Course 1",
+   "title": "Course 1",
+   "blurb": "",
+   "topics": []
+  },
+  {
+   "id": "c2",
+   "pdf": "Course 2.pdf",
+   "src": "Courses/Course 2.pdf",
+   "kind": "lecture",
+   "n": 2,
+   "label": "Course 2",
+   "title": "Course 2",
+   "blurb": "",
+   "topics": []
+  },
+  {
+   "id": "c3",
+   "pdf": "Course 3.pdf",
+   "src": "Courses/Course 3.pdf",
+   "kind": "lecture",
+   "n": 3,
+   "label": "Course 3",
+   "title": "Course 3",
+   "blurb": "",
+   "topics": []
+  },
+  {
+   "id": "c4",
+   "pdf": "Course 4.pdf",
+   "src": "Courses/Course 4.pdf",
+   "kind": "lecture",
+   "n": 4,
+   "label": "Course 4",
+   "title": "Course 4",
+   "blurb": "",
+   "topics": []
+  },
+  {
+   "id": "c5",
+   "pdf": "Course 5.pdf",
+   "src": "Courses/Course 5.pdf",
+   "kind": "lecture",
+   "n": 5,
+   "label": "Course 5",
+   "title": "Course 5",
+   "blurb": "",
+   "topics": []
+  },
+  {
+   "id": "c6",
+   "pdf": "Course 6.pdf",
+   "src": "Courses/Course 6.pdf",
+   "kind": "lecture",
+   "n": 6,
+   "label": "Course 6",
+   "title": "Course 6",
+   "blurb": "",
+   "topics": []
+  },
+  {
+   "id": "c7",
+   "pdf": "Course 7.pdf",
+   "src": "Courses/Course 7.pdf",
+   "kind": "lecture",
+   "n": 7,
+   "label": "Course 7",
+   "title": "Course 7",
+   "blurb": "",
+   "topics": []
+  },
+  {
+   "id": "c8",
+   "pdf": "Course 8.pdf",
+   "src": "Courses/Course 8.pdf",
+   "kind": "lecture",
+   "n": 8,
+   "label": "Course 8",
+   "title": "Course 8",
+   "blurb": "",
+   "topics": []
+  },
+  {
+   "id": "s1",
+   "pdf": "Seminar 1.pdf",
+   "src": "Seminars/Seminar 1.pdf",
+   "kind": "seminar",
+   "n": 1,
+   "label": "Seminar 1",
+   "title": "Seminar 1",
+   "blurb": "",
+   "topics": []
+  },
+  {
+   "id": "s2",
+   "pdf": "Seminar 2.pdf",
+   "src": "Seminars/Seminar 2.pdf",
+   "kind": "seminar",
+   "n": 2,
+   "label": "Seminar 2",
+   "title": "Seminar 2",
+   "blurb": "",
+   "topics": []
+  },
+  {
+   "id": "s3",
+   "pdf": "Seminar 3.pdf",
+   "src": "Seminars/Seminar 3.pdf",
+   "kind": "seminar",
+   "n": 3,
+   "label": "Seminar 3",
+   "title": "Seminar 3",
+   "blurb": "",
+   "topics": []
+  },
+  {
+   "id": "s4",
+   "pdf": "Seminar 4.pdf",
+   "src": "Seminars/Seminar 4.pdf",
+   "kind": "seminar",
+   "n": 4,
+   "label": "Seminar 4",
+   "title": "Seminar 4",
+   "blurb": "",
+   "topics": []
+  },
+  {
+   "id": "s5",
+   "pdf": "Seminar 5.pdf",
+   "src": "Seminars/Seminar 5.pdf",
+   "kind": "seminar",
+   "n": 5,
+   "label": "Seminar 5",
+   "title": "Seminar 5",
+   "blurb": "",
+   "topics": []
+  },
+  {
+   "id": "s6",
+   "pdf": "Seminar 6.pdf",
+   "src": "Seminars/Seminar 6.pdf",
+   "kind": "seminar",
+   "n": 6,
+   "label": "Seminar 6",
+   "title": "Seminar 6",
+   "blurb": "",
+   "topics": []
+  },
+  {
+   "id": "s7",
+   "pdf": "Seminar 7.pdf",
+   "src": "Seminars/Seminar 7.pdf",
+   "kind": "seminar",
+   "n": 7,
+   "label": "Seminar 7",
+   "title": "Seminar 7",
+   "blurb": "",
+   "topics": []
+  },
+  {
+   "id": "s8",
+   "pdf": "Seminar 8.pdf",
+   "src": "Seminars/Seminar 8.pdf",
+   "kind": "seminar",
+   "n": 8,
+   "label": "Seminar 8",
+   "title": "Seminar 8",
+   "blurb": "",
+   "topics": []
+  }
+ ]
+}

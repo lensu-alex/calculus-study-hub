@@ -1,0 +1,247 @@
+{
+ "id": "test05",
+ "title": "Practice test 5",
+ "kind": "practice",
+ "focus": "Final-style, all chapters: convergence of function sequences and the M-test with the proof that differentiable implies continuous, ratio-type limits and series, Leibniz, a set mixing rationals and an interval, Taylor polynomials, the sup test, set of convergence of a power series.",
+ "minutes": 120,
+ "total": 100,
+ "subjects": [
+  {
+   "n": 1,
+   "title": "Theory: convergence of functions, differentiability",
+   "points": 20,
+   "parts": [
+    {
+     "id": "1a",
+     "points": 6,
+     "q": "Let $A \\neq \\emptyset$, $f_n, f : A \\to \\mathbb{R}$. Define: $(f_n)_n$ converges pointwise to $f$; $(f_n)_n$ converges uniformly to $f$. State the sup criterion for uniform convergence.",
+     "answer": "Pointwise: $\\forall x \\in A$, $\\lim_{n\\to\\infty} f_n(x) = f(x)$, i.e. $\\forall x \\in A$, $\\forall \\varepsilon > 0$, $\\exists n_{\\varepsilon,x}$ such that $\\forall n \\geq n_{\\varepsilon,x}$, $|f_n(x) - f(x)| < \\varepsilon$.\nUniform: $\\forall \\varepsilon > 0$, $\\exists n_\\varepsilon$ (not depending on $x$) such that $\\forall n \\geq n_\\varepsilon$, $\\forall x \\in A$, $|f_n(x) - f(x)| < \\varepsilon$.\nSup criterion: $f_n \\xrightarrow{u} f \\iff \\lim_{n\\to\\infty} \\sup_{x\\in A} |f_n(x) - f(x)| = 0$.",
+     "rubric": [
+      "2p: pointwise definition",
+      "2p: uniform definition ($n_\\varepsilon$ independent of $x$)",
+      "2p: sup criterion"
+     ],
+     "refs": [
+      "c6 p17",
+      "c6 p18",
+      "c6 p19",
+      "c7 p2"
+     ]
+    },
+    {
+     "id": "1b",
+     "points": 4,
+     "q": "State the Weierstrass criterion (M-test) for series of functions.",
+     "answer": "Let $A \\neq \\emptyset$, $f_n : A \\to \\mathbb{R}$ and $(a_n)_n \\subseteq \\mathbb{R}$ such that $|f_n(x)| \\leq a_n$ for all $n$ and all $x \\in A$, and $\\sum a_n$ converges. Then $\\sum f_n$ converges absolutely and uniformly on $A$.",
+     "rubric": [
+      "2p: hypotheses (bound by $a_n$ for all $x$, $\\sum a_n$ convergent)",
+      "2p: conclusion (absolutely and uniformly convergent)"
+     ],
+     "refs": [
+      "c7 p12"
+     ]
+    },
+    {
+     "id": "1c",
+     "points": 10,
+     "q": "Let $\\emptyset \\neq A \\subset \\mathbb{R}$, $a \\in A \\cap A'$ and $f : A \\to \\mathbb{R}$ differentiable at $a$. Prove that $f$ is continuous at $a$.",
+     "answer": "For $x \\in A \\setminus \\{a\\}$: $f(x) - f(a) = \\frac{f(x) - f(a)}{x - a} \\cdot (x - a)$.\nAs $x \\to a$: $\\frac{f(x)-f(a)}{x-a} \\to f'(a) \\in \\mathbb{R}$ (finite, since $f$ is differentiable) and $x - a \\to 0$.\nSo $\\lim_{x\\to a} (f(x) - f(a)) = f'(a) \\cdot 0 = 0$, i.e. $\\lim_{x\\to a} f(x) = f(a)$.\nSince $a \\in A \\cap A'$, this means $f$ is continuous at $a$.",
+     "rubric": [
+      "4p: writes $f(x) - f(a)$ as the difference quotient times $(x-a)$",
+      "3p: uses that $f'(a)$ is finite and $x - a \\to 0$",
+      "3p: concludes $\\lim_{x \\to a} f(x) = f(a)$, so continuous"
+     ],
+     "refs": [
+      "c5 p20",
+      "c5 p17"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "title": "Sequences and series",
+   "points": 20,
+   "parts": [
+    {
+     "id": "2a",
+     "points": 6,
+     "q": "Compute $\\lim_{n\\to\\infty} \\frac{\\sqrt[n]{n!}}{n}$.",
+     "answer": "$\\frac{\\sqrt[n]{n!}}{n} = \\sqrt[n]{x_n}$ with $x_n = \\frac{n!}{n^n}$.\n$\\frac{x_{n+1}}{x_n} = \\left(\\frac{n}{n+1}\\right)^n = \\frac{1}{(1+\\frac{1}{n})^n} \\to \\frac{1}{e}$.\nRatio implies root: $\\sqrt[n]{x_n} \\to \\frac{1}{e}$. Result $\\frac{1}{e}$.",
+     "rubric": [
+      "2p: rewrites as $\\sqrt[n]{n!/n^n}$",
+      "2p: ratio limit $\\frac{1}{e}$",
+      "2p: ratio implies root, result $\\frac{1}{e}$"
+     ],
+     "refs": [
+      "s1 p6"
+     ]
+    },
+    {
+     "id": "2b",
+     "points": 6,
+     "q": "Study the convergence of $\\sum_{n=1}^{\\infty} \\frac{2^n\\, n!}{n^n}$.",
+     "answer": "Ratio criterion: $\\frac{x_{n+1}}{x_n} = \\frac{2^{n+1}(n+1)!}{(n+1)^{n+1}} \\cdot \\frac{n^n}{2^n n!} = 2\\left(\\frac{n}{n+1}\\right)^n \\to \\frac{2}{e}$.\n$\\frac{2}{e} < 1$ ($e \\approx 2.718$), so the series converges.",
+     "rubric": [
+      "3p: ratio simplified, limit $\\frac{2}{e}$",
+      "3p: $\\frac{2}{e} < 1$, convergent"
+     ],
+     "refs": [
+      "c2 p10",
+      "s3 p3"
+     ]
+    },
+    {
+     "id": "2c",
+     "points": 8,
+     "q": "Study the convergence and the absolute convergence of $\\sum_{n=1}^{\\infty} (-1)^n \\frac{\\ln n}{n}$.",
+     "answer": "Let $a_n = \\frac{\\ln n}{n} \\geq 0$. For $g(x) = \\frac{\\ln x}{x}$, $g'(x) = \\frac{1 - \\ln x}{x^2} < 0$ for $x > e$, so $(a_n)_{n \\geq 3}$ is decreasing; $\\lim a_n = 0$ (L'Hospital: $\\frac{1/x}{1} \\to 0$).\nLeibniz (from $n = 3$; finitely many terms do not change the nature): the series converges.\nAbsolute: for $n \\geq 3$, $\\frac{\\ln n}{n} \\geq \\frac{1}{n}$ and $\\sum \\frac{1}{n}$ diverges, so $\\sum \\frac{\\ln n}{n}$ diverges.\nConclusion: convergent, not absolutely convergent.",
+     "rubric": [
+      "3p: $a_n$ decreasing from $n = 3$ and tends to 0",
+      "2p: Leibniz gives convergence",
+      "2p: comparison with the harmonic series for the absolute values",
+      "1p: conclusion (semi-convergent)"
+     ],
+     "refs": [
+      "c2 p15",
+      "c2 p12",
+      "c6 p4",
+      "s4 p11"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "title": "Topological analysis",
+   "points": 16,
+   "parts": [
+    {
+     "id": "3a",
+     "points": 16,
+     "q": "Let $A = (\\mathbb{Q} \\cap [0,1]) \\cup (2,3) \\subset \\mathbb{R}$. Find $\\mathring{A}$, $\\overline{A}$, $A'$, $\\operatorname{Fr}(A)$, $\\operatorname{Iso}(A)$.",
+     "answer": "Every interval contains both rationals and irrationals.\nInterior: $(2,3)$ is open and contained in $A$. A point of $\\mathbb{Q} \\cap [0,1]$ is not interior: every interval around it contains irrationals, which are not in $A$. $\\mathring{A} = (2,3)$.\nDerived set: every $x \\in [0,1]$ is a limit of rationals in $[0,1]$ different from $x$; every $x \\in [2,3]$ is a limit of points of $(2,3)$ different from $x$; other points have a neighbourhood missing $A$. $A' = [0,1] \\cup [2,3]$.\nClosure: $\\overline{A} = A \\cup A' = [0,1] \\cup [2,3]$.\nBoundary: $\\operatorname{Fr}(A) = \\overline{A} \\setminus \\mathring{A} = [0,1] \\cup \\{2, 3\\}$.\nIsolated points: $\\operatorname{Iso}(A) = \\overline{A} \\setminus A' = \\emptyset$.",
+     "rubric": [
+      "4p: interior $(2,3)$ (rationals have no interior points)",
+      "4p: $A' = [0,1] \\cup [2,3]$",
+      "3p: closure $[0,1] \\cup [2,3]$",
+      "3p: boundary $[0,1] \\cup \\{2,3\\}$",
+      "2p: no isolated points"
+     ],
+     "refs": [
+      "c4 p15",
+      "c4 p16",
+      "c4 p17",
+      "c4 p12",
+      "s6 p1"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "title": "Taylor polynomials",
+   "points": 16,
+   "parts": [
+    {
+     "id": "4a",
+     "points": 8,
+     "q": "Find the Taylor polynomial $T_3$ of $f(x) = \\operatorname{arctg} x$ at $0$ and use it to compute $\\lim_{x\\to 0} \\frac{\\operatorname{arctg} x - x}{x^3}$.",
+     "answer": "$f'(x) = \\frac{1}{1+x^2}$, $f''(x) = -\\frac{2x}{(1+x^2)^2}$, $f'''(x) = \\frac{6x^2 - 2}{(1+x^2)^3}$.\n$f(0) = 0$, $f'(0) = 1$, $f''(0) = 0$, $f'''(0) = -2$, so $T_3(x) = x - \\frac{2}{3!}x^3 = x - \\frac{x^3}{3}$.\nThen $\\operatorname{arctg} x - x = -\\frac{x^3}{3} + R_3(x)$ with $\\frac{R_3(x)}{x^3} \\to 0$, so the limit is $-\\frac{1}{3}$ (L'Hospital confirms: $\\frac{\\frac{1}{1+x^2} - 1}{3x^2} = -\\frac{1}{3(1+x^2)} \\to -\\frac{1}{3}$).",
+     "rubric": [
+      "3p: derivatives at 0",
+      "2p: $T_3(x) = x - \\frac{x^3}{3}$",
+      "3p: limit $-\\frac{1}{3}$"
+     ],
+     "refs": [
+      "c6 p10",
+      "c6 p11",
+      "c8 p7"
+     ]
+    },
+    {
+     "id": "4b",
+     "points": 8,
+     "q": "Find the Taylor polynomial $T_3$ of $g(x) = e^x \\sin x$ at $0$.",
+     "answer": "$g'(x) = e^x(\\sin x + \\cos x)$, $g''(x) = 2e^x \\cos x$, $g'''(x) = 2e^x(\\cos x - \\sin x)$.\n$g(0) = 0$, $g'(0) = 1$, $g''(0) = 2$, $g'''(0) = 2$.\n$T_3(x) = x + \\frac{2}{2!}x^2 + \\frac{2}{3!}x^3 = x + x^2 + \\frac{x^3}{3}$.",
+     "rubric": [
+      "4p: derivatives up to order 3 and values at 0",
+      "4p: $T_3(x) = x + x^2 + \\frac{x^3}{3}$"
+     ],
+     "refs": [
+      "c6 p10",
+      "c6 p11",
+      "c6 p9"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "title": "Uniform convergence",
+   "points": 16,
+   "parts": [
+    {
+     "id": "5a",
+     "points": 8,
+     "q": "Let $f_n : [0,1] \\to \\mathbb{R}$, $f_n(x) = \\frac{nx}{1 + n^2x^2}$. Find the pointwise limit and show that the convergence is not uniform on $[0,1]$.",
+     "answer": "Pointwise: $f_n(0) = 0$; for $x > 0$, $f_n(x) = \\frac{nx}{1+n^2x^2} \\to 0$ (degree 1 over degree 2 in $n$). So $f = 0$.\nSup: $f_n'(x) = \\frac{n(1 - n^2x^2)}{(1+n^2x^2)^2}$, zero at $x = \\frac{1}{n} \\in [0,1]$; $f_n$ increases on $[0, \\frac{1}{n}]$ and decreases after, so $\\sup_{[0,1]} |f_n - f| = f_n(\\frac{1}{n}) = \\frac{1}{2}$.\n$\\frac{1}{2} \\not\\to 0$, so $(f_n)$ does not converge uniformly on $[0,1]$.",
+     "rubric": [
+      "2p: pointwise limit $f = 0$",
+      "4p: maximum at $x = \\frac{1}{n}$, sup $= \\frac{1}{2}$",
+      "2p: not uniform"
+     ],
+     "refs": [
+      "c7 p3",
+      "c7 p5",
+      "c7 p6",
+      "s8 p1",
+      "s8 p2"
+     ]
+    },
+    {
+     "id": "5b",
+     "points": 8,
+     "q": "Same $f_n$ as in 5a, but on $[1,2]$. Is the convergence uniform on $[1,2]$?",
+     "answer": "On $[1,2]$ we have $x \\geq 1 \\geq \\frac{1}{n}$, so $f_n$ is decreasing there (from the sign of $f_n'$).\n$\\sup_{x\\in[1,2]} |f_n(x) - 0| = f_n(1) = \\frac{n}{1+n^2} \\to 0$.\nSo $f_n \\xrightarrow{u} 0$ on $[1,2]$: yes, uniform.",
+     "rubric": [
+      "3p: monotonicity on $[1,2]$",
+      "3p: sup $= \\frac{n}{1+n^2} \\to 0$",
+      "2p: uniform convergence"
+     ],
+     "refs": [
+      "s8 p3",
+      "c7 p2"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "title": "Power series",
+   "points": 12,
+   "parts": [
+    {
+     "id": "6a",
+     "points": 12,
+     "q": "Find the radius of convergence and the set of convergence of $\\sum_{n=1}^{\\infty} \\frac{x^n}{n \\cdot 3^n}$.",
+     "answer": "$a_n = \\frac{1}{n 3^n}$, $\\frac{|a_{n+1}|}{|a_n|} = \\frac{n}{3(n+1)} \\to \\frac{1}{3}$, so $R = 3$.\nBy Abel's first theorem the series converges (absolutely) on $(-3,3)$ and diverges for $|x| > 3$.\n$x = 3$: $\\sum \\frac{1}{n}$, harmonic, divergent.\n$x = -3$: $\\sum \\frac{(-1)^n}{n}$, convergent by Leibniz.\nSet of convergence: $M = [-3, 3)$.",
+     "rubric": [
+      "4p: $R = 3$",
+      "2p: convergence on $(-3,3)$, divergence outside $[-3,3]$",
+      "2p: $x = 3$ divergent",
+      "2p: $x = -3$ convergent (Leibniz)",
+      "2p: $M = [-3,3)$"
+     ],
+     "refs": [
+      "c7 p15",
+      "c7 p17",
+      "c7 p18",
+      "c7 p20",
+      "c7 p21"
+     ]
+    }
+   ]
+  }
+ ]
+}

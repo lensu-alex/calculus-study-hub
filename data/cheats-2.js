@@ -1,0 +1,27 @@
+// Formula sheet rows for courses 3 and 4 (writer 2): [what, meaning, docId, page, kind].
+window.HUB_CMDS = (window.HUB_CMDS || []).concat([
+  ["Topology $\\tau$", "$\\emptyset, X \\in \\tau$; finite intersections and arbitrary unions of members stay in $\\tau$.", "c3", 1, "d"],
+  ["Open / closed set", "Open: $D \\in \\tau$. Closed: $X \\setminus F \\in \\tau$. A set can be both or neither.", "c3", 4, "d"],
+  ["Compact set", "Every open cover $K \\subseteq \\bigcup_{i \\in I} D_i$ has a finite subcover $K \\subseteq \\bigcup_{i \\in J} D_i$, $J$ finite.", "c3", 4, "d"],
+  ["Neighbourhood $V \\in \\mathcal{V}_x$", "$\\exists D \\in \\tau$ with $x \\in D \\subseteq V$.", "c3", 4, "d"],
+  ["Interior / adherent point", "Interior: $A \\in \\mathcal{V}_x$. Adherent: every $V \\in \\mathcal{V}_x$ meets $A$.", "c3", 5, "d"],
+  ["Accumulation / boundary / isolated point", "Accumulation: every $V \\in \\mathcal{V}_x$ meets $A \\setminus \\{x\\}$. Boundary: adherent, not interior. Isolated: adherent, not accumulation.", "c3", 6, "d"],
+  ["$\\lim x_n \\overset{\\tau}{=} l$", "$\\forall V \\in \\mathcal{V}_l,\\ \\exists n_V,\\ \\forall n \\geq n_V:\\ x_n \\in V$.", "c3", 8, "d"],
+  ["Hausdorff space", "Distinct points have disjoint neighbourhoods; then limits are unique.", "c3", 10, "t"],
+  ["$\\mathring{A} = \\bigcup_{D \\in \\tau,\\ D \\subseteq A} D$", "Largest open subset of $A$. $A$ open $\\iff A = \\mathring{A}$.", "c3", 11, "t"],
+  ["$(A \\cap B)^\\circ = \\mathring{A} \\cap \\mathring{B}$", "But only $\\mathring{A} \\cup \\mathring{B} \\subseteq (A \\cup B)^\\circ$.", "c3", 13, "t"],
+  ["$\\overline{A} = \\bigcap_{F \\text{ closed},\\ F \\supseteq A} F$", "Smallest closed set containing $A$. $A$ closed $\\iff A = \\overline{A}$.", "c3", 14, "t"],
+  ["$\\overline{A \\cup B} = \\overline{A} \\cup \\overline{B}$", "But only $\\overline{A \\cap B} \\subseteq \\overline{A} \\cap \\overline{B}$.", "c3", 17, "t"],
+  ["$X \\setminus \\overline{A} = (X \\setminus A)^\\circ$", "And $X \\setminus \\mathring{A} = \\overline{X \\setminus A}$.", "c3", 18, "t"],
+  ["$\\overline{A} = A \\cup A'$", "Also $A' \\subseteq \\overline{A}$.", "c4", 2, "t"],
+  ["Metric $d$", "$d \\geq 0$; $d(x,y) = 0 \\iff x = y$; $d(x,y) = d(y,x)$; $d(x,z) \\leq d(x,y) + d(y,z)$.", "c4", 3, "d"],
+  ["$d_1(x,y) = \\sum_{i=1}^n |x_i - y_i|$", "Taxicab metric on $\\mathbb{R}^n$.", "c4", 4, "f"],
+  ["$d_2(x,y) = \\sqrt{\\sum_{i=1}^n (x_i - y_i)^2}$", "Euclidean metric on $\\mathbb{R}^n$.", "c4", 5, "f"],
+  ["$d_\\infty(x,y) = \\max_{i} |x_i - y_i|$", "Max metric on $\\mathbb{R}^n$. Always $d_\\infty \\leq d_2 \\leq d_1$.", "c4", 5, "f"],
+  ["$B(x,r)$, $B[x,r]$", "Open ball $d(x,y) < r$; closed ball $d(x,y) \\leq r$. In $\\mathbb{R}$: $(x-r,x+r)$ and $[x-r,x+r]$.", "c4", 6, "d"],
+  ["$\\tau_d$", "$A$ is open iff $\\forall x \\in A,\\ \\exists r > 0:\\ B(x,r) \\subseteq A$. Metric spaces are Hausdorff.", "c4", 6, "d"],
+  ["$x_n \\overset{d}{\\to} l \\iff d(x_n,l) \\to 0$", "Convergence in a metric space reduces to a real limit.", "c4", 12, "t"],
+  ["Points via balls and sequences", "$x \\in \\overline{A} \\iff$ every $B(x,r)$ meets $A$ $\\iff$ some $(x_n) \\subseteq A$ tends to $x$. For $A'$ use $A \\setminus \\{x\\}$.", "c4", 13, "t"],
+  ["Topological analysis of $A \\subseteq \\mathbb{R}$", "Find $\\mathring{A}$, $\\overline{A}$, $A'$ with intervals $(x-r,x+r)$; then $\\operatorname{Fr}(A) = \\overline{A} \\setminus \\mathring{A}$ and $\\operatorname{Iso}(A) = \\overline{A} \\setminus A'$.", "c4", 14, "m"],
+  ["$A = \\mathbb{Q}$", "$\\mathring{A} = \\emptyset$, $\\overline{A} = A' = \\operatorname{Fr}(A) = \\mathbb{R}$, $\\operatorname{Iso}(A) = \\emptyset$.", "c4", 17, "m"]
+]);

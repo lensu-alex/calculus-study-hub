@@ -1,0 +1,18 @@
+# Handoff
+
+**State (2026-12-04):** Calculus study hub built from the CSA/TTCS hubs, for Răzvan Sfetcu's Differential and
+Integral Calculus. Content complete for courses 1-8 and seminars 1-8 (all that exists in the source repo).
+
+- Source: handwritten notes from github.com/DanielRusu25/Collage-Classes (Calculus/). 257 pages, each with a
+  transcript (data/text-*.js) and an explanation (data/notes-*.js); KaTeX for math (assets/katex, offline).
+- 157 quiz questions, 150 theory flashcards, 115 formula-sheet rows, 232 glossary terms, 97 practice exercises
+  with hints and solutions (#/drills), 8 practice tests (exams/bank/test01-08.json) graded by the local Claude
+  grader on port 8645 (exams/server.py, "Calculus Tests" shortcut via sh exams/make-shortcut.sh).
+- App code (assets/app.js, app.css, math.js, exams.html, exams/server.py, tools/*) is identical to
+  ~/Projects/algebra-study-hub; course settings live in data/hub.js and assets/theme.css. Change both repos together.
+
+**Next:** when new notes appear in the Collage-Classes repo (Calculus/Courses/Course 9.pdf …), add them (README.txt).
+No real past exams of this course were found online; if the user gets some, translate them into exams/bank/past-*.json.
+
+**Machine-specific:** pdfs/ and .venv exist only on the Mac (gitignored; re-download from the Collage-Classes repo).
+exams/results/ is private and synced via `proj data`.

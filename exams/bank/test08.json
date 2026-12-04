@@ -1,0 +1,279 @@
+{
+ "id": "test08",
+ "title": "Practice test 8",
+ "kind": "practice",
+ "focus": "Final-style, all chapters: Dini and Polya with the proof that a uniform limit of continuous functions is continuous, e-type and ratio-root limits, Abel-Dirichlet for cos(nx)/n, a series with a parameter, Lagrange and Taylor limits, the sup test on [0,1], MacLaurin series, set of convergence, a differential in three variables.",
+ "minutes": 120,
+ "total": 100,
+ "subjects": [
+  {
+   "n": 1,
+   "title": "Theory: uniform convergence",
+   "points": 20,
+   "parts": [
+    {
+     "id": "1a",
+     "points": 5,
+     "q": "State Dini's theorem.",
+     "answer": "Let $(X,\\tau)$ be a topological space, $\\emptyset \\neq A \\subseteq X$, $f_n, f : A \\to \\mathbb{R}$ such that: 1) $A$ is compact; 2) $(f_n)_n$ is decreasing ($f_{n+1}(x) \\leq f_n(x)$ for all $x$, $n$); 3) $f_n$ and $f$ are continuous on $A$; 4) $f_n \\xrightarrow{p} f$. Then $f_n \\xrightarrow{u} f$.",
+     "rubric": [
+      "4p: the four hypotheses (1p each)",
+      "1p: conclusion"
+     ],
+     "refs": [
+      "c7 p7"
+     ]
+    },
+    {
+     "id": "1b",
+     "points": 5,
+     "q": "State Polya's theorem and say how it differs from Dini's theorem.",
+     "answer": "Let $a < b$, $f_n, f : [a,b] \\to \\mathbb{R}$. If each $f_n$ is monotonic, $f$ is continuous on $[a,b]$ and $f_n \\xrightarrow{p} f$, then $f_n \\xrightarrow{u} f$.\nDifference: in Polya each function $f_n$ is monotonic in $x$ (and $f_n$ need not be continuous), while in Dini the sequence is monotonic in $n$ and all $f_n$ are continuous.",
+     "rubric": [
+      "3p: statement (each $f_n$ monotonic, $f$ continuous, pointwise convergence on $[a,b]$)",
+      "2p: the difference from Dini"
+     ],
+     "refs": [
+      "c7 p8",
+      "s8 p10"
+     ]
+    },
+    {
+     "id": "1c",
+     "points": 10,
+     "q": "Let $\\emptyset \\neq A \\subseteq \\mathbb{R}$, $a \\in A$, $f_n, f : A \\to \\mathbb{R}$ with $f_n$ continuous at $a$ for every $n$ and $f_n \\xrightarrow{u} f$. Prove that $f$ is continuous at $a$.",
+     "answer": "Let $\\varepsilon > 0$. By uniform convergence there is $N$ with $|f_N(x) - f(x)| < \\frac{\\varepsilon}{3}$ for all $x \\in A$.\n$f_N$ is continuous at $a$: there is $\\delta > 0$ with $|f_N(x) - f_N(a)| < \\frac{\\varepsilon}{3}$ for all $x \\in A$, $|x - a| < \\delta$.\nFor such $x$: $|f(x) - f(a)| \\leq |f(x) - f_N(x)| + |f_N(x) - f_N(a)| + |f_N(a) - f(a)| < \\frac{\\varepsilon}{3} + \\frac{\\varepsilon}{3} + \\frac{\\varepsilon}{3} = \\varepsilon$.\nSo $f$ is continuous at $a$.",
+     "rubric": [
+      "3p: choice of $N$ from uniform convergence (same $N$ for all $x$)",
+      "3p: $\\delta$ from the continuity of $f_N$",
+      "4p: the three-term triangle inequality and conclusion"
+     ],
+     "refs": [
+      "c7 p6",
+      "c5 p13"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "title": "Sequences",
+   "points": 14,
+   "parts": [
+    {
+     "id": "2a",
+     "points": 7,
+     "q": "Compute $\\lim_{n\\to\\infty} \\left(\\frac{n^2+1}{n^2+n}\\right)^{n}$.",
+     "answer": "$\\frac{n^2+1}{n^2+n} = 1 + \\frac{1-n}{n^2+n}$, and $\\frac{1-n}{n^2+n} \\to 0$ (form $1^\\infty$).\n$\\left(1 + \\frac{1-n}{n^2+n}\\right)^n = \\left[\\left(1 + \\frac{1-n}{n^2+n}\\right)^{\\frac{n^2+n}{1-n}}\\right]^{\\frac{n(1-n)}{n^2+n}}$.\nThe bracket tends to $e$, the exponent $\\frac{n - n^2}{n^2 + n} \\to -1$. Result $e^{-1} = \\frac{1}{e}$.",
+     "rubric": [
+      "2p: base written as $1 + \\frac{1-n}{n^2+n}$",
+      "3p: exponent limit $-1$",
+      "2p: result $\\frac{1}{e}$"
+     ],
+     "refs": [
+      "c5 p9",
+      "s1 p6"
+     ]
+    },
+    {
+     "id": "2b",
+     "points": 7,
+     "q": "Compute $\\lim_{n\\to\\infty} \\sqrt[n]{\\frac{(2n)!}{(n!)^2}}$.",
+     "answer": "Let $x_n = \\frac{(2n)!}{(n!)^2}$. $\\frac{x_{n+1}}{x_n} = \\frac{(2n+2)(2n+1)}{(n+1)^2} = \\frac{2(2n+1)}{n+1} \\to 4$.\nRatio implies root: $\\sqrt[n]{x_n} \\to 4$.",
+     "rubric": [
+      "4p: ratio simplified, limit 4",
+      "3p: ratio implies root, result 4"
+     ],
+     "refs": [
+      "s1 p6",
+      "s1 p4"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "title": "Series",
+   "points": 16,
+   "parts": [
+    {
+     "id": "3a",
+     "points": 9,
+     "q": "Let $x \\in (0, 2\\pi)$. Prove that $\\sum_{n=1}^{\\infty} \\frac{\\cos(nx)}{n}$ is convergent. What happens for $x = 0$? (You may use $\\sum_{k=1}^{n} \\cos(kx) = \\frac{\\sin\\frac{nx}{2} \\cos\\frac{(n+1)x}{2}}{\\sin\\frac{x}{2}}$.)",
+     "answer": "Abel-Dirichlet (I) with $a_n = \\frac{1}{n}$ and $b_n = \\cos(nx)$.\n$a_n$ is decreasing and $a_n \\to 0$.\nSince $x \\in (0,2\\pi)$, $\\sin\\frac{x}{2} \\neq 0$, and $\\left|\\sum_{k=1}^{n}\\cos(kx)\\right| \\leq \\frac{1}{|\\sin\\frac{x}{2}|} = M$ for all $n$: the partial sums of $b_n$ are bounded.\nSo $\\sum \\frac{\\cos(nx)}{n}$ converges.\nFor $x = 0$: $\\sum \\frac{1}{n}$, harmonic series, divergent.",
+     "rubric": [
+      "2p: $a_n = \\frac{1}{n}$ decreasing to 0",
+      "4p: bounded partial sums of $\\cos(kx)$, bound $\\frac{1}{|\\sin(x/2)|}$",
+      "2p: Abel-Dirichlet gives convergence",
+      "1p: $x = 0$ diverges"
+     ],
+     "refs": [
+      "c2 p14",
+      "c2 p15",
+      "s4 p4",
+      "s4 p7",
+      "s4 p8"
+     ]
+    },
+    {
+     "id": "3b",
+     "points": 7,
+     "q": "Let $x > 0$. Study the convergence of $\\sum_{n=1}^{\\infty} \\frac{n\\, x^n}{n^2 + 1}$ depending on $x$.",
+     "answer": "Ratio: $\\frac{x_{n+1}}{x_n} = \\frac{(n+1)(n^2+1)}{n((n+1)^2+1)} \\cdot x \\to x$.\n$x < 1$: convergent; $x > 1$: divergent.\n$x = 1$: $\\frac{n}{n^2+1}$; $\\frac{n/(n^2+1)}{1/n} \\to 1$, so it behaves like the harmonic series: divergent.\nAnswer: convergent iff $x \\in (0,1)$.",
+     "rubric": [
+      "2p: ratio limit $x$",
+      "2p: cases $x < 1$, $x > 1$",
+      "3p: case $x = 1$ divergent by limit comparison"
+     ],
+     "refs": [
+      "c2 p10",
+      "c2 p13",
+      "s4 p1",
+      "s4 p2"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "title": "Mean value theorems and limits",
+   "points": 16,
+   "parts": [
+    {
+     "id": "4a",
+     "points": 6,
+     "q": "Prove that $|\\sin a - \\sin b| \\leq |a - b|$ for all $a, b \\in \\mathbb{R}$.",
+     "answer": "If $a = b$ it is trivial. Let $a < b$ (the other case is symmetric). By Lagrange for $\\sin$ on $[a,b]$: $\\exists c \\in (a,b)$ with $\\sin b - \\sin a = \\cos c \\cdot (b - a)$.\nSince $|\\cos c| \\leq 1$: $|\\sin a - \\sin b| = |\\cos c|\\,|a - b| \\leq |a - b|$.",
+     "rubric": [
+      "3p: Lagrange applied to $\\sin$",
+      "3p: $|\\cos c| \\leq 1$ gives the inequality"
+     ],
+     "refs": [
+      "c6 p3"
+     ]
+    },
+    {
+     "id": "4b",
+     "points": 5,
+     "q": "Let $f : [0,2] \\to \\mathbb{R}$, $f(x) = x^3 + x$. Find the point $c \\in (0,2)$ given by Lagrange's theorem.",
+     "answer": "$\\frac{f(2) - f(0)}{2 - 0} = \\frac{10 - 0}{2} = 5$. $f'(c) = 3c^2 + 1 = 5 \\Rightarrow c^2 = \\frac{4}{3} \\Rightarrow c = \\frac{2}{\\sqrt{3}} \\approx 1.155 \\in (0,2)$ (the negative root is outside).",
+     "rubric": [
+      "2p: slope 5",
+      "3p: $c = \\frac{2}{\\sqrt{3}}$"
+     ],
+     "refs": [
+      "c6 p3"
+     ]
+    },
+    {
+     "id": "4c",
+     "points": 5,
+     "q": "Compute $\\lim_{x\\to 0} \\frac{e^x - e^{-x} - 2x}{x - \\sin x}$.",
+     "answer": "Taylor: $e^x - e^{-x} = 2x + \\frac{x^3}{3} + o(x^3)$, so the numerator is $\\frac{x^3}{3} + o(x^3)$; $x - \\sin x = \\frac{x^3}{6} + o(x^3)$.\nLimit $= \\frac{1/3}{1/6} = 2$. (L'Hospital three times gives the same.)",
+     "rubric": [
+      "3p: expansions (or L'Hospital) of numerator and denominator",
+      "2p: result 2"
+     ],
+     "refs": [
+      "c6 p7",
+      "c6 p11"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "title": "Uniform convergence",
+   "points": 18,
+   "parts": [
+    {
+     "id": "5a",
+     "points": 10,
+     "q": "Let $f_n : [0,1] \\to \\mathbb{R}$, $f_n(x) = x^n (1 - x)$. Find the pointwise limit and decide whether the convergence is uniform.",
+     "answer": "Pointwise: for $x \\in [0,1)$, $x^n \\to 0$, so $f_n(x) \\to 0$; $f_n(1) = 0$. So $f = 0$.\n$f_n'(x) = n x^{n-1} - (n+1)x^n = x^{n-1}(n - (n+1)x)$, zero at $x = \\frac{n}{n+1}$; $f_n$ increases before and decreases after.\n$\\sup_{[0,1]} |f_n - 0| = f_n\\left(\\frac{n}{n+1}\\right) = \\left(\\frac{n}{n+1}\\right)^n \\cdot \\frac{1}{n+1} \\leq \\frac{1}{n+1} \\to 0$ (indeed it behaves like $\\frac{1}{e(n+1)}$).\nSo $f_n \\xrightarrow{u} 0$ on $[0,1]$.",
+     "rubric": [
+      "2p: pointwise limit 0",
+      "4p: maximum point $\\frac{n}{n+1}$ from $f_n'$",
+      "2p: sup tends to 0",
+      "2p: uniform convergence"
+     ],
+     "refs": [
+      "c7 p2",
+      "c7 p5",
+      "s8 p6"
+     ]
+    },
+    {
+     "id": "5b",
+     "points": 8,
+     "q": "Let $g_n(x) = x^n$. Is the convergence uniform on $[0, \\frac{1}{2}]$? On $[0,1]$? Justify.",
+     "answer": "On $[0,\\frac{1}{2}]$: $g_n \\to 0$ pointwise and $\\sup |g_n| = (\\frac{1}{2})^n \\to 0$: uniform.\nOn $[0,1]$: the pointwise limit is $g(x) = 0$ for $x \\in [0,1)$ and $g(1) = 1$. Each $g_n$ is continuous but $g$ is not continuous at 1; a uniform limit of continuous functions is continuous, so the convergence is not uniform. (Also $\\sup_{[0,1)} |x^n - 0| = 1$.)",
+     "rubric": [
+      "3p: uniform on $[0,\\frac{1}{2}]$ with sup $(\\frac{1}{2})^n$",
+      "2p: pointwise limit on $[0,1]$ (discontinuous)",
+      "3p: not uniform on $[0,1]$, with justification"
+     ],
+     "refs": [
+      "s8 p6",
+      "s8 p7",
+      "c7 p6"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "title": "Power series and several variables",
+   "points": 16,
+   "parts": [
+    {
+     "id": "6a",
+     "points": 5,
+     "q": "Write the MacLaurin series of $f(x) = e^{-x^2}$ and say for which $x$ it equals $f(x)$.",
+     "answer": "$e^t = \\sum_{n=0}^{\\infty} \\frac{t^n}{n!}$ for all $t \\in \\mathbb{R}$. With $t = -x^2$: $e^{-x^2} = \\sum_{n=0}^{\\infty} \\frac{(-1)^n x^{2n}}{n!} = 1 - x^2 + \\frac{x^4}{2} - \\frac{x^6}{6} + \\dots$, for all $x \\in \\mathbb{R}$.",
+     "rubric": [
+      "3p: series $\\sum \\frac{(-1)^n x^{2n}}{n!}$",
+      "2p: valid on all of $\\mathbb{R}$"
+     ],
+     "refs": [
+      "c8 p2",
+      "c8 p5",
+      "c8 p6"
+     ]
+    },
+    {
+     "id": "6b",
+     "points": 6,
+     "q": "Find the set of convergence of $\\sum_{n=1}^{\\infty} \\frac{2^n}{n} x^n$.",
+     "answer": "$\\sqrt[n]{\\frac{2^n}{n}} = \\frac{2}{\\sqrt[n]{n}} \\to 2$, so $R = \\frac{1}{2}$.\n$x = \\frac{1}{2}$: $\\sum \\frac{1}{n}$, divergent. $x = -\\frac{1}{2}$: $\\sum \\frac{(-1)^n}{n}$, convergent (Leibniz).\n$M = [-\\frac{1}{2}, \\frac{1}{2})$.",
+     "rubric": [
+      "2p: $R = \\frac{1}{2}$",
+      "3p: endpoints",
+      "1p: $M = [-\\frac{1}{2}, \\frac{1}{2})$"
+     ],
+     "refs": [
+      "c7 p17",
+      "c7 p18",
+      "c7 p21"
+     ]
+    },
+    {
+     "id": "6c",
+     "points": 5,
+     "q": "Let $f : \\mathbb{R}^3 \\to \\mathbb{R}$, $f(x,y,z) = x e^{yz}$. Compute $df(1, 0, 2)$.",
+     "answer": "$\\frac{\\partial f}{\\partial x} = e^{yz}$, $\\frac{\\partial f}{\\partial y} = xz e^{yz}$, $\\frac{\\partial f}{\\partial z} = xy e^{yz}$, all continuous, so $f$ is differentiable.\nAt $(1,0,2)$: $1$, $2$, $0$. $df(1,0,2) = dx + 2\\,dy$ (coefficient of $dz$ is $0$).",
+     "rubric": [
+      "2p: partial derivatives",
+      "2p: values $1, 2, 0$",
+      "1p: $df(1,0,2) = dx + 2\\,dy + 0\\,dz$"
+     ],
+     "refs": [
+      "c8 p19",
+      "c8 p20",
+      "c8 p21"
+     ]
+    }
+   ]
+  }
+ ]
+}

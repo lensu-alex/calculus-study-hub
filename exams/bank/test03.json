@@ -1,0 +1,257 @@
+{
+ "id": "test03",
+ "title": "Practice test 3",
+ "kind": "practice",
+ "focus": "Course order c3-c5: metric and ball definitions, Heine-Borel, proof that A is open iff A equals its interior, topological analysis in the plane, the metrics d1, d2, d-infinity, remarkable limits, continuity and differentiability at a point.",
+ "minutes": 120,
+ "total": 100,
+ "subjects": [
+  {
+   "n": 1,
+   "title": "Theory: metric spaces, compactness, interior",
+   "points": 20,
+   "parts": [
+    {
+     "id": "1a",
+     "points": 6,
+     "q": "Let $X \\neq \\emptyset$. Define a metric on $X$. For a metric space $(X,d)$, $x \\in X$ and $r > 0$, define the open ball $B(x,r)$ and the closed ball $B[x,r]$.",
+     "answer": "$d : X \\times X \\to \\mathbb{R}$ is a metric if for all $x, y, z \\in X$: 1) $d(x,y) \\geq 0$; 2) $d(x,y) = 0 \\iff x = y$; 3) $d(x,y) = d(y,x)$; 4) $d(x,z) \\leq d(x,y) + d(y,z)$.\n$B(x,r) = \\{y \\in X \\mid d(x,y) < r\\}$, $B[x,r] = \\{y \\in X \\mid d(x,y) \\leq r\\}$.",
+     "rubric": [
+      "4p: the four metric axioms (1p each)",
+      "2p: open and closed ball"
+     ],
+     "refs": [
+      "c4 p3",
+      "c4 p6"
+     ]
+    },
+    {
+     "id": "1b",
+     "points": 6,
+     "q": "State the Heine-Borel theorem in $\\mathbb{R}^n$. Use it to decide which of the following subsets of $\\mathbb{R}$ are compact: $K_1 = [0,1] \\cup \\{5\\}$, $K_2 = [0, \\infty)$, $K_3 = \\{\\frac{1}{n} \\mid n \\in \\mathbb{N}^{\\ast}\\}$.",
+     "answer": "Heine-Borel: $A \\subset \\mathbb{R}^n$ is compact if and only if $A$ is closed and bounded.\n$K_1$: bounded ($\\subset [0,5]$) and closed ($\\overline{K_1} = K_1$): compact.\n$K_2$: closed but not bounded: not compact.\n$K_3$: bounded, but $0 \\in \\overline{K_3} \\setminus K_3$, so not closed: not compact.",
+     "rubric": [
+      "3p: statement (closed and bounded iff compact)",
+      "1p: $K_1$ compact",
+      "1p: $K_2$ not compact (unbounded)",
+      "1p: $K_3$ not compact (0 is missing)"
+     ],
+     "refs": [
+      "c5 p6",
+      "c5 p5"
+     ]
+    },
+    {
+     "id": "1c",
+     "points": 8,
+     "q": "Let $(X,\\tau)$ be a topological space and $A \\subset X$. Knowing that $\\mathring{A}$ is the largest open set contained in $A$, prove that $A$ is open if and only if $A = \\mathring{A}$.",
+     "answer": "$\\Leftarrow$: $\\mathring{A}$ is open (it is a union of open sets), so if $A = \\mathring{A}$ then $A$ is open.\n$\\Rightarrow$: let $A$ be open. $A$ is an open set contained in $A$, and $\\mathring{A}$ is the largest such set, so $A \\subset \\mathring{A}$. Always $\\mathring{A} \\subset A$ (every interior point belongs to $A$). Hence $A = \\mathring{A}$.",
+     "rubric": [
+      "3p: direction $\\Leftarrow$ (the interior is open)",
+      "3p: direction $\\Rightarrow$: $A \\subset \\mathring{A}$ by maximality",
+      "2p: uses $\\mathring{A} \\subset A$ to conclude equality"
+     ],
+     "refs": [
+      "c3 p11",
+      "c3 p12",
+      "c3 p10"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "title": "Topological analysis in the plane",
+   "points": 24,
+   "parts": [
+    {
+     "id": "2a",
+     "points": 24,
+     "q": "In $(\\mathbb{R}^2, d_2)$ let $A = \\{(x,y) \\in \\mathbb{R}^2 \\mid 1 < x^2 + y^2 \\leq 4\\} \\cup \\{(0,0)\\}$. Find $\\mathring{A}$, $\\overline{A}$, $A'$, $\\operatorname{Fr}(A)$ and $\\operatorname{Iso}(A)$, with short justifications (balls are open disks).",
+     "answer": "$A$ is the ring between the circles of radius $1$ (excluded) and $2$ (included), plus the origin.\nInterior: $D = \\{1 < x^2+y^2 < 4\\}$ is open and $D \\subset A$, so $D \\subset \\mathring{A}$. A point with $x^2+y^2 = 4$ is not interior (every disk around it contains points with $x^2+y^2 > 4$). The origin is not interior (a small disk around it contains points with $0 < x^2+y^2 \\leq 1$, not in $A$). $\\mathring{A} = \\{(x,y) \\mid 1 < x^2+y^2 < 4\\}$.\nClosure: $\\{1 \\leq x^2+y^2 \\leq 4\\} \\cup \\{(0,0)\\}$ is closed and contains $A$; every point of the circle $x^2+y^2 = 1$ is a limit of points of the ring. $\\overline{A} = \\{1 \\leq x^2 + y^2 \\leq 4\\} \\cup \\{(0,0)\\}$.\nDerived set: every point of the closed ring is a limit of other points of $A$; the disk $B((0,0), \\frac{1}{2})$ meets $A$ only in $(0,0)$, so the origin is not an accumulation point. $A' = \\{1 \\leq x^2+y^2 \\leq 4\\}$.\nBoundary: $\\operatorname{Fr}(A) = \\overline{A} \\setminus \\mathring{A} = \\{x^2+y^2 = 1\\} \\cup \\{x^2+y^2 = 4\\} \\cup \\{(0,0)\\}$.\nIsolated points: $\\operatorname{Iso}(A) = \\overline{A} \\setminus A' = \\{(0,0)\\}$.",
+     "rubric": [
+      "6p: interior = open ring $1 < x^2+y^2 < 4$, with the outer circle and the origin excluded and justified",
+      "5p: closure = closed ring plus the origin",
+      "5p: derived set = closed ring (origin is not an accumulation point)",
+      "4p: boundary = both circles plus the origin",
+      "4p: isolated points = $\\{(0,0)\\}$"
+     ],
+     "refs": [
+      "s6 p9",
+      "s6 p11",
+      "s6 p12",
+      "s6 p14",
+      "c4 p12",
+      "s6 p7"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "title": "Metrics on R^n",
+   "points": 16,
+   "parts": [
+    {
+     "id": "3a",
+     "points": 4,
+     "q": "For $x = (1, -2, 3)$ and $y = (4, 2, 3)$ in $\\mathbb{R}^3$ compute $d_1(x,y)$, $d_2(x,y)$ and $d_\\infty(x,y)$.",
+     "answer": "Differences: $|1-4| = 3$, $|-2-2| = 4$, $|3-3| = 0$.\n$d_1 = 3 + 4 + 0 = 7$; $d_2 = \\sqrt{9 + 16 + 0} = 5$; $d_\\infty = \\max\\{3,4,0\\} = 4$.",
+     "rubric": [
+      "1p: coordinate differences",
+      "1p: $d_1 = 7$",
+      "1p: $d_2 = 5$",
+      "1p: $d_\\infty = 4$"
+     ],
+     "refs": [
+      "c4 p4",
+      "c4 p5"
+     ]
+    },
+    {
+     "id": "3b",
+     "points": 6,
+     "q": "Compute, in $(\\mathbb{R}^3, d_2)$, the limit of $x^k = \\left( \\left(1 + \\frac{1}{k}\\right)^k,\\ k \\sin\\frac{1}{k},\\ \\frac{2k^2+1}{k^2+3} \\right)$, $k \\geq 1$. Justify the method.",
+     "answer": "In $(\\mathbb{R}^n, d_2)$ (as for $d_1$, $d_\\infty$) a sequence converges iff each coordinate converges, and the limit is the vector of the coordinate limits.\n$(1+\\frac{1}{k})^k \\to e$; $k \\sin\\frac{1}{k} = \\frac{\\sin(1/k)}{1/k} \\to 1$; $\\frac{2k^2+1}{k^2+3} \\to 2$.\nLimit: $(e, 1, 2)$.",
+     "rubric": [
+      "2p: convergence coordinate by coordinate",
+      "3p: the three coordinate limits $e$, $1$, $2$",
+      "1p: limit $(e,1,2)$"
+     ],
+     "refs": [
+      "s5 p1",
+      "s5 p12",
+      "s5 p13",
+      "c5 p9"
+     ]
+    },
+    {
+     "id": "3c",
+     "points": 6,
+     "q": "Prove that for all $x, y \\in \\mathbb{R}^n$: $d_\\infty(x,y) \\leq d_2(x,y) \\leq \\sqrt{n}\\, d_\\infty(x,y)$.",
+     "answer": "Let $M = d_\\infty(x,y) = \\max_i |x_i - y_i|$, reached at some index $j$.\nLeft: $d_2(x,y)^2 = \\sum_{i=1}^{n} (x_i-y_i)^2 \\geq (x_j - y_j)^2 = M^2$, so $d_2 \\geq M$.\nRight: each $(x_i - y_i)^2 \\leq M^2$, so $d_2(x,y)^2 \\leq n M^2$ and $d_2 \\leq \\sqrt{n} M$.",
+     "rubric": [
+      "3p: left inequality",
+      "3p: right inequality"
+     ],
+     "refs": [
+      "s5 p11",
+      "s5 p12"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "title": "Limits of functions",
+   "points": 20,
+   "parts": [
+    {
+     "id": "4a",
+     "points": 5,
+     "q": "Compute $\\lim_{x\\to 0} \\frac{1 - \\cos 3x}{x^2}$.",
+     "answer": "$1 - \\cos 3x = 2\\sin^2\\frac{3x}{2}$, so $\\frac{1-\\cos 3x}{x^2} = 2 \\left(\\frac{\\sin(3x/2)}{3x/2}\\right)^2 \\cdot \\frac{9}{4} \\to 2 \\cdot 1 \\cdot \\frac{9}{4} = \\frac{9}{2}$.\n(L'Hospital twice also gives $\\frac{9}{2}$.)",
+     "rubric": [
+      "3p: correct method (half-angle formula and $\\frac{\\sin t}{t} \\to 1$, or L'Hospital)",
+      "2p: result $\\frac{9}{2}$"
+     ],
+     "refs": [
+      "c5 p9",
+      "s3 p1"
+     ]
+    },
+    {
+     "id": "4b",
+     "points": 5,
+     "q": "Compute $\\lim_{x\\to 0} \\frac{e^{2x} - 1}{\\ln(1+3x)}$.",
+     "answer": "$\\frac{e^{2x}-1}{\\ln(1+3x)} = \\frac{e^{2x}-1}{2x} \\cdot \\frac{3x}{\\ln(1+3x)} \\cdot \\frac{2}{3} \\to 1 \\cdot 1 \\cdot \\frac{2}{3} = \\frac{2}{3}$.",
+     "rubric": [
+      "3p: uses $\\frac{e^t - 1}{t} \\to 1$ and $\\frac{\\ln(1+t)}{t} \\to 1$ (or L'Hospital)",
+      "2p: result $\\frac{2}{3}$"
+     ],
+     "refs": [
+      "c5 p9"
+     ]
+    },
+    {
+     "id": "4c",
+     "points": 5,
+     "q": "Compute $\\lim_{x\\to \\infty} \\left(\\frac{x+2}{x-1}\\right)^{x}$.",
+     "answer": "$\\frac{x+2}{x-1} = 1 + \\frac{3}{x-1}$. Then $\\left(1+\\frac{3}{x-1}\\right)^x = \\left[\\left(1+\\frac{3}{x-1}\\right)^{\\frac{x-1}{3}}\\right]^{\\frac{3x}{x-1}} \\to e^3$.",
+     "rubric": [
+      "2p: form $1^\\infty$ with base $1 + \\frac{3}{x-1}$",
+      "3p: result $e^3$"
+     ],
+     "refs": [
+      "c5 p9"
+     ]
+    },
+    {
+     "id": "4d",
+     "points": 5,
+     "q": "Compute $\\lim_{x\\to 0} \\frac{\\operatorname{tg} x - \\sin x}{x^3}$.",
+     "answer": "$\\operatorname{tg} x - \\sin x = \\operatorname{tg} x (1 - \\cos x)$. So the fraction is $\\frac{\\operatorname{tg} x}{x} \\cdot \\frac{1-\\cos x}{x^2} \\to 1 \\cdot \\frac{1}{2} = \\frac{1}{2}$.",
+     "rubric": [
+      "3p: factorisation $\\operatorname{tg} x(1-\\cos x)$ (or L'Hospital / Taylor)",
+      "2p: result $\\frac{1}{2}$"
+     ],
+     "refs": [
+      "c5 p9"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "title": "Continuity and differentiability",
+   "points": 20,
+   "parts": [
+    {
+     "id": "5a",
+     "points": 6,
+     "q": "Let $a \\in \\mathbb{R}$ and $f : \\mathbb{R} \\to \\mathbb{R}$, $f(x) = \\frac{\\sin(ax)}{x}$ for $x < 0$ and $f(x) = x^2 + 2$ for $x \\geq 0$. Find $a$ such that $f$ is continuous on $\\mathbb{R}$.",
+     "answer": "On $(-\\infty,0)$ and $(0,\\infty)$ $f$ is continuous (operations with elementary functions).\nAt $0$: $f(0) = 2$, $\\lim_{x\\to 0^+} f(x) = 2$, and for $a \\neq 0$, $\\lim_{x \\to 0^-} \\frac{\\sin(ax)}{x} = a \\cdot \\lim \\frac{\\sin(ax)}{ax} = a$ (for $a = 0$ the left limit is $0$).\nContinuity at $0$ requires $a = 2$. Answer: $a = 2$.",
+     "rubric": [
+      "1p: continuity away from 0",
+      "3p: one-sided limits at 0 ($a$ and $2$)",
+      "2p: $a = 2$"
+     ],
+     "refs": [
+      "c5 p17",
+      "c5 p16",
+      "c5 p9"
+     ]
+    },
+    {
+     "id": "5b",
+     "points": 8,
+     "q": "Let $f(x) = x \\sin\\frac{1}{x}$ for $x \\neq 0$ and $f(0) = 0$. Show that $f$ is continuous at $0$ but not differentiable at $0$.",
+     "answer": "Continuity: $|f(x)| \\leq |x| \\to 0$ (null times bounded), so $\\lim_{x\\to 0} f(x) = 0 = f(0)$.\nDerivative: $\\frac{f(x) - f(0)}{x - 0} = \\sin\\frac{1}{x}$. With $x_n = \\frac{1}{n\\pi} \\to 0$ we get $\\sin(n\\pi) = 0 \\to 0$; with $y_n = \\frac{1}{2n\\pi + \\pi/2} \\to 0$ we get $\\sin(2n\\pi + \\frac{\\pi}{2}) = 1 \\to 1$.\nTwo different limits along sequences, so $\\lim_{x\\to 0} \\sin\\frac{1}{x}$ does not exist and $f$ has no derivative at $0$.",
+     "rubric": [
+      "3p: continuity at 0 (bounded times null)",
+      "2p: difference quotient equals $\\sin\\frac{1}{x}$",
+      "3p: two sequences give different limits, so not differentiable"
+     ],
+     "refs": [
+      "s7 p1",
+      "c5 p19",
+      "c5 p8"
+     ]
+    },
+    {
+     "id": "5c",
+     "points": 6,
+     "q": "Let $g(x) = x^2 \\sin\\frac{1}{x}$ for $x \\neq 0$ and $g(0) = 0$. Is $g$ differentiable at $0$? If yes, compute $g'(0)$.",
+     "answer": "$\\frac{g(x) - g(0)}{x} = x \\sin\\frac{1}{x}$, and $|x \\sin\\frac{1}{x}| \\leq |x| \\to 0$.\nSo the limit exists and is finite: $g$ is differentiable at $0$ and $g'(0) = 0$.",
+     "rubric": [
+      "3p: difference quotient $x\\sin\\frac{1}{x}$ and its limit",
+      "3p: differentiable, $g'(0) = 0$"
+     ],
+     "refs": [
+      "c5 p19"
+     ]
+    }
+   ]
+  }
+ ]
+}

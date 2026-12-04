@@ -1,0 +1,6 @@
+.DS_Store
+.venv/
+__pycache__/
+pdfs/
+node_modules/
+exams/results/

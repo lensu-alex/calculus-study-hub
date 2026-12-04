@@ -1,0 +1,244 @@
+{
+ "id": "test06",
+ "title": "Practice test 6",
+ "kind": "practice",
+ "focus": "Final-style, all chapters: power series theory with the proof of the n-th term test, lim sup / lim inf, series with a parameter and condensation, a piecewise function made differentiable, a Taylor limit, uniform convergence and derivatives, the M-test, the differential of a function of two variables.",
+ "minutes": 120,
+ "total": 100,
+ "subjects": [
+  {
+   "n": 1,
+   "title": "Theory: series and power series",
+   "points": 20,
+   "parts": [
+    {
+     "id": "1a",
+     "points": 6,
+     "q": "Define the radius of convergence $R$ of a power series $\\sum_n a_n x^n$, and give the two formulas used to compute it (root and ratio).",
+     "answer": "$R = \\frac{1}{\\lim \\sqrt[n]{|a_n|}}$ (in the course, with the conventions $\\frac{1}{0} = \\infty$, $\\frac{1}{\\infty} = 0$; in general with $\\limsup$).\nIf $\\lim_{n\\to\\infty} \\sqrt[n]{|a_n|} \\in [0,\\infty]$ exists, $R = \\frac{1}{\\lim \\sqrt[n]{|a_n|}}$.\nIf $\\lim_{n\\to\\infty} \\frac{|a_{n+1}|}{|a_n|} \\in [0,\\infty]$ exists, $R = \\frac{1}{\\lim \\frac{|a_{n+1}|}{|a_n|}}$.",
+     "rubric": [
+      "2p: definition with the conventions for 0 and $\\infty$",
+      "2p: root formula",
+      "2p: ratio formula"
+     ],
+     "refs": [
+      "c7 p15",
+      "c7 p17"
+     ]
+    },
+    {
+     "id": "1b",
+     "points": 6,
+     "q": "State Abel's first theorem for power series and the corollary about the set of convergence $M$.",
+     "answer": "Abel I: 1) for every $x \\in (-R, R)$, $\\sum a_n x^n$ is absolutely convergent; 2) for every $x \\in \\mathbb{R} \\setminus [-R, R]$, it is divergent.\nCorollary: $(-R, R) \\subseteq M \\subseteq [-R, R]$; only the endpoints $\\pm R$ must be studied separately.",
+     "rubric": [
+      "4p: Abel's first theorem (both parts)",
+      "2p: corollary $(-R,R) \\subseteq M \\subseteq [-R,R]$"
+     ],
+     "refs": [
+      "c7 p17",
+      "c7 p18"
+     ]
+    },
+    {
+     "id": "1c",
+     "points": 8,
+     "q": "Prove: if the series $\\sum_{n} x_n$ is convergent, then $\\lim_{n\\to\\infty} x_n = 0$. Is the converse true?",
+     "answer": "Let $s_n = x_0 + \\dots + x_n$ and $s = \\lim s_n \\in \\mathbb{R}$. Then $x_n = s_n - s_{n-1}$ for $n \\geq 1$.\n$\\lim x_n = \\lim s_n - \\lim s_{n-1} = s - s = 0$.\nThe converse is false: $\\frac{1}{n} \\to 0$ but $\\sum \\frac{1}{n}$ diverges.",
+     "rubric": [
+      "3p: $x_n = s_n - s_{n-1}$",
+      "3p: both partial sums tend to the same $s$, so $x_n \\to 0$",
+      "2p: converse false, with the harmonic series as counterexample"
+     ],
+     "refs": [
+      "c2 p3",
+      "c2 p4"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "title": "Sequences",
+   "points": 16,
+   "parts": [
+    {
+     "id": "2a",
+     "points": 8,
+     "q": "Let $x_n = \\frac{n}{n+1} \\sin\\frac{n\\pi}{2}$, $n \\geq 1$. Find the limit points, $\\limsup x_n$ and $\\liminf x_n$. Does $\\lim x_n$ exist?",
+     "answer": "$\\sin\\frac{n\\pi}{2}$: $0$ for $n$ even, $1$ for $n = 4k+1$, $-1$ for $n = 4k+3$.\n$x_{2k} = 0 \\to 0$; $x_{4k+1} = \\frac{4k+1}{4k+2} \\to 1$; $x_{4k+3} = -\\frac{4k+3}{4k+4} \\to -1$.\nThese cover all indices, so $L = \\{-1, 0, 1\\}$, $\\limsup x_n = 1$, $\\liminf x_n = -1$, and $\\lim x_n$ does not exist.",
+     "rubric": [
+      "2p: subsequences chosen by $n \\bmod 4$",
+      "3p: their limits $0, 1, -1$",
+      "2p: $\\limsup = 1$, $\\liminf = -1$",
+      "1p: no limit"
+     ],
+     "refs": [
+      "c1 p11",
+      "c1 p12",
+      "s2 p1",
+      "s2 p2"
+     ]
+    },
+    {
+     "id": "2b",
+     "points": 8,
+     "q": "Compute $\\lim_{n\\to\\infty} \\left(\\sqrt{n^2 + 3n} - n\\right)$.",
+     "answer": "Multiply by the conjugate: $\\sqrt{n^2+3n} - n = \\frac{3n}{\\sqrt{n^2+3n} + n} = \\frac{3}{\\sqrt{1 + \\frac{3}{n}} + 1} \\to \\frac{3}{2}$.",
+     "rubric": [
+      "4p: conjugate trick",
+      "4p: result $\\frac{3}{2}$"
+     ],
+     "refs": [
+      "c1 p5"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "title": "Series",
+   "points": 20,
+   "parts": [
+    {
+     "id": "3a",
+     "points": 10,
+     "q": "Let $a > 0$. Study the convergence of $\\sum_{n=1}^{\\infty} \\frac{a^n + n}{3^n + n^3}$ depending on $a$.",
+     "answer": "Case $a < 3$: $0 < x_n \\leq \\frac{a^n + n}{3^n} = \\left(\\frac{a}{3}\\right)^n + \\frac{n}{3^n}$. $\\sum (\\frac{a}{3})^n$ is geometric with $q < 1$; $\\sum \\frac{n}{3^n}$ converges (ratio $\\frac{n+1}{3n} \\to \\frac{1}{3}$). So the series converges.\nCase $a = 3$: $x_n = \\frac{3^n + n}{3^n + n^3} \\to 1 \\neq 0$ (divide by $3^n$; $\\frac{n^3}{3^n} \\to 0$). Divergent (n-th term test).\nCase $a > 3$: for $n \\geq 3$, $n^3 \\leq 3^n$, so $x_n \\geq \\frac{a^n}{2 \\cdot 3^n} = \\frac{1}{2}\\left(\\frac{a}{3}\\right)^n \\to \\infty$. Divergent.\nAnswer: convergent iff $a \\in (0,3)$.",
+     "rubric": [
+      "4p: case $a < 3$ by comparison (both pieces convergent)",
+      "3p: case $a = 3$: terms tend to 1",
+      "2p: case $a > 3$: terms do not tend to 0",
+      "1p: final answer"
+     ],
+     "refs": [
+      "s3 p7",
+      "s3 p8",
+      "s3 p9",
+      "c2 p12",
+      "c2 p3"
+     ]
+    },
+    {
+     "id": "3b",
+     "points": 10,
+     "q": "Let $p > 0$. Study the convergence of $\\sum_{n=2}^{\\infty} \\frac{1}{n (\\ln n)^p}$ depending on $p$.",
+     "answer": "$x_n = \\frac{1}{n(\\ln n)^p} > 0$ and decreasing (both $n$ and $(\\ln n)^p$ increase), so the condensation criterion applies.\n$2^n x_{2^n} = \\frac{2^n}{2^n (n \\ln 2)^p} = \\frac{1}{(\\ln 2)^p} \\cdot \\frac{1}{n^p}$.\n$\\sum \\frac{1}{n^p}$ converges iff $p > 1$. So the given series converges iff $p > 1$ and diverges for $p \\in (0,1]$.",
+     "rubric": [
+      "3p: hypotheses of the condensation criterion",
+      "4p: $2^n x_{2^n} = \\frac{1}{(\\ln 2)^p n^p}$",
+      "3p: convergent iff $p > 1$"
+     ],
+     "refs": [
+      "c2 p12",
+      "s3 p6",
+      "c2 p8"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "title": "Functions of one variable",
+   "points": 16,
+   "parts": [
+    {
+     "id": "4a",
+     "points": 8,
+     "q": "Let $f : \\mathbb{R} \\to \\mathbb{R}$, $f(x) = x^2$ for $x \\leq 1$ and $f(x) = ax + b$ for $x > 1$. Find $a, b \\in \\mathbb{R}$ such that $f$ is differentiable on $\\mathbb{R}$.",
+     "answer": "Away from $1$, $f$ is differentiable (polynomials).\nContinuity at $1$ (needed, since differentiable implies continuous): $\\lim_{x\\to 1^+} (ax+b) = a + b = f(1) = 1$.\nDerivative at $1$: left derivative $= 2x|_{x=1} = 2$; right derivative $= \\lim_{x\\to 1^+}\\frac{ax + b - 1}{x - 1} = \\lim \\frac{a(x-1)}{x-1} = a$ (using $a + b = 1$).\nSo $a = 2$, $b = -1$, and $f'(1) = 2$.",
+     "rubric": [
+      "3p: continuity condition $a + b = 1$",
+      "3p: one-sided derivatives $2$ and $a$",
+      "2p: $a = 2$, $b = -1$"
+     ],
+     "refs": [
+      "c5 p19",
+      "c5 p20",
+      "c6 p5"
+     ]
+    },
+    {
+     "id": "4b",
+     "points": 8,
+     "q": "Compute $\\lim_{x\\to 0} \\left(\\frac{1}{\\sin^2 x} - \\frac{1}{x^2}\\right)$.",
+     "answer": "$\\frac{1}{\\sin^2 x} - \\frac{1}{x^2} = \\frac{x^2 - \\sin^2 x}{x^2 \\sin^2 x}$.\nTaylor: $\\sin x = x - \\frac{x^3}{6} + o(x^3)$, so $\\sin^2 x = x^2 - \\frac{x^4}{3} + o(x^4)$ and $x^2 - \\sin^2 x = \\frac{x^4}{3} + o(x^4)$.\nDenominator: $x^2 \\sin^2 x = x^4 (1 + o(1))$.\nLimit $= \\frac{1}{3}$.",
+     "rubric": [
+      "2p: common denominator",
+      "4p: Taylor (or repeated L'Hospital) for $x^2 - \\sin^2 x \\approx \\frac{x^4}{3}$",
+      "2p: result $\\frac{1}{3}$"
+     ],
+     "refs": [
+      "c6 p10",
+      "c6 p11",
+      "c6 p7"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "title": "Sequences and series of functions",
+   "points": 16,
+   "parts": [
+    {
+     "id": "5a",
+     "points": 8,
+     "q": "Let $f_n : \\mathbb{R} \\to \\mathbb{R}$, $f_n(x) = \\frac{\\sin(nx)}{n}$. Study the uniform convergence of $(f_n)_n$, then the pointwise convergence of $(f_n')_n$ at $x = \\pi$.",
+     "answer": "$|f_n(x) - 0| \\leq \\frac{1}{n}$ for all $x$, so $\\sup_x |f_n(x)| \\leq \\frac{1}{n} \\to 0$: $f_n \\xrightarrow{u} 0$ on $\\mathbb{R}$.\n$f_n'(x) = \\cos(nx)$. At $x = \\pi$: $f_n'(\\pi) = \\cos(n\\pi) = (-1)^n$, which has no limit.\nSo $(f_n')$ does not converge pointwise (hence not uniformly): uniform convergence of $f_n$ does not give convergence of the derivatives.",
+     "rubric": [
+      "4p: uniform convergence to 0 via the sup bound $\\frac{1}{n}$",
+      "2p: $f_n'(x) = \\cos(nx)$",
+      "2p: at $\\pi$ the sequence $(-1)^n$ diverges"
+     ],
+     "refs": [
+      "s8 p11",
+      "s8 p12",
+      "s8 p13",
+      "c7 p2"
+     ]
+    },
+    {
+     "id": "5b",
+     "points": 8,
+     "q": "Show that $\\sum_{n=1}^{\\infty} \\frac{\\cos(nx)}{n^2 + 1}$ converges uniformly on $\\mathbb{R}$ and that its sum is continuous.",
+     "answer": "$\\left|\\frac{\\cos(nx)}{n^2+1}\\right| \\leq \\frac{1}{n^2+1} \\leq \\frac{1}{n^2}$ for all $x \\in \\mathbb{R}$, and $\\sum \\frac{1}{n^2}$ converges.\nBy the Weierstrass M-test the series converges absolutely and uniformly on $\\mathbb{R}$.\nEach term is continuous and the convergence is uniform, so the sum is continuous on $\\mathbb{R}$.",
+     "rubric": [
+      "3p: bound by $\\frac{1}{n^2}$ independent of $x$",
+      "3p: M-test gives uniform convergence",
+      "2p: continuity of the sum"
+     ],
+     "refs": [
+      "c7 p12",
+      "c7 p13"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "title": "Functions of several variables",
+   "points": 12,
+   "parts": [
+    {
+     "id": "6a",
+     "points": 12,
+     "q": "Let $f : \\mathbb{R}^2 \\to \\mathbb{R}$, $f(x,y) = x^2 y + e^{xy}$. Compute $\\frac{\\partial f}{\\partial x}$ and $\\frac{\\partial f}{\\partial y}$, justify that $f$ is differentiable at $(1,0)$, and write $df(1,0)$.",
+     "answer": "$\\frac{\\partial f}{\\partial x} = 2xy + y e^{xy}$, $\\frac{\\partial f}{\\partial y} = x^2 + x e^{xy}$.\nBoth are continuous on $\\mathbb{R}^2$, so by the differentiability criterion $f$ is differentiable at every point, in particular at $(1,0)$.\n$\\frac{\\partial f}{\\partial x}(1,0) = 0$, $\\frac{\\partial f}{\\partial y}(1,0) = 1 + 1 = 2$.\n$df(1,0) = 0\\, dx + 2\\, dy$, i.e. $df(1,0)(u_1, u_2) = 2u_2$.",
+     "rubric": [
+      "4p: both partial derivatives",
+      "3p: differentiability criterion (continuous partials)",
+      "3p: values $0$ and $2$ at $(1,0)$",
+      "2p: $df(1,0) = 2\\,dy$"
+     ],
+     "refs": [
+      "c8 p13",
+      "c8 p19",
+      "c8 p20",
+      "c8 p21"
+     ]
+    }
+   ]
+  }
+ ]
+}

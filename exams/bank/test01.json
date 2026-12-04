@@ -1,0 +1,238 @@
+{
+ "id": "test01",
+ "title": "Practice test 1",
+ "kind": "practice",
+ "focus": "Midterm-style: limit and Cauchy definitions with a short proof, limits of sequences (e-type limits, ratio criterion, lim sup / lim inf), series (telescoping sum, Raabe-Duhamel, root, condensation) and alternating series.",
+ "minutes": 120,
+ "total": 100,
+ "subjects": [
+  {
+   "n": 1,
+   "title": "Theory: limits and Cauchy sequences",
+   "points": 22,
+   "parts": [
+    {
+     "id": "1a",
+     "points": 6,
+     "q": "Let $(x_n)_n \\subseteq \\mathbb{R}$ and $l \\in \\mathbb{R}$. Write the definition of $\\lim_{n\\to\\infty} x_n = l$ and the definition of a Cauchy sequence.",
+     "answer": "$\\lim_{n\\to\\infty} x_n = l$ means: $\\forall \\varepsilon > 0$, $\\exists n_\\varepsilon \\in \\mathbb{N}$ such that $\\forall n \\in \\mathbb{N}$, $n \\geq n_\\varepsilon$, we have $|x_n - l| < \\varepsilon$ (i.e. $x_n \\in (l-\\varepsilon, l+\\varepsilon)$).\n$(x_n)_n$ is a Cauchy sequence if: $\\forall \\varepsilon > 0$, $\\exists n_\\varepsilon \\in \\mathbb{N}$ such that $\\forall m, n \\in \\mathbb{N}$ with $m \\geq n_\\varepsilon$, $n \\geq n_\\varepsilon$, we have $|x_m - x_n| < \\varepsilon$.",
+     "rubric": [
+      "3p: limit definition with the correct order of quantifiers ($\\forall \\varepsilon$, $\\exists n_\\varepsilon$, $\\forall n \\geq n_\\varepsilon$) and $|x_n - l| < \\varepsilon$",
+      "3p: Cauchy definition with two indices $m, n \\geq n_\\varepsilon$ and $|x_m - x_n| < \\varepsilon$"
+     ],
+     "refs": [
+      "c1 p2",
+      "c1 p8"
+     ]
+    },
+    {
+     "id": "1b",
+     "points": 4,
+     "q": "State the Weierstrass criterion for sequences and the theorem that links convergent sequences and Cauchy sequences in $\\mathbb{R}$.",
+     "answer": "Weierstrass criterion: every bounded and monotonic sequence of real numbers is convergent (the converse is false).\nTheorem: a sequence $(x_n)_n \\subseteq \\mathbb{R}$ is convergent if and only if it is a Cauchy sequence.",
+     "rubric": [
+      "2p: Weierstrass criterion (bounded + monotonic implies convergent)",
+      "2p: convergent iff Cauchy in $\\mathbb{R}$"
+     ],
+     "refs": [
+      "c1 p7",
+      "c1 p9"
+     ]
+    },
+    {
+     "id": "1c",
+     "points": 12,
+     "q": "Prove: if $\\lim_{n\\to\\infty} x_n = 0$ and $(y_n)_n$ is bounded, then $\\lim_{n\\to\\infty} x_n y_n = 0$. Use the $\\varepsilon$ definition of the limit.",
+     "answer": "Since $(y_n)_n$ is bounded, there is $M > 0$ with $|y_n| \\leq M$ for all $n$.\nLet $\\varepsilon > 0$. Because $x_n \\to 0$, for $\\frac{\\varepsilon}{M} > 0$ there is $n_\\varepsilon \\in \\mathbb{N}$ such that $|x_n| < \\frac{\\varepsilon}{M}$ for all $n \\geq n_\\varepsilon$.\nThen for all $n \\geq n_\\varepsilon$: $|x_n y_n - 0| = |x_n| \\cdot |y_n| < \\frac{\\varepsilon}{M} \\cdot M = \\varepsilon$.\nSo $\\lim x_n y_n = 0$.",
+     "rubric": [
+      "3p: uses boundedness as $|y_n| \\leq M$ with $M > 0$",
+      "5p: applies the definition of $x_n \\to 0$ with $\\varepsilon / M$ (or an equivalent choice)",
+      "4p: concludes $|x_n y_n| < \\varepsilon$ for all $n \\geq n_\\varepsilon$"
+     ],
+     "refs": [
+      "c1 p6",
+      "c1 p2"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "title": "Limits of sequences",
+   "points": 24,
+   "parts": [
+    {
+     "id": "2a",
+     "points": 7,
+     "q": "Compute $\\lim_{n\\to\\infty} \\left(\\frac{n^2+3}{n^2+1}\\right)^{n^2}$.",
+     "answer": "$\\frac{n^2+3}{n^2+1} = 1 + \\frac{2}{n^2+1}$, so the limit has the form $1^\\infty$.\n$\\left(1 + \\frac{2}{n^2+1}\\right)^{n^2} = \\left[\\left(1 + \\frac{2}{n^2+1}\\right)^{\\frac{n^2+1}{2}}\\right]^{\\frac{2n^2}{n^2+1}}$.\nThe bracket tends to $e$ and the exponent $\\frac{2n^2}{n^2+1} \\to 2$.\nResult: $e^2$.",
+     "rubric": [
+      "2p: writes the base as $1 + \\frac{2}{n^2+1}$ (form $1^\\infty$)",
+      "3p: uses $(1 + a_n)^{1/a_n} \\to e$ with the exponent rewritten",
+      "2p: correct result $e^2$"
+     ],
+     "refs": [
+      "c5 p9",
+      "s1 p6"
+     ]
+    },
+    {
+     "id": "2b",
+     "points": 7,
+     "q": "Let $x_n = \\frac{n!}{n^n}$, $n \\geq 1$. Compute $\\lim_{n\\to\\infty} \\frac{x_{n+1}}{x_n}$, then deduce $\\lim_{n\\to\\infty} x_n$ and $\\lim_{n\\to\\infty} \\sqrt[n]{x_n}$.",
+     "answer": "$\\frac{x_{n+1}}{x_n} = \\frac{(n+1)!}{(n+1)^{n+1}} \\cdot \\frac{n^n}{n!} = \\frac{n^n}{(n+1)^n} = \\frac{1}{(1+\\frac{1}{n})^n} \\to \\frac{1}{e}$.\nRatio criterion for sequences: the limit $\\frac{1}{e} < 1$ (and $x_n > 0$), so $\\lim x_n = 0$.\nRatio implies root: if $\\frac{x_{n+1}}{x_n} \\to l$ then $\\sqrt[n]{x_n} \\to l$, so $\\lim \\sqrt[n]{x_n} = \\frac{1}{e}$.",
+     "rubric": [
+      "3p: simplifies the ratio to $\\left(\\frac{n}{n+1}\\right)^n$ and gets $\\frac{1}{e}$",
+      "2p: $\\lim x_n = 0$ by the ratio criterion",
+      "2p: $\\lim \\sqrt[n]{x_n} = \\frac{1}{e}$ (ratio implies root)"
+     ],
+     "refs": [
+      "s1 p2",
+      "s1 p6"
+     ]
+    },
+    {
+     "id": "2c",
+     "points": 10,
+     "q": "Let $x_n = \\left(1+\\frac{1}{n}\\right)^n \\cos\\frac{n\\pi}{2}$, $n \\geq 1$. Find the set of limit points, $\\limsup x_n$, $\\liminf x_n$, and say whether $\\lim x_n$ exists.",
+     "answer": "$\\cos\\frac{n\\pi}{2}$ depends on $n \\bmod 4$: it is $1$ for $n = 4k$, $-1$ for $n = 4k+2$, and $0$ for $n$ odd.\nSubsequences: $x_{4k} = (1+\\frac{1}{4k})^{4k} \\to e$; $x_{4k+2} = -(1+\\frac{1}{4k+2})^{4k+2} \\to -e$; $x_{2k+1} = 0 \\to 0$.\nThese subsequences cover all indices, so the set of limit points is $L = \\{-e, 0, e\\}$.\n$\\limsup x_n = e$, $\\liminf x_n = -e$. They differ, so $\\lim x_n$ does not exist.",
+     "rubric": [
+      "2p: splits into subsequences by $n \\bmod 4$ (or even/odd)",
+      "4p: correct limits $e$, $-e$, $0$ of the subsequences",
+      "3p: $\\limsup = e$, $\\liminf = -e$",
+      "1p: the limit does not exist because they differ"
+     ],
+     "refs": [
+      "c1 p11",
+      "c1 p12",
+      "s2 p3",
+      "s2 p4"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "title": "Series with positive terms",
+   "points": 30,
+   "parts": [
+    {
+     "id": "3a",
+     "points": 8,
+     "q": "Compute the sum of the series $\\sum_{n=1}^{\\infty} \\frac{1}{n(n+2)}$.",
+     "answer": "Partial fractions: $\\frac{1}{n(n+2)} = \\frac{1}{2}\\left(\\frac{1}{n} - \\frac{1}{n+2}\\right)$.\n$s_n = \\frac{1}{2}\\left(1 + \\frac{1}{2} - \\frac{1}{n+1} - \\frac{1}{n+2}\\right)$ (telescoping: only the first two positive and the last two negative terms remain).\n$\\lim s_n = \\frac{1}{2} \\cdot \\frac{3}{2} = \\frac{3}{4}$. The series converges and its sum is $\\frac{3}{4}$.",
+     "rubric": [
+      "2p: correct partial fraction decomposition",
+      "4p: correct partial sum $s_n$ after telescoping",
+      "2p: sum $= \\frac{3}{4}$"
+     ],
+     "refs": [
+      "c2 p4",
+      "c2 p5",
+      "s2 p6"
+     ]
+    },
+    {
+     "id": "3b",
+     "points": 10,
+     "q": "Study the convergence of $\\sum_{n=1}^{\\infty} x_n$, where $x_n = \\frac{(2n)!}{4^n (n!)^2}$.",
+     "answer": "Ratio criterion: $\\frac{x_{n+1}}{x_n} = \\frac{(2n+2)(2n+1)}{4(n+1)^2} = \\frac{2n+1}{2n+2} \\to 1$: the criterion does not decide.\nRaabe-Duhamel: $\\frac{x_n}{x_{n+1}} = \\frac{2n+2}{2n+1}$, so $n\\left(\\frac{x_n}{x_{n+1}} - 1\\right) = \\frac{n}{2n+1} \\to \\frac{1}{2}$.\n$\\frac{1}{2} < 1$, so the series diverges.",
+     "rubric": [
+      "3p: ratio $\\frac{2n+1}{2n+2} \\to 1$, criterion does not decide",
+      "5p: Raabe-Duhamel limit $= \\frac{1}{2}$",
+      "2p: conclusion: divergent (limit $< 1$)"
+     ],
+     "refs": [
+      "c2 p10",
+      "c2 p11",
+      "s3 p3",
+      "s3 p5"
+     ]
+    },
+    {
+     "id": "3c",
+     "points": 5,
+     "q": "Study the convergence of $\\sum_{n=1}^{\\infty} \\left(\\frac{n}{2n+1}\\right)^n$.",
+     "answer": "Root criterion: $\\sqrt[n]{x_n} = \\frac{n}{2n+1} \\to \\frac{1}{2} < 1$, so the series converges.",
+     "rubric": [
+      "3p: chooses the root criterion and computes $\\frac{1}{2}$",
+      "2p: concludes convergent"
+     ],
+     "refs": [
+      "c2 p11",
+      "s2 p8"
+     ]
+    },
+    {
+     "id": "3d",
+     "points": 7,
+     "q": "Study the convergence of $\\sum_{n=2}^{\\infty} \\frac{1}{n \\ln^2 n}$.",
+     "answer": "$x_n = \\frac{1}{n \\ln^2 n} \\geq 0$ and decreasing, so the condensation criterion applies.\n$2^n x_{2^n} = 2^n \\cdot \\frac{1}{2^n (n \\ln 2)^2} = \\frac{1}{\\ln^2 2} \\cdot \\frac{1}{n^2}$.\n$\\sum \\frac{1}{n^2}$ converges (generalised harmonic, $\\alpha = 2 > 1$), so the given series converges.",
+     "rubric": [
+      "2p: checks the hypotheses (positive, decreasing) and uses condensation",
+      "3p: computes $2^n x_{2^n} = \\frac{1}{\\ln^2 2 \\cdot n^2}$",
+      "2p: convergent by comparison with $\\sum \\frac{1}{n^2}$"
+     ],
+     "refs": [
+      "c2 p12",
+      "s3 p6"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "title": "Series with arbitrary terms",
+   "points": 24,
+   "parts": [
+    {
+     "id": "4a",
+     "points": 12,
+     "q": "Show that $\\sum_{n=1}^{\\infty} \\frac{(-1)^n}{\\sqrt{n}}$ is convergent but not absolutely convergent.",
+     "answer": "Leibniz: $a_n = \\frac{1}{\\sqrt{n}} \\geq 0$ is decreasing and $\\lim a_n = 0$, so $\\sum (-1)^n a_n$ converges.\nAbsolute values: $\\sum \\frac{1}{\\sqrt{n}} = \\sum \\frac{1}{n^{1/2}}$ is the generalised harmonic series with $\\alpha = \\frac{1}{2} \\leq 1$, divergent.\nSo the series is convergent but not absolutely convergent (semi-convergent).",
+     "rubric": [
+      "3p: Leibniz hypotheses checked (decreasing, limit 0)",
+      "3p: concludes the series converges",
+      "4p: $\\sum \\frac{1}{\\sqrt{n}}$ diverges ($\\alpha = \\frac{1}{2} \\leq 1$)",
+      "2p: final: convergent, not absolutely convergent"
+     ],
+     "refs": [
+      "c2 p15",
+      "c2 p8",
+      "c2 p16",
+      "c2 p17",
+      "s4 p11"
+     ]
+    },
+    {
+     "id": "4b",
+     "points": 8,
+     "q": "Study the convergence of $\\sum_{n=1}^{\\infty} \\frac{\\sin n}{n^2}$.",
+     "answer": "$\\left|\\frac{\\sin n}{n^2}\\right| \\leq \\frac{1}{n^2}$ and $\\sum \\frac{1}{n^2}$ converges.\nBy the comparison criterion $\\sum \\left|\\frac{\\sin n}{n^2}\\right|$ converges, so the series is absolutely convergent, hence convergent.",
+     "rubric": [
+      "2p: the bound $|\\sin n| \\leq 1$",
+      "3p: comparison with $\\sum \\frac{1}{n^2}$",
+      "3p: absolutely convergent implies convergent"
+     ],
+     "refs": [
+      "c2 p12",
+      "c2 p14"
+     ]
+    },
+    {
+     "id": "4c",
+     "points": 4,
+     "q": "Give an example of two divergent series whose sum (term by term) is convergent.",
+     "answer": "Example: $x_n = 1$, $y_n = -1$. $\\sum 1$ and $\\sum (-1)$ diverge (terms do not tend to $0$), but $\\sum (x_n + y_n) = \\sum 0 = 0$ converges.\n(Any correct example is fine, e.g. $x_n = \\frac{1}{n}$, $y_n = -\\frac{1}{n}$.)",
+     "rubric": [
+      "2p: two series that are really divergent (justified)",
+      "2p: their sum is convergent"
+     ],
+     "refs": [
+      "c2 p10"
+     ]
+    }
+   ]
+  }
+ ]
+}

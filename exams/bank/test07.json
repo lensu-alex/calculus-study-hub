@@ -1,0 +1,268 @@
+{
+ "id": "test07",
+ "title": "Practice test 7",
+ "kind": "practice",
+ "focus": "Final-style, all chapters: Taylor series and partial derivatives with the proof that a bounded derivative gives uniform continuity, Raabe-Duhamel, limit comparison, Leibniz, a region under a parabola plus a point, ln x and uniform continuity, power series sums by differentiation, differentiability at the origin.",
+ "minutes": 120,
+ "total": 100,
+ "subjects": [
+  {
+   "n": 1,
+   "title": "Theory: Taylor series, several variables, uniform continuity",
+   "points": 20,
+   "parts": [
+    {
+     "id": "1a",
+     "points": 5,
+     "q": "Let $I$ be a nondegenerate interval, $f \\in C^\\infty(I)$ and $a \\in I$. Define the Taylor series of $f$ at $a$ and state when it converges to $f(x)$.",
+     "answer": "The Taylor series of $f$ at $a$ is the power series $\\sum_{n=0}^{\\infty} \\frac{f^{(n)}(a)}{n!}(x-a)^n$.\nTheorem: for $x \\in I$, $x \\neq a$, the Taylor series converges at $x$ and has sum $f(x)$ if and only if $\\lim_{n\\to\\infty} R_n(x) = 0$, where $R_n(x)$ is the Lagrange remainder of order $n$ of Taylor's formula.",
+     "rubric": [
+      "2p: the series $\\sum \\frac{f^{(n)}(a)}{n!}(x-a)^n$",
+      "3p: the theorem with $R_n(x) \\to 0$"
+     ],
+     "refs": [
+      "c8 p1",
+      "c6 p11"
+     ]
+    },
+    {
+     "id": "1b",
+     "points": 5,
+     "q": "Let $A \\subseteq \\mathbb{R}^p$, $a \\in \\mathring{A}$ and $f : A \\to \\mathbb{R}$. Define the partial derivative $\\frac{\\partial f}{\\partial x_i}(a)$ and state the differentiability criterion.",
+     "answer": "$\\frac{\\partial f}{\\partial x_i}(a) = \\lim_{t\\to 0} \\frac{f(a + t e_i) - f(a)}{t}$ (if it exists in $\\mathbb{R}$), where $e_i = (0,\\dots,0,1,0,\\dots,0)$ has $1$ on position $i$.\nCriterion: if there is a neighbourhood $V$ of $a$, $V \\subseteq \\mathring{A}$, on which $f$ has all partial derivatives, and these partial derivatives are continuous at $a$, then $f$ is differentiable at $a$.",
+     "rubric": [
+      "2p: partial derivative as a limit along $e_i$",
+      "3p: differentiability criterion (partials exist near $a$ and are continuous at $a$)"
+     ],
+     "refs": [
+      "c8 p13",
+      "c8 p19"
+     ]
+    },
+    {
+     "id": "1c",
+     "points": 10,
+     "q": "Let $I \\subseteq \\mathbb{R}$ be a nondegenerate interval and $f : I \\to \\mathbb{R}$ differentiable with $|f'(x)| \\leq M$ for all $x \\in I$ ($M > 0$). Prove that $f$ is uniformly continuous.",
+     "answer": "Let $x, y \\in I$, $x < y$. $[x,y] \\subseteq I$, $f$ is continuous on $[x,y]$ and differentiable on $(x,y)$, so by Lagrange $\\exists c \\in (x,y)$ with $f(y) - f(x) = f'(c)(y - x)$.\nHence $|f(x) - f(y)| \\leq M|x - y|$ for all $x, y \\in I$.\nLet $\\varepsilon > 0$ and $\\delta_\\varepsilon = \\frac{\\varepsilon}{M}$. If $|x - y| < \\delta_\\varepsilon$ then $|f(x) - f(y)| \\leq M|x-y| < \\varepsilon$.\nSo $f$ is uniformly continuous on $I$.",
+     "rubric": [
+      "4p: Lagrange on $[x,y]$",
+      "2p: the estimate $|f(x) - f(y)| \\leq M|x-y|$",
+      "4p: choice $\\delta = \\varepsilon / M$ and the definition checked"
+     ],
+     "refs": [
+      "c6 p14",
+      "c6 p3",
+      "c6 p12"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "title": "Series",
+   "points": 18,
+   "parts": [
+    {
+     "id": "2a",
+     "points": 8,
+     "q": "Study the convergence of $\\sum_{n=1}^{\\infty} \\frac{1 \\cdot 3 \\cdot 5 \\cdots (2n-1)}{2 \\cdot 4 \\cdot 6 \\cdots (2n)} \\cdot \\frac{1}{2n+1}$.",
+     "answer": "$\\frac{x_{n+1}}{x_n} = \\frac{2n+1}{2n+2} \\cdot \\frac{2n+1}{2n+3} \\to 1$: the ratio criterion does not decide.\nRaabe-Duhamel: $\\frac{x_n}{x_{n+1}} = \\frac{(2n+2)(2n+3)}{(2n+1)^2}$, so $n\\left(\\frac{x_n}{x_{n+1}} - 1\\right) = n \\cdot \\frac{6n + 5}{(2n+1)^2} \\to \\frac{6}{4} = \\frac{3}{2}$.\n$\\frac{3}{2} > 1$, so the series converges.",
+     "rubric": [
+      "2p: ratio $\\to 1$",
+      "4p: Raabe-Duhamel limit $\\frac{3}{2}$",
+      "2p: convergent"
+     ],
+     "refs": [
+      "c2 p11",
+      "s3 p4",
+      "s3 p5",
+      "c2 p15"
+     ]
+    },
+    {
+     "id": "2b",
+     "points": 4,
+     "q": "Study the convergence of $\\sum_{n=1}^{\\infty} \\sin\\frac{1}{n^2}$.",
+     "answer": "Terms are positive. $\\frac{\\sin(1/n^2)}{1/n^2} \\to 1 \\in (0,\\infty)$, so the series has the same nature as $\\sum \\frac{1}{n^2}$, which converges. Convergent.",
+     "rubric": [
+      "2p: limit comparison with $\\frac{1}{n^2}$, limit 1",
+      "2p: convergent"
+     ],
+     "refs": [
+      "c2 p13",
+      "s3 p11"
+     ]
+    },
+    {
+     "id": "2c",
+     "points": 6,
+     "q": "Study the convergence and the absolute convergence of $\\sum_{n=1}^{\\infty} (-1)^n \\frac{n}{n^2+1}$.",
+     "answer": "$a_n = \\frac{n}{n^2+1}$: $g(x) = \\frac{x}{x^2+1}$ has $g'(x) = \\frac{1 - x^2}{(x^2+1)^2} \\leq 0$ for $x \\geq 1$, so $(a_n)$ is decreasing; $a_n \\to 0$. Leibniz: convergent.\n$\\frac{a_n}{1/n} = \\frac{n^2}{n^2+1} \\to 1$, so $\\sum a_n$ behaves like $\\sum \\frac{1}{n}$: divergent.\nConvergent, not absolutely convergent.",
+     "rubric": [
+      "3p: Leibniz hypotheses and convergence",
+      "2p: absolute series diverges (comparison with $\\frac{1}{n}$)",
+      "1p: conclusion"
+     ],
+     "refs": [
+      "c2 p15",
+      "c2 p13",
+      "s4 p11"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "title": "Topological analysis in the plane",
+   "points": 14,
+   "parts": [
+    {
+     "id": "3a",
+     "points": 14,
+     "q": "In $(\\mathbb{R}^2, d_2)$ let $A = \\{(x,y) \\in \\mathbb{R}^2 \\mid y > x^2\\} \\cup \\{(0,-1)\\}$. Find $\\mathring{A}$, $\\overline{A}$, $A'$, $\\operatorname{Fr}(A)$, $\\operatorname{Iso}(A)$.",
+     "answer": "$D = \\{y > x^2\\}$ (strictly above the parabola) is open; $(0,-1) \\notin D$ since $-1 < 0$.\nInterior: $D \\subseteq \\mathring{A}$; $(0,-1)$ is not interior (small disks around it contain points not in $A$). $\\mathring{A} = \\{y > x^2\\}$.\nClosure: $\\overline{A} = \\{y \\geq x^2\\} \\cup \\{(0,-1)\\}$ (points on the parabola are limits of points above it; this set is closed).\nDerived set: $A' = \\{y \\geq x^2\\}$; the disk $B((0,-1), \\frac{1}{2})$ contains no other point of $A$, so $(0,-1) \\notin A'$.\nBoundary: $\\operatorname{Fr}(A) = \\{y = x^2\\} \\cup \\{(0,-1)\\}$.\nIsolated points: $\\operatorname{Iso}(A) = \\{(0,-1)\\}$.",
+     "rubric": [
+      "3p: interior",
+      "3p: closure",
+      "3p: derived set",
+      "3p: boundary",
+      "2p: isolated points"
+     ],
+     "refs": [
+      "s6 p9",
+      "s6 p12",
+      "s6 p14",
+      "c4 p12"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "title": "Uniform continuity",
+   "points": 14,
+   "parts": [
+    {
+     "id": "4a",
+     "points": 6,
+     "q": "Show that $f : [1, \\infty) \\to \\mathbb{R}$, $f(x) = \\ln x$ is uniformly continuous.",
+     "answer": "$f'(x) = \\frac{1}{x}$ and $0 < f'(x) \\leq 1$ on $[1,\\infty)$. A differentiable function with bounded derivative on an interval is u.c. So $f$ is u.c. on $[1,\\infty)$.",
+     "rubric": [
+      "3p: $|f'(x)| \\leq 1$ on $[1,\\infty)$",
+      "3p: bounded derivative criterion, u.c."
+     ],
+     "refs": [
+      "c6 p14",
+      "s7 p8"
+     ]
+    },
+    {
+     "id": "4b",
+     "points": 8,
+     "q": "Show that $g : (0, 1] \\to \\mathbb{R}$, $g(x) = \\ln x$ is not uniformly continuous.",
+     "answer": "Let $x_n = \\frac{1}{n}$, $y_n = \\frac{1}{2n}$ in $(0,1]$. $x_n - y_n = \\frac{1}{2n} \\to 0$.\n$g(x_n) - g(y_n) = \\ln\\frac{1}{n} - \\ln\\frac{1}{2n} = \\ln 2 \\not\\to 0$.\nBy the sequential criterion $g$ is not u.c. (Alternatively: $\\lim_{x\\to 0^+}\\ln x = -\\infty$, so $g$ has no continuous extension to $[0,1]$.)",
+     "rubric": [
+      "3p: sequences with difference tending to 0",
+      "3p: $g(x_n) - g(y_n) = \\ln 2$",
+      "2p: conclusion"
+     ],
+     "refs": [
+      "c6 p14",
+      "c6 p15",
+      "s7 p9"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "title": "Power series",
+   "points": 18,
+   "parts": [
+    {
+     "id": "5a",
+     "points": 5,
+     "q": "Write the MacLaurin series of $f(x) = \\frac{1}{1+2x}$ and the interval where it equals $f$.",
+     "answer": "Geometric series with ratio $-2x$: $\\frac{1}{1+2x} = \\sum_{n=0}^{\\infty} (-2x)^n = \\sum_{n=0}^{\\infty} (-1)^n 2^n x^n$, valid for $|2x| < 1$, i.e. $x \\in (-\\frac{1}{2}, \\frac{1}{2})$ ($R = \\frac{1}{2}$).",
+     "rubric": [
+      "3p: series $\\sum (-1)^n 2^n x^n$",
+      "2p: interval $(-\\frac{1}{2}, \\frac{1}{2})$"
+     ],
+     "refs": [
+      "c8 p6"
+     ]
+    },
+    {
+     "id": "5b",
+     "points": 8,
+     "q": "Find the set of convergence of $\\sum_{n=1}^{\\infty} n x^n$ and its sum (use term-by-term differentiation).",
+     "answer": "$\\frac{|a_{n+1}|}{|a_n|} = \\frac{n+1}{n} \\to 1$, so $R = 1$. At $x = \\pm 1$, $|n x^n| = n \\not\\to 0$: divergent. $M = (-1,1)$.\nFor $|x| < 1$: $\\sum_{n=0}^{\\infty} x^n = \\frac{1}{1-x}$. Differentiating term by term (same radius): $\\sum_{n=1}^{\\infty} n x^{n-1} = \\frac{1}{(1-x)^2}$.\nMultiply by $x$: $\\sum_{n=1}^{\\infty} n x^n = \\frac{x}{(1-x)^2}$ on $(-1,1)$.",
+     "rubric": [
+      "2p: $R = 1$",
+      "2p: endpoints diverge, $M = (-1,1)$",
+      "4p: sum $\\frac{x}{(1-x)^2}$ by differentiating the geometric series"
+     ],
+     "refs": [
+      "c7 p17",
+      "c7 p22",
+      "c7 p23"
+     ]
+    },
+    {
+     "id": "5c",
+     "points": 5,
+     "q": "Find the set of convergence of $\\sum_{n=1}^{\\infty} \\frac{x^n}{n^2}$.",
+     "answer": "$\\sqrt[n]{\\frac{1}{n^2}} \\to 1$, so $R = 1$. At $x = \\pm 1$: $\\left|\\frac{(\\pm 1)^n}{n^2}\\right| = \\frac{1}{n^2}$, absolutely convergent. $M = [-1, 1]$.",
+     "rubric": [
+      "2p: $R = 1$",
+      "3p: both endpoints converge, $M = [-1,1]$"
+     ],
+     "refs": [
+      "c7 p17",
+      "c7 p18"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "title": "Functions of several variables",
+   "points": 16,
+   "parts": [
+    {
+     "id": "6a",
+     "points": 6,
+     "q": "Let $f(x,y) = x^3 + 2xy^2 - y$. Compute $df(1,1)$.",
+     "answer": "$\\frac{\\partial f}{\\partial x} = 3x^2 + 2y^2$, $\\frac{\\partial f}{\\partial y} = 4xy - 1$, continuous, so $f$ is differentiable.\nAt $(1,1)$: $\\frac{\\partial f}{\\partial x} = 5$, $\\frac{\\partial f}{\\partial y} = 3$.\n$df(1,1) = 5\\,dx + 3\\,dy$.",
+     "rubric": [
+      "2p: partial derivatives",
+      "2p: values 5 and 3",
+      "2p: $df(1,1) = 5\\,dx + 3\\,dy$"
+     ],
+     "refs": [
+      "c8 p19",
+      "c8 p21"
+     ]
+    },
+    {
+     "id": "6b",
+     "points": 10,
+     "q": "Let $f : \\mathbb{R}^2 \\to \\mathbb{R}$, $f(x,y) = \\frac{x^2 y}{x^2 + y^2}$ for $(x,y) \\neq (0,0)$, $f(0,0) = 0$. Show that $f$ is continuous at $(0,0)$, compute the partial derivatives at $(0,0)$, and show that $f$ is not differentiable at $(0,0)$.",
+     "answer": "Continuity: $\\frac{x^2}{x^2+y^2} \\leq 1$, so $|f(x,y)| \\leq |y| \\to 0$; $f$ is continuous at $(0,0)$.\nPartials: $f(t,0) = 0$ and $f(0,t) = 0$, so $\\frac{\\partial f}{\\partial x}(0,0) = \\lim_{t\\to 0}\\frac{0}{t} = 0$ and $\\frac{\\partial f}{\\partial y}(0,0) = 0$.\nIf $f$ were differentiable, $df(0,0) = 0$ and we would need $\\lim_{(x,y)\\to(0,0)} \\frac{f(x,y)}{\\sqrt{x^2+y^2}} = 0$.\nAlong $y = x$, $x > 0$: $\\frac{f(x,x)}{\\sqrt{2}\\, x} = \\frac{x/2}{\\sqrt{2}\\, x} = \\frac{1}{2\\sqrt{2}} \\neq 0$.\nSo $f$ is not differentiable at $(0,0)$.",
+     "rubric": [
+      "3p: continuity via $|f| \\leq |y|$",
+      "3p: both partial derivatives are 0",
+      "4p: the differentiability limit fails (e.g. along $y = x$ it equals $\\frac{1}{2\\sqrt{2}}$)"
+     ],
+     "refs": [
+      "c8 p22",
+      "c8 p23",
+      "c8 p25",
+      "c8 p26",
+      "c8 p14"
+     ]
+    }
+   ]
+  }
+ ]
+}

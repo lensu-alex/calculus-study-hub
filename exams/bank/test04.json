@@ -1,0 +1,242 @@
+{
+ "id": "test04",
+ "title": "Practice test 4",
+ "kind": "practice",
+ "focus": "Course order c5-c6: Rolle and Lagrange with the proof of Lagrange, inequalities and identities from the mean value theorem, L'Hospital limits, Taylor polynomials with the Lagrange remainder, uniform continuity, extrema on a compact interval.",
+ "minutes": 120,
+ "total": 100,
+ "subjects": [
+  {
+   "n": 1,
+   "title": "Theory: mean value theorems and uniform continuity",
+   "points": 20,
+   "parts": [
+    {
+     "id": "1a",
+     "points": 6,
+     "q": "State Rolle's theorem and Lagrange's theorem (with all hypotheses).",
+     "answer": "Rolle: let $a < b$ and $f : [a,b] \\to \\mathbb{R}$ continuous on $[a,b]$, differentiable on $(a,b)$, with $f(a) = f(b)$. Then $\\exists c \\in (a,b)$ with $f'(c) = 0$.\nLagrange: let $a < b$ and $f : [a,b] \\to \\mathbb{R}$ continuous on $[a,b]$ and differentiable on $(a,b)$. Then $\\exists c \\in (a,b)$ with $f'(c) = \\frac{f(b) - f(a)}{b - a}$.",
+     "rubric": [
+      "3p: Rolle (three hypotheses and conclusion)",
+      "3p: Lagrange (hypotheses and conclusion)"
+     ],
+     "refs": [
+      "c6 p3"
+     ]
+    },
+    {
+     "id": "1b",
+     "points": 4,
+     "q": "Let $(X,d_1)$, $(Y,d_2)$ be metric spaces, $\\emptyset \\neq A \\subset X$ and $f : A \\to Y$. Define: $f$ is uniformly continuous on $A$. What is the difference from continuity on $A$?",
+     "answer": "$f$ is uniformly continuous if $\\forall \\varepsilon > 0$, $\\exists \\delta_\\varepsilon > 0$ such that $\\forall x, y \\in A$ with $d_1(x,y) < \\delta_\\varepsilon$ we have $d_2(f(x), f(y)) < \\varepsilon$.\nFor continuity, $\\delta$ may depend on the point as well as on $\\varepsilon$; here one $\\delta_\\varepsilon$ works for all points. Uniformly continuous implies continuous, not conversely.",
+     "rubric": [
+      "3p: correct definition",
+      "1p: the difference ($\\delta$ does not depend on the point)"
+     ],
+     "refs": [
+      "c6 p12",
+      "c6 p13"
+     ]
+    },
+    {
+     "id": "1c",
+     "points": 10,
+     "q": "Prove Lagrange's theorem using Rolle's theorem.",
+     "answer": "Let $m = \\frac{f(b)-f(a)}{b-a}$ and $g : [a,b] \\to \\mathbb{R}$, $g(x) = f(x) - m(x - a)$.\n$g$ is continuous on $[a,b]$ and differentiable on $(a,b)$ (difference of such functions).\n$g(a) = f(a)$ and $g(b) = f(b) - (f(b) - f(a)) = f(a)$, so $g(a) = g(b)$.\nBy Rolle, $\\exists c \\in (a,b)$ with $g'(c) = 0$, i.e. $f'(c) - m = 0$, so $f'(c) = \\frac{f(b)-f(a)}{b-a}$.",
+     "rubric": [
+      "3p: auxiliary function $g(x) = f(x) - m(x-a)$ (or an equivalent one)",
+      "2p: $g$ continuous and differentiable",
+      "3p: $g(a) = g(b)$ checked",
+      "2p: Rolle gives the conclusion"
+     ],
+     "refs": [
+      "c6 p3"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "title": "Derivatives and mean value theorems",
+   "points": 24,
+   "parts": [
+    {
+     "id": "2a",
+     "points": 8,
+     "q": "Using Lagrange's theorem, prove that $\\frac{x}{1+x} < \\ln(1+x) < x$ for every $x > 0$.",
+     "answer": "Apply Lagrange to $f(t) = \\ln(1+t)$ on $[0,x]$: continuous and differentiable, $f'(t) = \\frac{1}{1+t}$.\n$\\exists c \\in (0,x)$: $\\frac{\\ln(1+x) - \\ln 1}{x - 0} = \\frac{1}{1+c}$, so $\\ln(1+x) = \\frac{x}{1+c}$.\nSince $0 < c < x$: $1 < 1 + c < 1 + x$, hence $\\frac{x}{1+x} < \\frac{x}{1+c} < x$.",
+     "rubric": [
+      "2p: correct function and interval",
+      "3p: Lagrange gives $\\ln(1+x) = \\frac{x}{1+c}$",
+      "3p: bounds from $0 < c < x$"
+     ],
+     "refs": [
+      "c6 p3"
+     ]
+    },
+    {
+     "id": "2b",
+     "points": 8,
+     "q": "Prove that $\\operatorname{arctg} x + \\operatorname{arctg}\\frac{1}{x} = \\frac{\\pi}{2}$ for every $x > 0$.",
+     "answer": "Let $f : (0,\\infty) \\to \\mathbb{R}$, $f(x) = \\operatorname{arctg} x + \\operatorname{arctg}\\frac{1}{x}$.\n$f'(x) = \\frac{1}{1+x^2} + \\frac{1}{1+\\frac{1}{x^2}} \\cdot \\left(-\\frac{1}{x^2}\\right) = \\frac{1}{1+x^2} - \\frac{1}{x^2+1} = 0$.\n$(0,\\infty)$ is an interval and $f' = 0$ on it, so $f$ is constant (corollary of Lagrange).\n$f(1) = \\frac{\\pi}{4} + \\frac{\\pi}{4} = \\frac{\\pi}{2}$, so $f(x) = \\frac{\\pi}{2}$ for all $x > 0$.",
+     "rubric": [
+      "3p: derivative computed with the chain rule, equal to 0",
+      "3p: constant on an interval (corollary)",
+      "2p: value at $x = 1$ gives $\\frac{\\pi}{2}$"
+     ],
+     "refs": [
+      "c6 p4",
+      "c6 p1"
+     ]
+    },
+    {
+     "id": "2c",
+     "points": 8,
+     "q": "Compute, using L'Hospital's rule: a) $\\lim_{x\\to 0} \\frac{x - \\sin x}{x^3}$; b) $\\lim_{x \\to 0,\\, x > 0} x \\ln x$.",
+     "answer": "a) Form $\\frac{0}{0}$. L'Hospital: $\\frac{1 - \\cos x}{3x^2}$, still $\\frac{0}{0}$; again: $\\frac{\\sin x}{6x} \\to \\frac{1}{6}$. Result $\\frac{1}{6}$.\nb) $x \\ln x = \\frac{\\ln x}{1/x}$, form $\\frac{-\\infty}{\\infty}$. L'Hospital: $\\frac{1/x}{-1/x^2} = -x \\to 0$. Result $0$.",
+     "rubric": [
+      "2p: a) L'Hospital applied correctly (twice, or once plus a remarkable limit)",
+      "2p: a) result $\\frac{1}{6}$",
+      "2p: b) rewritten as a quotient",
+      "2p: b) result $0$"
+     ],
+     "refs": [
+      "c6 p6",
+      "c6 p7",
+      "s3 p1"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "title": "Taylor's formula",
+   "points": 20,
+   "parts": [
+    {
+     "id": "3a",
+     "points": 8,
+     "q": "Write the Taylor formula of order $3$ with Lagrange remainder for $f(x) = \\ln(1+x)$ at $a = 0$, $x > -1$.",
+     "answer": "$f'(x) = \\frac{1}{1+x}$, $f''(x) = -\\frac{1}{(1+x)^2}$, $f'''(x) = \\frac{2}{(1+x)^3}$, $f^{(4)}(x) = -\\frac{6}{(1+x)^4}$.\n$f(0) = 0$, $f'(0) = 1$, $f''(0) = -1$, $f'''(0) = 2$.\n$T_3(x) = x - \\frac{x^2}{2} + \\frac{x^3}{3}$.\n$R_3(x) = \\frac{f^{(4)}(c)}{4!} x^4 = -\\frac{x^4}{4(1+c)^4}$ with $c$ between $0$ and $x$.\nSo $\\ln(1+x) = x - \\frac{x^2}{2} + \\frac{x^3}{3} - \\frac{x^4}{4(1+c)^4}$.",
+     "rubric": [
+      "3p: derivatives up to order 4",
+      "3p: $T_3(x) = x - \\frac{x^2}{2} + \\frac{x^3}{3}$",
+      "2p: remainder $-\\frac{x^4}{4(1+c)^4}$, $c$ between 0 and $x$"
+     ],
+     "refs": [
+      "c6 p10",
+      "c6 p11"
+     ]
+    },
+    {
+     "id": "3b",
+     "points": 6,
+     "q": "Use 3a to approximate $\\ln 1.1$ and give an upper bound for the error.",
+     "answer": "$T_3(0.1) = 0.1 - 0.005 + 0.000333\\ldots = 0.095333\\ldots$ (exactly $\\frac{143}{1500}$).\nError: $|R_3(0.1)| = \\frac{0.1^4}{4(1+c)^4} < \\frac{0.0001}{4} = 0.000025$, since $c \\in (0, 0.1)$ gives $(1+c)^4 > 1$.\n(Check: $\\ln 1.1 = 0.0953102\\ldots$, error about $0.0000232$.)",
+     "rubric": [
+      "3p: $T_3(0.1) \\approx 0.09533$",
+      "3p: error bound $< 0.000025$ with justification"
+     ],
+     "refs": [
+      "c6 p11"
+     ]
+    },
+    {
+     "id": "3c",
+     "points": 6,
+     "q": "Compute $\\lim_{x \\to 0} \\frac{e^x - 1 - x - \\frac{x^2}{2}}{x^3}$.",
+     "answer": "Taylor at 0: $e^x = 1 + x + \\frac{x^2}{2} + \\frac{x^3}{6} + \\frac{e^c}{24}x^4$, $c$ between $0$ and $x$.\nSo the fraction is $\\frac{1}{6} + \\frac{e^c}{24} x \\to \\frac{1}{6}$ (since $e^c$ stays bounded near 0).\n(L'Hospital three times gives the same.) Result $\\frac{1}{6}$.",
+     "rubric": [
+      "3p: Taylor expansion of $e^x$ (or L'Hospital)",
+      "3p: result $\\frac{1}{6}$"
+     ],
+     "refs": [
+      "c6 p10",
+      "c6 p11"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "title": "Uniform continuity",
+   "points": 24,
+   "parts": [
+    {
+     "id": "4a",
+     "points": 8,
+     "q": "Show that $f : [0,\\infty) \\to \\mathbb{R}$, $f(x) = \\sqrt{x}$ is uniformly continuous.",
+     "answer": "On $[1, \\infty)$: $f'(x) = \\frac{1}{2\\sqrt{x}}$ and $|f'(x)| \\leq \\frac{1}{2}$, bounded derivative on an interval, so $f$ is u.c. on $[1,\\infty)$.\nOn $[0,1]$: closed and bounded, hence compact (Heine-Borel); $f$ continuous on a compact set, so u.c. on $[0,1]$.\n$f$ is u.c. on $[0,1] = A \\cap (-\\infty, 1]$ and on $[1,\\infty) = A \\cap [1,\\infty)$, so $f$ is u.c. on $[0,\\infty)$.",
+     "rubric": [
+      "3p: bounded derivative on $[1,\\infty)$",
+      "3p: compact interval $[0,1]$",
+      "2p: gluing the two pieces at 1"
+     ],
+     "refs": [
+      "s7 p6",
+      "s7 p7",
+      "c6 p14",
+      "c6 p15",
+      "c6 p13"
+     ]
+    },
+    {
+     "id": "4b",
+     "points": 8,
+     "q": "Show that $f : \\mathbb{R} \\to \\mathbb{R}$, $f(x) = x^2$ is not uniformly continuous.",
+     "answer": "Use the sequential criterion. Let $x_n = n + \\frac{1}{n}$, $y_n = n$. Then $x_n - y_n = \\frac{1}{n} \\to 0$.\n$f(x_n) - f(y_n) = \\left(n + \\frac{1}{n}\\right)^2 - n^2 = 2 + \\frac{1}{n^2} \\to 2 \\neq 0$.\nSo $f$ is not uniformly continuous.",
+     "rubric": [
+      "3p: two sequences with $x_n - y_n \\to 0$",
+      "3p: $f(x_n) - f(y_n) \\to 2$",
+      "2p: conclusion via the sequential criterion"
+     ],
+     "refs": [
+      "c6 p14",
+      "s7 p5"
+     ]
+    },
+    {
+     "id": "4c",
+     "points": 8,
+     "q": "Show that $f : (0,1) \\to \\mathbb{R}$, $f(x) = \\cos\\frac{1}{x}$ is not uniformly continuous.",
+     "answer": "Let $x_n = \\frac{1}{2n\\pi}$ and $y_n = \\frac{1}{(2n+1)\\pi}$, $n \\geq 1$, both in $(0,1)$.\n$x_n - y_n \\to 0 - 0 = 0$.\n$f(x_n) = \\cos(2n\\pi) = 1$, $f(y_n) = \\cos((2n+1)\\pi) = -1$, so $f(x_n) - f(y_n) = 2 \\not\\to 0$.\nHence $f$ is not u.c. (Alternative: if $f$ were u.c. it would extend continuously to $0$, but $\\lim_{x\\to 0^+} \\cos\\frac{1}{x}$ does not exist.)",
+     "rubric": [
+      "3p: suitable sequences in $(0,1)$ with difference tending to 0",
+      "3p: function values 1 and -1",
+      "2p: conclusion"
+     ],
+     "refs": [
+      "s7 p10",
+      "s7 p11",
+      "c6 p14",
+      "c6 p15"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "title": "Extrema",
+   "points": 12,
+   "parts": [
+    {
+     "id": "5a",
+     "points": 12,
+     "q": "Let $f : [-2, 3] \\to \\mathbb{R}$, $f(x) = x^3 - 3x$. Find the local extremum points in $(-2,3)$, then the maximum and minimum of $f$ on $[-2,3]$. Explain why the maximum and minimum exist.",
+     "answer": "$[-2,3]$ is compact and $f$ is continuous, so by Weierstrass' theorem $f$ attains a maximum and a minimum.\n$f'(x) = 3x^2 - 3 = 3(x-1)(x+1)$; $f' > 0$ on $(-2,-1)$, $f' < 0$ on $(-1,1)$, $f' > 0$ on $(1,3)$.\nSo $x = -1$ is a local maximum ($f(-1) = 2$) and $x = 1$ is a local minimum ($f(1) = -2$). (By Fermat, interior extrema must be zeros of $f'$.)\nEndpoints: $f(-2) = -2$, $f(3) = 18$.\nMaximum $= 18$ at $x = 3$; minimum $= -2$, reached at $x = -2$ and $x = 1$.",
+     "rubric": [
+      "2p: existence by Weierstrass (compact domain, continuous function)",
+      "3p: $f'$ and its sign table",
+      "3p: local max at $-1$ (value 2), local min at $1$ (value $-2$)",
+      "4p: global max 18 at 3, global min $-2$ at $-2$ and 1"
+     ],
+     "refs": [
+      "c5 p17",
+      "c6 p2",
+      "c6 p4"
+     ]
+    }
+   ]
+  }
+ ]
+}

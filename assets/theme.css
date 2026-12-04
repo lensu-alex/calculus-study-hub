@@ -1,0 +1,4 @@
+/* Calculus: brick accent. */
+:root { --accent: #a3432b; --accent-soft: #f3dfd6; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --accent: #f0a088; --accent-soft: #402219; --accent-ink: #1f0d07; } }
+:root[data-theme="dark"] { --accent: #f0a088; --accent-soft: #402219; --accent-ink: #1f0d07; }
