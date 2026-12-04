@@ -3,7 +3,7 @@ on all local scripts and stylesheets in index.html and exams.html (GitHub Pages 
 Usage: python3 tools/scripts.py   (from anywhere)"""
 import os, re, pathlib
 root = pathlib.Path(__file__).resolve().parent.parent
-order = ["slides", "meta", "text", "notes", "quiz", "theory", "cheats", "gloss", "drills"]
+order = ["slides", "meta", "text", "deck", "notes", "quiz", "theory", "cheats", "gloss", "drills"]
 def key(f):
     base = f.stem.split("-")[0]
     return (order.index(base) if base in order else 99, f.stem)

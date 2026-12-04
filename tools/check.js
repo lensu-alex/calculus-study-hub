@@ -28,7 +28,7 @@ function tryTex(tex, display, where, s) {
   try { katex.renderToString(tex, { displayMode: display, throwOnError: true, strict: 'ignore' }); }
   catch (e) { err(where, 'KaTeX: ' + e.message.split('\n')[0] + '  in  $' + tex + '$'); }
 }
-const groups = { HUB_NOTES: W.HUB_NOTES, HUB_TEXT: W.HUB_TEXT, HUB_QUIZ: W.HUB_QUIZ, HUB_THEORY: W.HUB_THEORY, HUB_GLOSS: W.HUB_GLOSS, HUB_CMDS: W.HUB_CMDS, HUB_META: W.HUB_META, HUB_DRILLS: W.HUB_DRILLS };
+const groups = { HUB_NOTES: W.HUB_NOTES, HUB_TEXT: W.HUB_TEXT, HUB_QUIZ: W.HUB_QUIZ, HUB_THEORY: W.HUB_THEORY, HUB_GLOSS: W.HUB_GLOSS, HUB_CMDS: W.HUB_CMDS, HUB_META: W.HUB_META, HUB_DRILLS: W.HUB_DRILLS, HUB_DECK: W.HUB_DECK };
 for (const [name, val] of Object.entries(groups)) if (val) for (const [s, where] of strings(val, name)) checkMath(s, where);
 // coverage
 const cover = (name, obj) => DOCS.forEach(d => {
@@ -36,7 +36,11 @@ const cover = (name, obj) => DOCS.forEach(d => {
   d.pages.forEach((p, i) => { if (!obj[d.id][i + 1]) err(`${name}/${d.id}`, `page ${i + 1} missing`); });
   Object.keys(obj[d.id]).forEach(n => { if (+n < 1 || +n > d.pages.length) err(`${name}/${d.id}`, `page ${n} does not exist (doc has ${d.pages.length})`); });
 });
-cover('HUB_NOTES', W.HUB_NOTES); cover('HUB_TEXT', W.HUB_TEXT);
+cover('HUB_NOTES', W.HUB_NOTES); cover('HUB_TEXT', W.HUB_TEXT); cover('HUB_DECK', W.HUB_DECK);
+Object.entries(W.HUB_DECK || {}).forEach(([id, pages]) => Object.entries(pages).forEach(([n, v]) => {
+  if (!Array.isArray(v) || !/^# /.test(v[0] || '')) err(`HUB_DECK/${id}/${n}`, 'must be a list of lines starting with "# Title"');
+  else v.forEach(l => { const m = /^@scan\s+([\d.]+)\s+([\d.]+)\s*$/.exec(l); if (/^@scan/.test(l) && !(m && +m[1] >= 0 && +m[2] <= 1 && +m[1] < +m[2])) err(`HUB_DECK/${id}/${n}`, 'bad @scan line: ' + l); });
+}));
 Object.entries(W.HUB_TEXT || {}).forEach(([id, pages]) => Object.entries(pages).forEach(([n, v]) => { if (!Array.isArray(v) || v.length !== 2 || typeof v[0] !== 'string' || typeof v[1] !== 'string') err(`HUB_TEXT/${id}/${n}`, 'must be [title, text]'); }));
 Object.entries(W.HUB_QUIZ || {}).forEach(([id, qs]) => qs.forEach((q, i) => { if (!q.q || !Array.isArray(q.o) || q.o.length < 3 || !q.e || !q.p) err(`HUB_QUIZ/${id}/${i}`, 'needs q, o (3-4 options), e, p'); if (new Set(q.o).size !== q.o.length) err(`HUB_QUIZ/${id}/${i}`, 'duplicate options'); }));
 (W.HUB_THEORY || []).forEach((t, i) => { if (t.length !== 4 || !DOCS.find(d => d.kind === 'lecture' && d.n === t[2])) err(`HUB_THEORY/${i}`, 'must be [q, a, courseNumber, page] with an existing course number'); });
@@ -62,6 +66,6 @@ if (fs.existsSync(bank)) for (const f of fs.readdirSync(bank).filter(f => f.ends
   });
 }
 const docsWith = o => o ? Object.keys(o).length : 0;
-console.log(`checked: notes for ${docsWith(W.HUB_NOTES)} docs, transcripts for ${docsWith(W.HUB_TEXT)} docs, quiz ${Object.values(W.HUB_QUIZ || {}).flat().length}, theory ${(W.HUB_THEORY || []).length}, glossary ${(W.HUB_GLOSS || []).length}, formulas ${(W.HUB_CMDS || []).length}, drills ${(W.HUB_DRILLS || []).length}, tests ${tests}`);
+console.log(`checked: slides for ${docsWith(W.HUB_DECK)} docs, notes for ${docsWith(W.HUB_NOTES)} docs, transcripts for ${docsWith(W.HUB_TEXT)} docs, quiz ${Object.values(W.HUB_QUIZ || {}).flat().length}, theory ${(W.HUB_THEORY || []).length}, glossary ${(W.HUB_GLOSS || []).length}, formulas ${(W.HUB_CMDS || []).length}, drills ${(W.HUB_DRILLS || []).length}, tests ${tests}`);
 console.log(bad ? `${bad} problem(s)` : 'all good');
 process.exit(bad ? 1 : 0);

@@ -10,7 +10,8 @@ github.com/DanielRusu25/Collage-Classes (and 151fmi.com). Every page is typed ou
 (data/notes-*.js). Mistakes in the notes are pointed out in the explanations.
 
 Pages
-  index.html   notes viewer (handwritten page + explanation + "what is written"), practice exercises, quizzes,
+  index.html   notes viewer: each handwritten page as a typed slide (data/deck-*.js, format in tools/DECK-GUIDE.md;
+               "Original" shows the scan) + explanation, practice exercises, quizzes,
                flashcards, formula sheet, glossary, search. Math is rendered with KaTeX (assets/katex, offline).
   exams.html   practice tests, graded by Claude Code on your laptop (see below).
 
@@ -26,7 +27,7 @@ Folders
 Adding new notes (e.g. "Course 9" appears in the Collage-Classes repo)
   1. Download the PDF into pdfs/, add an entry to tools/docs.json.
   2. python3 -m venv .venv && .venv/bin/pip install pymupdf && .venv/bin/python tools/build.py .
-  3. Write meta/text/notes/quiz/theory/cheats/gloss (and drills for seminars) for it following
+  3. Write deck (typed slide, tools/DECK-GUIDE.md)/meta/text/notes/quiz/theory/cheats/gloss (and drills for seminars) for it following
      tools/CONTENT-GUIDE.md, in a new data/*-N.js set; node tools/check.js must print "all good".
   4. python3 tools/scripts.py   (adds the script tags and bumps ?v= for cache busting)
 

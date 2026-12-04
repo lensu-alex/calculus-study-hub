@@ -6,10 +6,15 @@ const HUB = window.HUB || {};
 const DOCS = window.HUB_DOCS || [];
 const QUIZ = window.HUB_QUIZ || {};
 // Titles/blurbs and the typed transcripts of the handwritten pages live in their own files; merge them in.
-const META = window.HUB_META || {}, TEXT = window.HUB_TEXT || {};
+// The typed slides (HUB_DECK) replace the handwriting; their first line "# Title" is the page title.
+const META = window.HUB_META || {}, TEXT = window.HUB_TEXT || {}, DECK = window.HUB_DECK || {};
 DOCS.forEach(d => {
   Object.assign(d, META[d.id] || {});
-  d.pages.forEach((p, i) => { const t = (TEXT[d.id] || {})[i + 1]; if (t) { p.t = t[0] || p.t; p.x = t[1] || ''; } });
+  d.pages.forEach((p, i) => {
+    const t = (TEXT[d.id] || {})[i + 1], k = (DECK[d.id] || {})[i + 1];
+    if (t) { p.t = t[0] || p.t; p.x = t[1] || ''; }
+    if (k && /^# /.test(k[0])) p.t = k[0].slice(2);
+  });
 });
 const byId = Object.fromEntries(DOCS.map(d => [d.id, d]));
 const LECTURES = DOCS.filter(d => d.kind === 'lecture');
@@ -49,7 +54,7 @@ const fmt = s => byMath(s, t => esc(t).replace(/`([^`]+)`/g, '<code>$1</code>'))
 const pad = n => String(n).padStart(3, '0');
 const img = (d, n) => `slides/${d.id}/${pad(n)}.jpg`;
 const thumb = (d, n) => `thumbs/${d.id}/${pad(n)}.jpg`;
-const pageTitle = (d, n) => { const t = d.pages[n - 1].t; return t.length > 90 ? `Page ${n}` : t; };
+const pageTitle = (d, n) => { const t = d.pages[n - 1].t; return t.length > 220 ? `Page ${n}` : t; };
 const docLabel = d => d.label || d.title;
 const lecNum = d => d.kind === 'lecture' ? String(d.n) : d.kind === 'seminar' ? 'S' + d.n : 'T' + d.n;
 const pct = (a, b) => b ? Math.round(a / b * 100) : 0;
@@ -58,6 +63,49 @@ const onControl = e => !!(e.target.closest && e.target.closest('button, a'));
 // Browsers may refuse or rate-limit replaceState on file:// pages; callers fall back to location.hash.
 const setUrl = h => { try { history.replaceState(null, '', h); return true; } catch (e) { return false; } };
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+/* ---------- typed slides ---------- */
+const deckOf = (d, n) => (DECK[d.id] || {})[n] || null;
+const BOX = { def: 'Definition', thm: 'Theorem', ex: 'Example', proof: 'Proof', rem: 'Remark', sol: 'Solution' };
+// A strip of the handwritten page (for drawings), from fraction a to b of its height.
+const crop = (d, n, a, b) => `<div class="scrop" style="aspect-ratio:${(d.ar / (b - a)).toFixed(4)}"><img src="${img(d, n)}" alt="Drawing from the handwritten page" loading="lazy" style="margin-top:${(-a / d.ar * 100).toFixed(3)}%"></div>`;
+
+// Slide lines (format in tools/DECK-GUIDE.md): "# title", "## sub", "- bullet", "-- sub-bullet", "1. item", "$$…$$",
+// "[def|thm|ex|proof|rem|sol] text" opens a box that "| …" lines continue, "@scan a b" a strip of the scan, "~ footnote".
+function slideHtml(lines, d, n) {
+  let html = '', list = null, box = null;
+  const out = t => { if (box) box.body += t; else html += t; };
+  const closeList = () => { if (list) { out(`</${list}>`); list = null; } };
+  const closeBox = () => { closeList(); if (box) { html += `<div class="sbox ${box.k}"><b>${box.label}</b>${box.body}</div>`; box = null; } };
+  const item = (tag, t, attr = '') => { if (list !== tag) { closeList(); out(`<${tag}>`); list = tag; } out(`<li${attr}>${inline(t)}</li>`); };
+  const line = t => {
+    let m;
+    if (/^\$\$[\s\S]*\$\$$/.test(t.trim())) { closeList(); out(`<div class="sdisp">${esc(t.trim())}</div>`); }
+    else if (t.startsWith('-- ')) item('ul', t.slice(3), ' class="sub"');
+    else if (t.startsWith('- ')) item('ul', t.slice(2));
+    else if ((m = /^(\d+)[.)] (.*)$/.exec(t))) item('ol', m[2], ` value="${m[1]}"`);
+    else { closeList(); out(`<p>${inline(t)}</p>`); }
+  };
+  lines.forEach(l => {
+    let m;
+    if (l === '|' || l.startsWith('| ')) return line(l.slice(2));
+    closeBox();
+    if (l.startsWith('# ')) html += `<h2 class="stitle">${inline(l.slice(2))}</h2>`;
+    else if (l.startsWith('## ')) html += `<h3>${inline(l.slice(3))}</h3>`;
+    else if ((m = /^\[(def|thm|ex|proof|rem|sol)\]\s*(.*)$/.exec(l))) {
+      let label = BOX[m[1]], t = m[2];
+      const named = (m[1] === 'def' || m[1] === 'thm') && /^([^:$]{1,60}):\s+(.+)$/.exec(t);
+      if (named) { label += ' · ' + named[1]; t = named[2]; }
+      box = { k: m[1], label: inline(label), body: '' };
+      if (t) line(t);
+    }
+    else if ((m = /^@scan\s+([\d.]+)\s+([\d.]+)/.exec(l))) html += crop(d, n, +m[1], +m[2]);
+    else if (l.startsWith('~ ')) html += `<p class="sfoot">${inline(l.slice(2))}</p>`;
+    else line(l);
+  });
+  closeBox();
+  return html;
+}
 
 /* ---------- explanations and glossary ---------- */
 const escRe = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -70,7 +118,13 @@ const GLOSS = (window.HUB_GLOSS || []).filter((g, i, all) => all.findIndex(h => 
 });
 const noteOf = (d, n) => (NOTES[d.id] || {})[n] || null;
 const emph = (s, b, i) => s.replace(/\*\*([^*]+)\*\*/g, b).replace(/\*([^*\s][^*]*)\*/g, i);
-const inline = s => byMath(s, t => t.split('`').map((part, i) => i % 2 ? `<code>${esc(part)}</code>` : emph(esc(part), '<strong>$1</strong>', '<em>$1</em>')).join(''));
+// Formulas are swapped for placeholders first, so **bold** and *italics* may contain them.
+const inline = s => {
+  const math = [];
+  const t = String(s).replace(new RegExp(MATH.source, 'g'), x => { math.push(x); return '\u0000' + (math.length - 1) + '\u0000'; });
+  const html = t.split('`').map((part, i) => i % 2 ? `<code>${esc(part)}</code>` : emph(esc(part), '<strong>$1</strong>', '<em>$1</em>')).join('');
+  return html.replace(/\u0000(\d+)\u0000/g, (m, i) => esc(math[i]));
+};
 const notePlain = (d, n) => (noteOf(d, n) || []).map(l => l.startsWith('    ') ? l.trim() : l.replace(/^(- |! )/, '').split(MATH).map((m, j) => j % 2 ? m : m.split('`').map((part, i) => i % 2 ? part : emph(part, '$1', '$1')).join('')).join('')).join(' ');
 
 // Note lines: "- " bullet, four spaces = code, "! " = remember box, anything else a paragraph.
@@ -226,16 +280,18 @@ function viewer(doc, start) {
   setNav('home');
   const N = doc.pages.length, qs = QUIZ[doc.id] || [];
   let n = 0;
+  const hasDeck = !!DECK[doc.id];
   app.innerHTML = `
-  <section class="viewer${doc.ar < 1 ? ' portrait' : ''}${store.get('rail', true) ? '' : ' no-rail'}${store.get('notes', true) ? ' with-notes' : ''}" style="--ar:${doc.ar}">
+  <section class="viewer${doc.ar < 1 ? ' portrait' : ''}${store.get('rail', true) ? '' : ' no-rail'}${store.get('notes', true) ? ' with-notes' : ''}${hasDeck && !store.get('orig', false) ? ' typed-on' : ''}" style="--ar:${doc.ar}">
     <div class="v-head">
       <div>
         <a class="back" href="#/">← All notes</a>
         <h1>${doc.kind === 'lecture' ? `<span class="v-label">${esc(docLabel(doc))}</span>` : ''}${esc(doc.title)}</h1>
       </div>
       <div class="v-actions">
-        <button class="btn ghost" id="railBtn" type="button">Thumbnails</button>
+        <button class="btn ghost" id="railBtn" type="button">Pages</button>
         <button class="btn ghost" id="notesBtn" type="button" aria-pressed="${store.get('notes', true)}">Explanation</button>
+        ${hasDeck ? `<button class="btn ghost" id="origBtn" type="button" aria-pressed="${!!store.get('orig', false)}" title="Show the handwritten page instead of the typed slide (O)">Original</button>` : ''}
         ${qs.length ? `<a class="btn ghost" href="#/quiz/${doc.id}">Quiz · ${qs.length}</a>` : ''}
         ${DRILLS.some(x => x.doc === doc.id) ? `<a class="btn ghost" href="#/drills/${doc.id}">Practice · ${DRILLS.filter(x => x.doc === doc.id).length}</a>` : ''}
         ${doc.url ? `<a class="btn ghost" href="${esc(doc.url)}" target="_blank" rel="noopener">Original PDF</a>` : ''}
@@ -243,13 +299,14 @@ function viewer(doc, start) {
       </div>
     </div>
     <div class="v-body">
-      <aside class="rail" aria-label="Pages">${doc.pages.map((p, i) => `<button type="button" data-n="${i + 1}" title="${esc(pageTitle(doc, i + 1))}"><img loading="lazy" src="${thumb(doc, i + 1)}" alt=""><span>${i + 1}</span></button>`).join('')}</aside>
+      <aside class="rail" aria-label="Pages">${doc.pages.map((p, i) => `<button type="button" data-n="${i + 1}" title="${esc(pageTitle(doc, i + 1))}"><img loading="lazy" src="${thumb(doc, i + 1)}" alt=""><span>${i + 1}</span><em>${fmt(pageTitle(doc, i + 1))}</em></button>`).join('')}</aside>
       <div class="v-main">
         <div class="v-slide">
           <div class="stage-wrap">
             <button class="fs-close" type="button" aria-label="Exit full screen">✕</button>
             <div class="stage">
               <img id="slide" alt="">
+              <article class="typed" id="typed" aria-live="polite"></article>
               <button class="hit prev" type="button" aria-label="Previous page"><span>‹</span></button>
               <button class="hit next" type="button" aria-label="Next page"><span>›</span></button>
             </div>
@@ -264,7 +321,7 @@ function viewer(doc, start) {
         </div>
         <aside class="notes" id="notes" aria-label="Explanation of this page"></aside>
         <div class="v-extra" id="extra"></div>
-        <p class="hint">← → move between pages · E explanation · F full screen · T thumbnails</p>
+        <p class="hint">← → move between pages · E explanation${hasDeck ? ' · O original handwriting' : ''} · F full screen · T page list</p>
       </div>
     </div>
   </section>`;
@@ -277,6 +334,9 @@ function viewer(doc, start) {
     if (k === n) return;
     n = k;
     slide.src = img(doc, n);
+    const deck = deckOf(doc, n);
+    $('#typed').innerHTML = deck ? slideHtml(deck, doc, n) : '<p class="sfoot">This page has no typed version yet: switch to Original.</p>';
+    $('#typed').scrollTop = 0;
     slide.alt = `Page ${n}: ${pageTitle(doc, n)}`;
     $('#count').textContent = `${n} / ${N}`;
     $('#vTitle').innerHTML = fmt(pageTitle(doc, n));
@@ -343,6 +403,7 @@ function viewer(doc, start) {
     try { const r = f.call(wrap); if (r && r.catch) r.catch(fallback); } catch { setFake(true); return; }
     setTimeout(fallback, 400);
   };
+  const toggleOrig = () => { if (!hasDeck) return; const on = !root.classList.toggle('typed-on'); store.set('orig', on); $('#origBtn').setAttribute('aria-pressed', on); };
   const toggleRail = () => { const off = root.classList.toggle('no-rail'); store.set('rail', !off); };
   const toggleNotes = () => { const on = root.classList.toggle('with-notes'); store.set('notes', on); $('#notesBtn').setAttribute('aria-pressed', on); };
 
@@ -354,6 +415,7 @@ function viewer(doc, start) {
   $('.fs-close').onclick = toggleFs;
   $('#railBtn').onclick = toggleRail;
   $('#notesBtn').onclick = toggleNotes;
+  if (hasDeck) $('#origBtn').onclick = toggleOrig;
 
   let tx = null;
   wrap.addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, { passive: true });
@@ -370,6 +432,7 @@ function viewer(doc, start) {
     else if (k === 'Escape' && wrap.classList.contains('fake-fs')) setFake(false);
     else if (k === 't' || k === 'T') toggleRail();
     else if (k === 'e' || k === 'E') toggleNotes();
+    else if (k === 'o' || k === 'O') toggleOrig();
   };
   document.addEventListener('keydown', onKey);
   teardown = () => { document.removeEventListener('keydown', onKey); document.title = `${HUB.name} Study Hub`; document.documentElement.classList.remove('fs-open'); };
