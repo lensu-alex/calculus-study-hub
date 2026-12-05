@@ -1,5 +1,7 @@
 # Handoff
 
+**Last change (2026-12-05):** exams.html also works without the local server (GitHub Pages): it reads `exams/bank/index.json` + the papers, you take a paper and mark yourself against the model answer and rubric (scores in localStorage). Run `python3 exams/make-index.py` after adding or removing a paper in exams/bank/.
+
 **State (2026-12-04):** Calculus study hub built from the CSA/TTCS hubs, for Răzvan Sfetcu's Differential and
 Integral Calculus. Public repo, live on GitHub Pages: https://lensu-alex.github.io/calculus-study-hub/ (published
 2026-12-04 with the user's approval; credit to Daniel Rusu on the home page). Content complete for courses 1-8 and seminars 1-8 (all that exists in the source repo).

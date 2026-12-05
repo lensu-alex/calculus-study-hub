@@ -33,6 +33,7 @@ Adding new notes (e.g. "Course 9" appears in the Collage-Classes repo)
 
 Practice tests (exams.html)
   Start:    python3 exams/server.py --open        (http://localhost:8645/exams.html)
+  No server: exams.html reads exams/bank/index.json and lets you mark yourself (python3 exams/make-index.py after changing the bank)
   Shortcut: sh exams/make-shortcut.sh once per laptop puts "Calculus Tests" on the Desktop.
   Needs python3 and Claude Code (`claude`, logged in). Attempts + grades go to exams/results/ (gitignored,
   synced between laptops with proj data pull / push). Ports: TTCS 8642, CSA 8643, Algebra 8644, Calculus 8645.
