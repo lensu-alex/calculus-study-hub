@@ -55,6 +55,10 @@ const drillIds = new Set();
   if (x.orig && d && d.kind === 'lecture') err(where, 'orig is only for exercises from a seminar or tutoring');
   if (x.id !== undefined) { if (drillIds.has(x.id)) err(where, 'duplicate id'); drillIds.add(x.id); }
 });
+// seminar/tutoring exercises: each one is filed under the course it practises (data/drill-lessons.js)
+const lessonOf = W.HUB_DRILL_LESSON || {};
+(W.HUB_DRILLS || []).forEach(x => { const d = DOCS.find(d => d.id === x.doc); if (d && d.kind !== 'lecture' && x.id && !(DOCS.find(c => c.id === lessonOf[x.id] && c.kind === 'lecture'))) err(`HUB_DRILL_LESSON/${x.id}`, 'seminar exercise needs a course in data/drill-lessons.js'); });
+Object.keys(lessonOf).forEach(id => { if (!(W.HUB_DRILLS || []).some(x => x.id === id)) err(`HUB_DRILL_LESSON/${id}`, 'no exercise with this id'); });
 // practice tests: point sums, references, formulas
 const bank = path.join(root, 'exams', 'bank');
 let tests = 0;

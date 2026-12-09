@@ -29,6 +29,11 @@ data/drills-N.js:
 - a       full worked solution; "\n" separates lines; display math "$$ … $$" alone on a line.
 - ans     the short final answer (one line).
 
+## Which course (seminar and tutoring exercises)
+The page groups everything by COURSE. Every seminar/tutoring exercise needs an entry in data/drill-lessons.js
+(window.HUB_DRILL_LESSON: exercise id → course id, e.g. "s3-o2": "c2"): the course whose definition/theorem/method it
+mainly uses. Course exercises are filed under their own doc automatically.
+
 ## How many
 - Every COURSE lesson: 8–12 new exercises on what that lesson teaches (definitions, theorems, standard computations;
   "prove that …" with short proofs is fine): about 3 easy, 4–5 medium, 2–3 hard. Different from the quiz questions

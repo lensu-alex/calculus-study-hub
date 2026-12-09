@@ -1,6 +1,10 @@
 # Handoff
 
-**Last change (2026-12-09):** Practice page (#/drills) reworked: 244 exercises for EVERY course and seminar, grouped by
+**Later 2026-12-09:** exercises are grouped by COURSE: each seminar exercise is filed under the course it practises
+(data/drill-lessons.js, HUB_DRILL_LESSON id → course; check.js requires an entry for every seminar exercise).
+Seminars 1-2 → c1/c2, 3-4 → c2 (+L'Hôpital c6, metrics c4), 5-6 → c4, 7 → c6, 8 → c7.
+
+**Earlier 2026-12-09:** Practice page (#/drills) reworked: 244 exercises for EVERY course and seminar, grouped by
 lesson, each with a level (Easy/Medium/Hard, filterable); the 56 exercises actually solved in the seminars are typed out
 with their solutions and highlighted "From Seminar N" (field orig). Format: tools/EXERCISE-GUIDE.md (explicit ids; old
 drills got frozen ids "s1:0"… so saved progress survives). New files data/drills-11..14.js. check.js now validates drills

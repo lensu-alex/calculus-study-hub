@@ -28,6 +28,9 @@ const CMDS = (window.HUB_CMDS || []).filter(c => byId[c[2]]).map(c => ({ c: c[0]
 const THEORY = (window.HUB_THEORY || []).filter(t => lecDoc(t[2])).map(t => ({ q: t[0], a: t[1], doc: lecDoc(t[2]), g: lecDoc(t[2]), p: t[3], k: 'q', key: 't|' + t[2] + '|' + t[0] }));
 const GROUPS = LECTURES.map(d => ({ id: d.id, short: String(d.n), title: d.title })).concat(CMDS.some(c => c.g === 'sem') ? [{ id: 'sem', short: 'Sem', title: 'Seminars' }] : []);
 const DRILLS = (window.HUB_DRILLS || []).filter(x => byId[x.doc]).map((x, i) => Object.assign({ id: x.doc + ':' + i }, x));
+// the course an exercise practises: its own doc for course exercises, data/drill-lessons.js for seminar/tutoring ones
+const LESSON_OF = window.HUB_DRILL_LESSON || {};
+DRILLS.forEach(x => { const c = byId[x.doc].kind === 'lecture' ? x.doc : LESSON_OF[x.id]; x.lesson = byId[c] ? c : x.doc; });
 Object.keys(QUIZ).forEach(id => QUIZ[id].forEach((q, i) => { q.id = id + ':' + i; q.doc = id; }));
 const ALLQ = LECTURES.flatMap(d => QUIZ[d.id] || []);
 const KIND = { d: 'definition', t: 'theorem', f: 'formula', m: 'method', q: 'theory' };
@@ -238,7 +241,7 @@ function home() {
     </article>`;
   };
 
-  const docCard = d => { const s = (seen[d.id] || []).length, nd = DRILLS.filter(x => x.doc === d.id).length; return `<a class="doc" href="#/doc/${d.id}/${pos[d.id] || 1}"><img src="${thumb(d, 1)}" alt="" style="aspect-ratio:${d.ar}"><div><h3>${esc(d.title)}</h3><p>${fmt(d.blurb || '')}</p><span>${d.pages.length} pages${s ? ` · ${s} viewed` : ''}${nd ? ` · ${nd} drills` : ''}</span></div></a>`; };
+  const docCard = d => { const s = (seen[d.id] || []).length, nd = DRILLS.filter(x => x.lesson === d.id).length; return `<a class="doc" href="#/doc/${d.id}/${pos[d.id] || 1}"><img src="${thumb(d, 1)}" alt="" style="aspect-ratio:${d.ar}"><div><h3>${esc(d.title)}</h3><p>${fmt(d.blurb || '')}</p><span>${d.pages.length} pages${s ? ` · ${s} viewed` : ''}${nd ? ` · ${nd} drills` : ''}</span></div></a>`; };
   app.innerHTML = `
   <section class="page home">
     <header class="hero">
@@ -293,7 +296,7 @@ function viewer(doc, start) {
         <button class="btn ghost" id="notesBtn" type="button" aria-pressed="${store.get('notes', true)}">Explanation</button>
         ${hasDeck ? `<button class="btn ghost" id="origBtn" type="button" aria-pressed="${!!store.get('orig', false)}" title="Show the handwritten page instead of the typed slide (O)">Original</button>` : ''}
         ${qs.length ? `<a class="btn ghost" href="#/quiz/${doc.id}">Quiz · ${qs.length}</a>` : ''}
-        ${DRILLS.some(x => x.doc === doc.id) ? `<a class="btn ghost" href="#/drills/${doc.id}">Practice · ${DRILLS.filter(x => x.doc === doc.id).length}</a>` : ''}
+        ${DRILLS.some(x => x.doc === doc.id || x.lesson === doc.id) ? `<a class="btn ghost" href="#/drills/${doc.id}">Practice · ${DRILLS.filter(x => (doc.kind === 'lecture' ? x.lesson : x.doc) === doc.id).length}</a>` : ''}
         ${doc.url ? `<a class="btn ghost" href="${esc(doc.url)}" target="_blank" rel="noopener">Original PDF</a>` : ''}
         <button class="btn ghost" id="fsBtn" type="button">Full screen</button>
       </div>
@@ -680,31 +683,34 @@ const fromLabel = d => d.kind === 'lecture' ? docLabel(d) : `${d.kind === 'semin
 
 function drills(only) {
   setNav('drills');
-  const docs = DOCS.filter(d => DRILLS.some(x => x.doc === d.id));
+  // one section per course (seminar exercises sit under the course they practise); a seminar link (#/drills/s3) filters by seminar
+  const docs = DOCS.filter(d => DRILLS.some(x => x.lesson === d.id));
   let pick = byId[only] ? only : store.get('drills.doc', ''), todo = store.get('drills.todo', false);
+  const bySem = id => byId[id] && byId[id].kind !== 'lecture' && !docs.some(d => d.id === id);
   let lvl = store.get('drills.lvl', 0), orig = store.get('drills.orig', false);
-  if (pick && !docs.some(d => d.id === pick)) pick = '';
+  if (pick && !docs.some(d => d.id === pick) && !(bySem(pick) && DRILLS.some(x => x.doc === pick))) pick = '';
   const marks = store.get('drills', {});
   const nOrig = DRILLS.filter(x => x.orig).length;
   app.innerHTML = `
   <section class="page narrow">
     <header class="page-head"><h1>Practice exercises</h1><p>${DRILLS.length} exercises for every lesson, from easy to hard${nOrig ? `. The ${nOrig} marked <span class="drill-orig">From the seminar</span> are the ones actually solved in class, typed out with their solutions` : ''}. Try each one on paper first. Hints open one at a time; the full solution is underneath. Mark what you solved on your own, and the rest stays on your list.</p></header>
-    <div class="lec-pick" id="dDocs" role="group" aria-label="Lessons"><span class="lec-pick-label">Lesson</span><button type="button" class="lec-chip" data-d="">All</button>${docs.map(d => `<button type="button" class="lec-chip" data-d="${d.id}" title="${esc(docLabel(d) + ': ' + d.title)}">${esc(lecNum(d))}</button>`).join('')}</div>
+    <div class="lec-pick" id="dDocs" role="group" aria-label="Lessons"><span class="lec-pick-label">Lesson</span><button type="button" class="lec-chip" data-d="">All</button>${docs.concat(bySem(pick) ? [byId[pick]] : []).map(d => `<button type="button" class="lec-chip" data-d="${d.id}" title="${esc(docLabel(d) + ': ' + d.title)}">${esc(lecNum(d))}</button>`).join('')}</div>
     <div class="lec-pick" id="dLvl" role="group" aria-label="Difficulty"><span class="lec-pick-label">Level</span><button type="button" class="lec-chip" data-l="0">All</button>${[1, 2, 3].map(l => `<button type="button" class="lec-chip" data-l="${l}"><i class="lvl-dot l${l}"></i>${LEVEL[l]}</button>`).join('')}</div>
     <div class="filters">${nOrig ? '<label class="check"><input id="dOrig" type="checkbox"> Only exercises from the seminars</label>' : ''}<label class="check"><input id="dTodo" type="checkbox"> Only exercises I have not solved yet</label><span class="hint" id="dCount"></span></div>
     <div id="dList"></div>
   </section>`;
   $('#dTodo').checked = todo;
   if (nOrig) $('#dOrig').checked = orig;
-  const inPick = x => (!pick || x.doc === pick) && (!lvl || x.lvl === lvl) && (!orig || x.orig);
+  const inPick = x => (!pick || (bySem(pick) ? x.doc : x.lesson) === pick) && (!lvl || x.lvl === lvl) && (!orig || x.orig);
   const count = () => { const all = DRILLS.filter(inPick); $('#dCount').textContent = `${all.filter(y => marks[y.id] === 2).length} of ${all.length} solved`; };
-  // within a lesson: what the seminar did first (in page order), then the rest from easy to hard
-  const order = (a, b) => (b.orig ? 1 : 0) - (a.orig ? 1 : 0) || (a.orig ? a.p - b.p : (a.lvl || 2) - (b.lvl || 2));
+  // within a lesson: what the seminars did first (in seminar and page order), then the rest from easy to hard
+  const order = (a, b) => (b.orig ? 1 : 0) - (a.orig ? 1 : 0) || (a.orig ? DOCS.indexOf(byId[a.doc]) - DOCS.indexOf(byId[b.doc]) || a.p - b.p : (a.lvl || 2) - (b.lvl || 2));
   const card = (x, i) => {
     const d = byId[x.doc];
     const where = x.orig ? `in ${fromLabel(d)}, page ${x.p || 1} →` : d.kind === 'lecture' ? `${docLabel(d)}, page ${x.p || 1} →` : `like ${fromLabel(d)}, page ${x.p || 1} →`;
+    const tag = x.orig ? `<span class="drill-orig">From ${esc(fromLabel(d))}</span>` : d.kind !== 'lecture' ? `<span class="drill-sem">${esc(fromLabel(d))} type</span>` : '';
     return `<article class="drill${x.orig ? ' orig' : ''}${marks[x.id] === 2 ? ' solved' : ''}" data-id="${esc(x.id)}">
-        <div class="drill-head"><span class="q-num">${i + 1}</span>${x.lvl ? `<span class="lvl l${x.lvl}"><i class="lvl-dot l${x.lvl}"></i>${LEVEL[x.lvl]}</span>` : ''}${x.orig ? `<span class="drill-orig">From ${esc(fromLabel(d))}</span>` : ''}<span class="drill-topic">${fmt(x.topic || '')}</span><a href="#/doc/${d.id}/${x.p || 1}">${esc(where)}</a></div>
+        <div class="drill-head"><span class="q-num">${i + 1}</span>${x.lvl ? `<span class="lvl l${x.lvl}"><i class="lvl-dot l${x.lvl}"></i>${LEVEL[x.lvl]}</span>` : ''}${tag}<span class="drill-topic">${fmt(x.topic || '')}</span><a href="#/doc/${d.id}/${x.p || 1}">${esc(where)}</a></div>
         <div class="drill-q">${paras(x.q)}</div>
         <div class="drill-more"></div>
         <div class="drill-actions">
@@ -721,7 +727,7 @@ function drills(only) {
     $$('#dLvl .lec-chip').forEach(b => { const on = +b.dataset.l === lvl; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
     count();
     const groups = docs.map(d => {
-      const all = DRILLS.filter(x => x.doc === d.id && inPick(x));
+      const all = DRILLS.filter(x => x.lesson === d.id && inPick(x));
       const list = all.filter(x => !todo || marks[x.id] !== 2).sort(order);
       if (!list.length) return '';
       return `<section class="drill-group"><h2><a href="#/doc/${d.id}/1">${esc(docLabel(d))}</a> <span>${esc(d.title === docLabel(d) ? '' : d.title.replace(/^(Course|Seminar|Tutoring) \d+:\s*/, ''))}</span><small>${all.filter(x => marks[x.id] === 2).length} / ${all.length} solved</small></h2>${list.map(card).join('')}</section>`;
@@ -749,7 +755,7 @@ function drills(only) {
       $('button[data-act="yes"]', el).classList.toggle('on', act === 'yes'); $('button[data-act="yes"]', el).textContent = act === 'yes' ? 'Solved ✓' : 'I solved it';
       $('button[data-act="no"]', el).classList.toggle('on', act === 'no');
       count();
-      const g = el.closest('.drill-group'), all = DRILLS.filter(y => y.doc === x.doc && inPick(y));
+      const g = el.closest('.drill-group'), all = DRILLS.filter(y => y.lesson === x.lesson && inPick(y));
       $('h2 small', g).textContent = `${all.filter(y => marks[y.id] === 2).length} / ${all.length} solved`;
     }
   };

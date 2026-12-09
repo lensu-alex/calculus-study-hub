@@ -404,6 +404,7 @@ details.written p { margin-top: 8px; color: var(--muted); }
 .drill.orig { border-color: var(--warn); box-shadow: inset 4px 0 0 var(--warn); }
 .drill.orig.solved { border-color: var(--good); }
 .drill-orig { display: inline-block; font: 600 11.5px/1 var(--mono); text-transform: uppercase; letter-spacing: .04em; padding: 4px 7px; border-radius: 99px; background: var(--warn-soft); color: var(--warn); white-space: nowrap; }
+.drill-sem { display: inline-block; font: 600 11.5px/1 var(--mono); text-transform: uppercase; letter-spacing: .04em; padding: 4px 7px; border-radius: 99px; border: 1px solid var(--line); color: var(--muted); white-space: nowrap; }
 .lvl { display: inline-flex; align-items: center; gap: 5px; font: 600 12px/1 var(--mono); color: var(--muted); }
 .lvl-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 5px; background: var(--good); vertical-align: 1px; }
 .lvl .lvl-dot { margin-right: 0; }
