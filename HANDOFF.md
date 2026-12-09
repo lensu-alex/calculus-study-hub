@@ -1,5 +1,11 @@
 # Handoff
 
+**Last change (2026-12-09):** Practice page (#/drills) reworked: 244 exercises for EVERY course and seminar, grouped by
+lesson, each with a level (Easy/Medium/Hard, filterable); the 56 exercises actually solved in the seminars are typed out
+with their solutions and highlighted "From Seminar N" (field orig). Format: tools/EXERCISE-GUIDE.md (explicit ids; old
+drills got frozen ids "s1:0"… so saved progress survives). New files data/drills-11..14.js. check.js now validates drills
+and skips exams/bank/index.json. Source repo checked 2026-12-09: no new Calculus notes (still courses 1-8, seminars 1-8).
+
 **Last change (2026-12-05):** exams.html also works without the local server (GitHub Pages): it reads `exams/bank/index.json` + the papers, you take a paper and mark yourself against the model answer and rubric (scores in localStorage). Run `python3 exams/make-index.py` after adding or removing a paper in exams/bank/.
 
 **State (2026-12-04):** Calculus study hub built from the CSA/TTCS hubs, for Răzvan Sfetcu's Differential and

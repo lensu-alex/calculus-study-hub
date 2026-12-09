@@ -45,10 +45,20 @@ Object.entries(W.HUB_TEXT || {}).forEach(([id, pages]) => Object.entries(pages).
 Object.entries(W.HUB_QUIZ || {}).forEach(([id, qs]) => qs.forEach((q, i) => { if (!q.q || !Array.isArray(q.o) || q.o.length < 3 || !q.e || !q.p) err(`HUB_QUIZ/${id}/${i}`, 'needs q, o (3-4 options), e, p'); if (new Set(q.o).size !== q.o.length) err(`HUB_QUIZ/${id}/${i}`, 'duplicate options'); }));
 (W.HUB_THEORY || []).forEach((t, i) => { if (t.length !== 4 || !DOCS.find(d => d.kind === 'lecture' && d.n === t[2])) err(`HUB_THEORY/${i}`, 'must be [q, a, courseNumber, page] with an existing course number'); });
 (W.HUB_CMDS || []).forEach((c, i) => { const d = DOCS.find(d => d.id === c[2]); if (!d || !(c[3] >= 1 && c[3] <= d.pages.length)) err(`HUB_CMDS/${i}`, 'bad doc id or page: ' + c[0]); });
+// practice exercises: doc, page, level 1-3, unique explicit id on every exercise that has one
+const drillIds = new Set();
+(W.HUB_DRILLS || []).forEach((x, i) => {
+  const d = DOCS.find(d => d.id === x.doc), where = `HUB_DRILLS/${x.id || i}`;
+  if (!d || !(x.p >= 1 && x.p <= d.pages.length)) err(where, 'bad doc id or page');
+  if (!x.q || !x.a) err(where, 'needs q and a');
+  if (x.lvl !== undefined && ![1, 2, 3].includes(x.lvl)) err(where, 'lvl must be 1, 2 or 3');
+  if (x.orig && d && d.kind === 'lecture') err(where, 'orig is only for exercises from a seminar or tutoring');
+  if (x.id !== undefined) { if (drillIds.has(x.id)) err(where, 'duplicate id'); drillIds.add(x.id); }
+});
 // practice tests: point sums, references, formulas
 const bank = path.join(root, 'exams', 'bank');
 let tests = 0;
-if (fs.existsSync(bank)) for (const f of fs.readdirSync(bank).filter(f => f.endsWith('.json'))) {
+if (fs.existsSync(bank)) for (const f of fs.readdirSync(bank).filter(f => f.endsWith('.json') && f !== 'index.json')) {
   let ex; try { ex = JSON.parse(fs.readFileSync(path.join(bank, f), 'utf8')); } catch (e) { err(f, 'bad JSON: ' + e.message); continue; }
   tests++;
   if (ex.id + '.json' !== f) err(f, 'id must equal the file name');

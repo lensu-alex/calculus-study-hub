@@ -20,7 +20,7 @@ Folders
   slides/ thumbs/ every page as an image (tools/build.py)
   data/          hub.js (course settings), slides.js (generated), meta-N (titles), text-N (transcripts),
                  notes-N (explanations), quiz-N, theory-N (flashcards), cheats-N (formula sheet), gloss-N,
-                 drills-N (practice exercises). Formats: tools/CONTENT-GUIDE.md
+                 drills-N (practice exercises, format in tools/EXERCISE-GUIDE.md). Formats: tools/CONTENT-GUIDE.md
   exams/bank/    practice tests as JSON (tools/EXAM-GUIDE.md)
   tools/         build.py, check.js (validates all data + renders every formula), scripts.py (script tags + ?v=)
 

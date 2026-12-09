@@ -55,6 +55,8 @@ data/theory-N.js   window.HUB_THEORY = (window.HUB_THEORY || []).concat([ [quest
 data/cheats-N.js   window.HUB_CMDS = (window.HUB_CMDS || []).concat([ [what, meaning, docId, page, kind], ... ]);
                    The formula sheet: kind "d" definition, "t" theorem/property, "f" formula, "m" method (how to solve a type of exercise).
                    `what` is short (a name or a formula in math), `meaning` one or two sentences. 8–20 rows per course document.
+Practice exercises (data/drills-N.js, every course and seminar, with levels and the seminar originals marked):
+format and rules in tools/EXERCISE-GUIDE.md, which replaces the drills paragraph below.
 Seminar/tutoring writers (documents s…, t…) also produce:
 data/drills-N.js   window.HUB_DRILLS = (window.HUB_DRILLS || []).concat([ { doc: "s3", p: page, topic: "…", q: "exercise statement",
                    hints: ["hint 1", "hint 2"], a: "full worked solution (string, may use \n for line breaks and $$ $$)", ans: "short final answer" }, ... ]);
