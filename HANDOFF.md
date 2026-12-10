@@ -1,5 +1,7 @@
 # Handoff
 
+**2026-12-10:** practice exercises no longer show the method (field `topic`) next to the title; it is now the first hint ("Method: …"), before the written hints. Code in assets/app.js (hintsOf), same in both hubs.
+
 **Later 2026-12-09:** exercises are grouped by COURSE: each seminar exercise is filed under the course it practises
 (data/drill-lessons.js, HUB_DRILL_LESSON id → course; check.js requires an entry for every seminar exercise).
 Seminars 1-2 → c1/c2, 3-4 → c2 (+L'Hôpital c6, metrics c4), 5-6 → c4, 7 → c6, 8 → c7.

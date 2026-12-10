@@ -391,7 +391,6 @@ details.written p { margin-top: 8px; color: var(--muted); }
 .drill.solved { border-color: var(--good); }
 .drill-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 13.5px; margin-bottom: 8px; }
 .drill-head a { margin-left: auto; font-size: 13px; }
-.drill-topic { color: var(--muted); }
 .drill-q p { margin: 4px 0; }
 .drill-hint, .drill-sol { margin-top: 12px; padding: 10px 12px; border-radius: 8px; background: var(--surface-2); font-size: 15px; }
 .drill-sol { background: var(--accent-soft); }

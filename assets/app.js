@@ -705,16 +705,18 @@ function drills(only) {
   const count = () => { const all = DRILLS.filter(inPick); $('#dCount').textContent = `${all.filter(y => marks[y.id] === 2).length} of ${all.length} solved`; };
   // within a lesson: what the seminars did first (in seminar and page order), then the rest from easy to hard
   const order = (a, b) => (b.orig ? 1 : 0) - (a.orig ? 1 : 0) || (a.orig ? DOCS.indexOf(byId[a.doc]) - DOCS.indexOf(byId[b.doc]) || a.p - b.p : (a.lvl || 2) - (b.lvl || 2));
+  // the method is not shown up front: it is the first hint
+  const hintsOf = x => (x.topic ? [`Method: ${x.topic.charAt(0).toUpperCase() + x.topic.slice(1)}.`] : []).concat(x.hints || []);
   const card = (x, i) => {
     const d = byId[x.doc];
     const where = x.orig ? `in ${fromLabel(d)}, page ${x.p || 1} →` : d.kind === 'lecture' ? `${docLabel(d)}, page ${x.p || 1} →` : `like ${fromLabel(d)}, page ${x.p || 1} →`;
     const tag = x.orig ? `<span class="drill-orig">From ${esc(fromLabel(d))}</span>` : d.kind !== 'lecture' ? `<span class="drill-sem">${esc(fromLabel(d))} type</span>` : '';
     return `<article class="drill${x.orig ? ' orig' : ''}${marks[x.id] === 2 ? ' solved' : ''}" data-id="${esc(x.id)}">
-        <div class="drill-head"><span class="q-num">${i + 1}</span>${x.lvl ? `<span class="lvl l${x.lvl}"><i class="lvl-dot l${x.lvl}"></i>${LEVEL[x.lvl]}</span>` : ''}${tag}<span class="drill-topic">${fmt(x.topic || '')}</span><a href="#/doc/${d.id}/${x.p || 1}">${esc(where)}</a></div>
+        <div class="drill-head"><span class="q-num">${i + 1}</span>${x.lvl ? `<span class="lvl l${x.lvl}"><i class="lvl-dot l${x.lvl}"></i>${LEVEL[x.lvl]}</span>` : ''}${tag}<a href="#/doc/${d.id}/${x.p || 1}">${esc(where)}</a></div>
         <div class="drill-q">${paras(x.q)}</div>
         <div class="drill-more"></div>
         <div class="drill-actions">
-          ${(x.hints || []).length ? `<button class="btn ghost" type="button" data-act="hint">Hint 1 of ${x.hints.length}</button>` : ''}
+          ${hintsOf(x).length ? `<button class="btn ghost" type="button" data-act="hint">Hint 1 of ${hintsOf(x).length}</button>` : ''}
           <button class="btn ghost" type="button" data-act="sol">Show the solution</button>
           <span class="grow"></span>
           <button class="btn ghost${marks[x.id] === 1 ? ' on' : ''}" type="button" data-act="no">Not yet</button>
@@ -743,9 +745,9 @@ function drills(only) {
     const el = b.closest('.drill'), x = DRILLS.find(y => y.id === el.dataset.id), more = $('.drill-more', el);
     const act = b.dataset.act;
     if (act === 'hint') {
-      const shown = $$('.drill-hint', more).length;
-      if (shown < x.hints.length) more.insertAdjacentHTML('beforeend', `<div class="drill-hint"><b>Hint ${shown + 1}</b>${paras(x.hints[shown])}</div>`);
-      if (shown + 1 >= x.hints.length) b.remove(); else b.textContent = `Hint ${shown + 2} of ${x.hints.length}`;
+      const shown = $$('.drill-hint', more).length, hs = hintsOf(x);
+      if (shown < hs.length) more.insertAdjacentHTML('beforeend', `<div class="drill-hint"><b>Hint ${shown + 1}</b>${paras(hs[shown])}</div>`);
+      if (shown + 1 >= hs.length) b.remove(); else b.textContent = `Hint ${shown + 2} of ${hs.length}`;
     } else if (act === 'sol') {
       more.insertAdjacentHTML('beforeend', `<div class="drill-sol"><b>Solution${x.orig ? ' (as in the seminar)' : ''}</b>${paras(x.a)}${x.ans ? `<p class="drill-ans">Answer: ${inline(x.ans)}</p>` : ''}</div>`);
       b.remove(); const h = $('button[data-act="hint"]', el); if (h) h.remove();
