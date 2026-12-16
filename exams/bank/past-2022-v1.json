@@ -1,0 +1,110 @@
+{
+ "id": "past-2022-v1",
+ "title": "Exam 2022 · groups 131-132, variant 1",
+ "kind": "past",
+ "date": "3 February 2022",
+ "focus": "Real final exam of 3 February 2022, Series 13, groups 131 & 132, variant NR. 1, with the official marking scheme; shared in [ionutdd/FMI-Unibuc](https://github.com/ionutdd/FMI-Unibuc). Series with a parameter, four critical points, uniform convergence, a double integral and a Riemann-Lebesgue type limit. Original marks: 9 points + 1 point ex officio (oficiu); here ×10, so add 10 to your score for the mark out of 100. Local extrema of functions of two variables (Hessian, Sylvester's criterion) come after Course 8; the notes so far only define partial derivatives. Double integrals are not in the notes yet (they come later in the semester).",
+ "minutes": 120,
+ "total": 90,
+ "subjects": [
+  {
+   "n": 1,
+   "title": "Series with a parameter",
+   "points": 20,
+   "parts": [
+    {
+     "id": "1",
+     "points": 20,
+     "q": "Determine the nature of the series $\\displaystyle\\sum_{n=0}^{\\infty} \\frac{1^2\\cdot 4^2\\cdots(3n+1)^2}{(n!)^2}\\cdot a^n$, where $a > 0$.",
+     "answer": "(Read $n!$ with $0! = 1$; the numerator has the factors $1^2, 4^2, \\dots, (3n+1)^2$.)\n$\\frac{x_{n+1}}{x_n} = \\frac{(3n+4)^2}{(n+1)^2}\\cdot a \\to 9a$. Ratio test: convergent for $a < \\frac19$, divergent for $a > \\frac19$.\nFor $a = \\frac19$: $\\frac{x_n}{x_{n+1}} - 1 = \\frac{9(n+1)^2 - (3n+4)^2}{(3n+4)^2} = \\frac{-6n-7}{(3n+4)^2}$, so $n\\left(\\frac{x_n}{x_{n+1}} - 1\\right) \\to -\\frac23 < 1$: divergent (Raabe-Duhamel).\nAnswer: **convergent for $a < \\frac19$, divergent for $a \\ge \\frac19$**.",
+     "rubric": [
+      "7.5p: $\\frac{x_{n+1}}{x_n} \\to 9a$",
+      "2.5p: cases $a < \\frac19$ (convergent) and $a > \\frac19$ (divergent)",
+      "10p: $a = \\frac19$: Raabe limit $-\\frac23 < 1$, divergent"
+     ],
+     "refs": [
+      "c2 p11",
+      "s3 p4"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "title": "Local extrema",
+   "points": 20,
+   "parts": [
+    {
+     "id": "2",
+     "points": 20,
+     "q": "Find the local extremum points of $f:\\mathbb{R}^2\\to\\mathbb{R}$, $f(x,y) = x^3 + 3y^2x - 51x - 24y$.",
+     "answer": "$f$ is a polynomial, so of class $C^2$. $f_x = 3x^2 + 3y^2 - 51$, $f_y = 6xy - 24$. Critical points: $x^2 + y^2 = 17$, $xy = 4$, so $(x+y)^2 = 25$, $(x-y)^2 = 9$: $(1,4)$, $(4,1)$, $(-1,-4)$, $(-4,-1)$.\n$f_{xx} = 6x$, $f_{xy} = 6y$, $f_{yy} = 6x$; $\\Delta_1 = 6x$, $\\Delta_2 = 36(x^2 - y^2)$.\n- $(4,1)$: $\\Delta_1 = 24 > 0$, $\\Delta_2 = 540 > 0$: **local minimum**, $f = -152$.\n- $(-4,-1)$: $\\Delta_1 = -24 < 0$, $\\Delta_2 = 540 > 0$: **local maximum**, $f = 152$.\n- $(1,4)$, $(-1,-4)$: $\\Delta_2 = -540 < 0$: saddle points, not extrema.",
+     "rubric": [
+      "2p: $f$ is of class $C^2$",
+      "6p: the four critical points $(1,4), (-1,-4), (4,1), (-4,-1)$",
+      "8p: Hessian and minors at each critical point",
+      "4p: conclusion: min at $(4,1)$, max at $(-4,-1)$, the other two are saddles"
+     ],
+     "refs": [
+      "c8 p15"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "title": "Sequence of functions",
+   "points": 20,
+   "parts": [
+    {
+     "id": "3",
+     "points": 20,
+     "q": "Study the pointwise and the uniform convergence of $f_n:[1,4]\\to\\mathbb{R}$, $f_n(x) = \\frac{2nx^2+1}{nx+3}$, $n\\in\\mathbb{N}$.",
+     "answer": "Pointwise: for fixed $x\\in[1,4]$, $f_n(x) = \\frac{2x^2 + \\frac1n}{x + \\frac3n} \\to 2x$. So $f(x) = 2x$.\nUniform: $|f_n(x) - 2x| = \\frac{|2nx^2 + 1 - 2nx^2 - 6x|}{nx+3} = \\frac{6x-1}{nx+3}$. This is increasing in $x$ (derivative numerator $6(nx+3) - n(6x-1) = n + 18 > 0$), so $\\sup_{[1,4]}|f_n - f| = \\frac{23}{4n+3} \\to 0$.\nSo **$f_n \\to 2x$ uniformly** on $[1,4]$.",
+     "rubric": [
+      "10p: pointwise limit $f(x) = 2x$",
+      "7.5p: $\\sup_{[1,4]}|f_n - f| \\le \\frac{23}{4n+3}$ (any correct bound tending to 0)",
+      "2.5p: conclusion: uniformly convergent"
+     ],
+     "refs": [
+      "c7 p2",
+      "s8 p1"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "title": "Double integral and a limit",
+   "points": 30,
+   "parts": [
+    {
+     "id": "4a",
+     "points": 20,
+     "q": "Compute $\\displaystyle\\iint_D (2x - y)\\,dx\\,dy$, where $D = \\{(x,y)\\in\\mathbb{R}^2 \\mid y \\ge x,\\ x \\ge 2y - 2,\\ y \\ge 0\\}$.",
+     "answer": "$D = \\{(x,y) \\mid y\\in[0,2],\\ 2y - 2 \\le x \\le y\\}$ (triangle with vertices $(-2,0)$, $(0,0)$, $(2,2)$).\n$\\int_{2y-2}^{y}(2x - y)\\,dx = [x^2 - xy]_{2y-2}^{y} = 0 - (2y-2)(y-2) = -(2y^2 - 6y + 4)$.\n$\\iint_D = -\\int_0^2(2y^2 - 6y + 4)\\,dy = -\\left(\\frac{16}{3} - 12 + 8\\right) = -\\frac43$.",
+     "rubric": [
+      "5p: describe $D$ (e.g. $y\\in[0,2]$, $2y-2 \\le x \\le y$)",
+      "5p: the iterated integral with correct limits",
+      "10p: correct value $-\\frac43$"
+     ],
+     "refs": []
+    },
+    {
+     "id": "4b",
+     "points": 10,
+     "q": "Let $0 < a < b$. Compute $\\displaystyle\\lim_{n\\to\\infty}\\int_a^b e^{1/x}\\cos(nx)\\,dx$.",
+     "answer": "Integrate by parts with $u = e^{1/x}$, $dv = \\cos(nx)\\,dx$:\n$\\int_a^b e^{1/x}\\cos(nx)\\,dx = \\left[\\frac{e^{1/x}\\sin(nx)}{n}\\right]_a^b + \\frac1n\\int_a^b \\frac{e^{1/x}}{x^2}\\sin(nx)\\,dx$.\nBoth terms are bounded in absolute value by $\\frac{C}{n}$ with $C = e^{1/a} + e^{1/a} + \\int_a^b\\frac{e^{1/x}}{x^2}dx$ (independent of $n$), so the limit is **0**.",
+     "rubric": [
+      "4p: integration by parts (or another correct argument)",
+      "4p: bound both terms by a constant over $n$",
+      "2p: limit $= 0$"
+     ],
+     "refs": [
+      "c6 p3"
+     ]
+    }
+   ]
+  }
+ ]
+}

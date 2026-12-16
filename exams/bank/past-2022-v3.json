@@ -1,0 +1,112 @@
+{
+ "id": "past-2022-v3",
+ "title": "Exam 2022 · groups 133-134, variant 1",
+ "kind": "past",
+ "date": "3 February 2022",
+ "focus": "Real final exam of 3 February 2022, Series 13, groups 133 & 134, variant NR. 1, with the official marking scheme; from [ionutdd/FMI-Unibuc](https://github.com/ionutdd/FMI-Unibuc). Series with a parameter, a degenerate critical point, lim inf / lim sup, a double integral and a concave-function proof. Original marks: 9 points + 1 point ex officio (oficiu); here ×10, so add 10 to your score for the mark out of 100. Local extrema of functions of two variables (Hessian, Sylvester's criterion) come after Course 8; the notes so far only define partial derivatives. Double integrals are not in the notes yet (they come later in the semester).",
+ "minutes": 120,
+ "total": 90,
+ "subjects": [
+  {
+   "n": 1,
+   "title": "Series with a parameter",
+   "points": 20,
+   "parts": [
+    {
+     "id": "1",
+     "points": 20,
+     "q": "Determine the nature of the series $\\displaystyle\\sum_{n=1}^{\\infty} \\frac{(2\\sqrt1+1)(2\\sqrt2+1)\\cdots(2\\sqrt n+1)}{(\\sqrt1+1)(\\sqrt2+1)\\cdots(\\sqrt n+1)}\\cdot a^n$, where $a > 0$.",
+     "answer": "$\\frac{x_{n+1}}{x_n} = \\frac{2\\sqrt{n+1}+1}{\\sqrt{n+1}+1}\\cdot a \\to 2a$. Ratio test: convergent for $a < \\frac12$, divergent for $a > \\frac12$.\nFor $a = \\frac12$: $\\frac{x_n}{x_{n+1}} - 1 = \\frac{2(\\sqrt{n+1}+1)}{2\\sqrt{n+1}+1} - 1 = \\frac{1}{2\\sqrt{n+1}+1}$, so $n\\left(\\frac{x_n}{x_{n+1}} - 1\\right) = \\frac{n}{2\\sqrt{n+1}+1} \\to +\\infty > 1$: convergent (Raabe-Duhamel).\nAnswer: **convergent for $a \\le \\frac12$, divergent for $a > \\frac12$**.",
+     "rubric": [
+      "7.5p: $\\frac{x_{n+1}}{x_n} \\to 2a$",
+      "2.5p: cases $a < \\frac12$ and $a > \\frac12$",
+      "10p: $a = \\frac12$: Raabe limit $+\\infty > 1$, convergent"
+     ],
+     "refs": [
+      "c2 p11",
+      "s3 p4"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "title": "Local extrema",
+   "points": 20,
+   "parts": [
+    {
+     "id": "2",
+     "points": 20,
+     "q": "Find the local extremum points of $f:\\mathbb{R}^2\\to\\mathbb{R}$, $f(x,y) = 2x^3 + 3yx^2 + 6y^2x - 4$.",
+     "answer": "$f$ is of class $C^2$. $f_x = 6x^2 + 6xy + 6y^2 = 6\\left[(x + \\frac y2)^2 + \\frac{3y^2}{4}\\right]$, which is $0$ only at $x = y = 0$; and $f_y(0,0) = 0$. Only critical point: $(0,0)$.\n$f_{xx} = 12x + 6y$, $f_{xy} = 6x + 12y$, $f_{yy} = 12x$: all zero at $(0,0)$, so $\\Delta_1 = \\Delta_2 = 0$ and Sylvester's criterion decides nothing.\nDefinition: $f(x,0) - f(0,0) = 2x^3$, positive for $x > 0$ and negative for $x < 0$, in every neighbourhood of $(0,0)$. So $(0,0)$ is not a local extremum: **$f$ has no local extrema**.",
+     "rubric": [
+      "2p: $f$ is of class $C^2$",
+      "6p: the only critical point is $(0,0)$",
+      "4p: the Hessian is zero, so Sylvester's criterion is inconclusive",
+      "8p: by the definition ($f(x,0) - f(0,0) = 2x^3$ changes sign) $(0,0)$ is not an extremum"
+     ],
+     "refs": [
+      "c8 p15"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "title": "lim inf and lim sup",
+   "points": 20,
+   "parts": [
+    {
+     "id": "3",
+     "points": 20,
+     "q": "Compute $\\liminf x_n$ and $\\limsup x_n$ for $x_n = \\frac{(-1)^n n^2(\\sqrt[n]{2} - 1)}{2n+1} + \\sin\\frac{n\\pi}{2}$, $n\\in\\mathbb{N}^*$.",
+     "answer": "$\\frac{n^2(\\sqrt[n]2 - 1)}{2n+1} = \\frac{2^{1/n} - 1}{1/n}\\cdot\\frac{n}{2n+1} \\to \\ln 2\\cdot\\frac12$ (remarkable limit $\\frac{a^t - 1}{t} \\to \\ln a$).\n$\\sin\\frac{n\\pi}{2}$ is $0$ for even $n$, $1$ for $n = 4k+1$, $-1$ for $n = 4k+3$. Subsequences:\n- $x_{2k} \\to \\frac{\\ln 2}{2}$;\n- $x_{4k+1} \\to -\\frac{\\ln2}{2} + 1$;\n- $x_{4k+3} \\to -\\frac{\\ln2}{2} - 1$.\nLimit points $\\{\\frac{\\ln2}{2},\\ 1 - \\frac{\\ln2}{2},\\ -1 - \\frac{\\ln2}{2}\\}$. Since $1 - \\frac{\\ln 2}{2} \\approx 0.65 > \\frac{\\ln2}{2} \\approx 0.35$: $\\limsup x_n = 1 - \\frac{\\ln2}{2}$, $\\liminf x_n = -1 - \\frac{\\ln2}{2}$.",
+     "rubric": [
+      "7.5p: subsequences $(x_{2k})$, $(x_{4k+1})$, $(x_{4k+3})$",
+      "7.5p: limit points $\\frac{\\ln2}{2}$, $1 - \\frac{\\ln2}{2}$, $-1 - \\frac{\\ln2}{2}$",
+      "5p: $\\liminf = -1 - \\frac{\\ln2}{2}$, $\\limsup = 1 - \\frac{\\ln2}{2}$"
+     ],
+     "refs": [
+      "c1 p12",
+      "s2 p1",
+      "c5 p9"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "title": "Double integral and a proof",
+   "points": 30,
+   "parts": [
+    {
+     "id": "4a",
+     "points": 20,
+     "q": "Compute $\\displaystyle\\iint_D xe^{2y}\\,dx\\,dy$, where $D = \\{(x,y)\\in\\mathbb{R}^2 \\mid y \\ge x^2,\\ x \\ge y - 2\\}$.",
+     "answer": "The parabola $y = x^2$ meets the line $y = x + 2$ at $x = -1$ and $x = 2$: $D = \\{(x,y) \\mid x\\in[-1,2],\\ x^2 \\le y \\le x+2\\}$.\n$\\iint_D = \\int_{-1}^2 x\\cdot\\frac{e^{2x+4} - e^{2x^2}}{2}\\,dx$.\n$\\frac{e^4}{2}\\int_{-1}^2 xe^{2x}dx = \\frac{e^4}{2}\\left[e^{2x}\\left(\\frac x2 - \\frac14\\right)\\right]_{-1}^2 = \\frac{e^4}{2}\\cdot\\frac34(e^4 + e^{-2}) = \\frac{3(e^8 + e^2)}{8}$.\n$\\frac12\\int_{-1}^2 xe^{2x^2}dx = \\frac18\\left[e^{2x^2}\\right]_{-1}^2 = \\frac{e^8 - e^2}{8}$.\nResult: $\\frac{3e^8 + 3e^2 - e^8 + e^2}{8} = \\frac{e^8 + 2e^2}{4} \\approx 748.93$.",
+     "rubric": [
+      "5p: describe $D$ ($x\\in[-1,2]$, $x^2 \\le y \\le x+2$)",
+      "5p: the iterated integral with correct limits",
+      "10p: correct value $\\frac{e^8 + 2e^2}{4}$"
+     ],
+     "refs": []
+    },
+    {
+     "id": "4b",
+     "points": 10,
+     "q": "Let $f:\\mathbb{R}\\to\\mathbb{R}$ be twice differentiable with $f(x) \\ge 0$ and $f''(x) \\le 0$ for all $x\\in\\mathbb{R}$. Prove that $f$ is constant.",
+     "answer": "Since $f'' \\le 0$, $f'$ is non-increasing. Suppose (absurd) $f'(x_0) \\ne 0$ for some $x_0$.\n- If $f'(x_0) < 0$: for $x > x_0$, Lagrange gives $c\\in(x_0,x)$ with $f(x) - f(x_0) = f'(c)(x - x_0) \\le f'(x_0)(x - x_0)$, so $f(x) \\le f(x_0) + f'(x_0)(x - x_0) \\to -\\infty$ as $x\\to\\infty$, contradicting $f \\ge 0$.\n- If $f'(x_0) > 0$: for $x < x_0$, $f(x_0) - f(x) = f'(c)(x_0 - x) \\ge f'(x_0)(x_0 - x)$, so $f(x) \\le f(x_0) - f'(x_0)(x_0 - x) \\to -\\infty$ as $x\\to-\\infty$, contradiction.\nSo $f' \\equiv 0$ and $f$ is constant.",
+     "rubric": [
+      "3p: $f'$ is non-increasing; assume $f'(x_0) \\ne 0$",
+      "5p: Lagrange in both cases leads to $f \\to -\\infty$, contradicting $f \\ge 0$",
+      "2p: conclusion $f' = 0$, $f$ constant"
+     ],
+     "refs": [
+      "c6 p3",
+      "c6 p4"
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,5 +1,7 @@
 # Handoff
 
+**2026-12-16:** 8 REAL past papers added to exams/bank (kind "past", shown under "Real past papers, translated"): past-2025-131/133/134 + past-2025-model (Jan 2025, seria 13, from github.com/tudororor/FMI-UNIBUC-LICENTA-INFO-GRUPA-34-2024-2027) and past-2022-v1..v4 (Feb 2022, from github.com/ionutdd/FMI-Unibuc). Translated, marks x10 (90 + 10 oficiu), worked solutions checked with sympy, rubrics from the official barem. They include double integrals and extrema in R^2 (Hessian), not yet in the notes (courses stop at partial derivatives); those parts have no refs.
+
 **2026-12-10:** practice exercises no longer show the method (field `topic`) next to the title; it is now the first hint ("Method: …"), before the written hints. Code in assets/app.js (hintsOf), same in both hubs.
 
 **Later 2026-12-09:** exercises are grouped by COURSE: each seminar exercise is filed under the course it practises
@@ -27,7 +29,7 @@ Integral Calculus. Public repo, live on GitHub Pages: https://lensu-alex.github.
   ~/Projects/algebra-study-hub; course settings live in data/hub.js and assets/theme.css. Change both repos together.
 
 **Next:** when new notes appear in the Collage-Classes repo (Calculus/Courses/Course 9.pdf …), add them (README.txt).
-No real past exams of this course were found online; if the user gets some, translate them into exams/bank/past-*.json.
+More past papers: translate into exams/bank/past-*.json (EXAM-GUIDE.md), then exams/make-index.py.
 
 **Machine-specific:** pdfs/ and .venv exist only on the Mac (gitignored; re-download from the Collage-Classes repo).
 exams/results/ is private and synced via `proj data`.
