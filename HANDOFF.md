@@ -33,3 +33,6 @@ More past papers: translate into exams/bank/past-*.json (EXAM-GUIDE.md), then ex
 
 **Machine-specific:** pdfs/ and .venv exist only on the Mac (gitignored; re-download from the Collage-Classes repo).
 exams/results/ is private and synced via `proj data`.
+
+- 2026-12-16: Desktop shortcut created on the Mac (sh exams/make-shortcut.sh; run it once on the Linux laptop too).
+  exams/start.sh now restarts a server left running from an older server.py (it had been serving stale code since Dec 4).
