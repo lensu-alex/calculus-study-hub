@@ -24,7 +24,7 @@ Folders
   exams/bank/    practice tests as JSON (tools/EXAM-GUIDE.md)
   tools/         build.py, check.js (validates all data + renders every formula), scripts.py (script tags + ?v=)
 
-Adding new notes (e.g. "Course 9" appears in the Collage-Classes repo)
+Adding new notes (e.g. "Course 12" appears in the Collage-Classes repo)
   1. Download the PDF into pdfs/, add an entry to tools/docs.json.
   2. python3 -m venv .venv && .venv/bin/pip install pymupdf && .venv/bin/python tools/build.py .
   3. Write deck (typed slide, tools/DECK-GUIDE.md)/meta/text/notes/quiz/theory/cheats/gloss (and drills for seminars) for it following

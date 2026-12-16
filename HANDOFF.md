@@ -1,5 +1,7 @@
 # Handoff
 
+**2026-12-16 (evening):** (1) New notes from Collage-Classes commit 4459261: Course 9 (chain rule, higher partials, Taylor in R^p), Course 10 (local extrema, implicit functions, Lagrange multipliers), Course 11 (constrained extrema, Riemann integral, improper integrals, Gamma/Beta), Seminar 9 (series of functions, power/Taylor series), Seminar 10 (continuity and differentiability in R^2). Full content sets writers 7-10 (deck/text/notes/quiz/theory/cheats/gloss/drills), drill-lessons entries for s9/s10. (2) 16 more REAL past papers: past-2024-v01..v29 (January 2024, Series 13, 16 variants, from github.com/mateiungureanu/FMI-INFO-2023-2026 "examene ilias", official barem). v01 and v02 Subject 4a are misprinted in the original (divergent integral); answers note it and solve the intended version. Older past papers now point extrema refs to c10 p4-5 and Beta to c11 p28-29. Double integrals are still not in the notes. Total 24 past papers + 8 practice tests.
+
 **2026-12-16:** 8 REAL past papers added to exams/bank (kind "past", shown under "Real past papers, translated"): past-2025-131/133/134 + past-2025-model (Jan 2025, seria 13, from github.com/tudororor/FMI-UNIBUC-LICENTA-INFO-GRUPA-34-2024-2027) and past-2022-v1..v4 (Feb 2022, from github.com/ionutdd/FMI-Unibuc). Translated, marks x10 (90 + 10 oficiu), worked solutions checked with sympy, rubrics from the official barem. They include double integrals and extrema in R^2 (Hessian), not yet in the notes (courses stop at partial derivatives); those parts have no refs.
 
 **2026-12-10:** practice exercises no longer show the method (field `topic`) next to the title; it is now the first hint ("Method: …"), before the written hints. Code in assets/app.js (hintsOf), same in both hubs.
@@ -18,7 +20,7 @@ and skips exams/bank/index.json. Source repo checked 2026-12-09: no new Calculus
 
 **State (2026-12-04):** Calculus study hub built from the CSA/TTCS hubs, for Răzvan Sfetcu's Differential and
 Integral Calculus. Public repo, live on GitHub Pages: https://lensu-alex.github.io/calculus-study-hub/ (published
-2026-12-04 with the user's approval; credit to Daniel Rusu on the home page). Content complete for courses 1-8 and seminars 1-8 (all that exists in the source repo).
+2026-12-04 with the user's approval; credit to Daniel Rusu on the home page). Content complete for courses 1-11 and seminars 1-10 (all that exists in the source repo as of 2026-12-16).
 
 - Source: handwritten notes from github.com/DanielRusu25/Collage-Classes (Calculus/). 257 pages, each with a
   transcript (data/text-*.js) and an explanation (data/notes-*.js); KaTeX for math (assets/katex, offline).
@@ -28,7 +30,7 @@ Integral Calculus. Public repo, live on GitHub Pages: https://lensu-alex.github.
 - App code (assets/app.js, app.css, math.js, exams.html, exams/server.py, tools/*) is identical to
   ~/Projects/algebra-study-hub; course settings live in data/hub.js and assets/theme.css. Change both repos together.
 
-**Next:** when new notes appear in the Collage-Classes repo (Calculus/Courses/Course 9.pdf …), add them (README.txt).
+**Next:** when new notes appear in the Collage-Classes repo (Calculus/Courses/Course 12.pdf …), add them (README.txt).
 More past papers: translate into exams/bank/past-*.json (EXAM-GUIDE.md), then exams/make-index.py.
 
 **Machine-specific:** pdfs/ and .venv exist only on the Mac (gitignored; re-download from the Collage-Classes repo).

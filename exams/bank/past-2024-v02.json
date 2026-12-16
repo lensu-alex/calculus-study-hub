@@ -1,0 +1,113 @@
+{
+ "id": "past-2024-v02",
+ "title": "Exam 2024 · variant 2",
+ "kind": "past",
+ "date": "January 2024",
+ "focus": "Real final exam, Series 13, variant 2 (January 2024; lecturer Aurelian Cernea), with the official marking scheme; shared by a student in [mateiungureanu/FMI-INFO-2023-2026](https://github.com/mateiungureanu/FMI-INFO-2023-2026). Ratio + Raabe-Duhamel test, local extrema in $\\mathbb{R}^2$, an inequality from Taylor's formula, a double integral, a limit with L'Hospital. Original marks: 9 points + 1 point ex officio (oficiu); here ×10, so add 10 to your score for the mark out of 100. Local extrema are in Course 10. Double integrals are not in the notes yet. Subject 4a has a problem as printed (see its note).",
+ "minutes": 120,
+ "total": 90,
+ "subjects": [
+  {
+   "n": 1,
+   "title": "Nature of a series",
+   "points": 20,
+   "parts": [
+    {
+     "id": "1",
+     "points": 20,
+     "q": "Determine the nature of the series $\\displaystyle\\sum_{n=0}^{\\infty} \\frac{1\\cdot 5\\cdot 9\\cdots(4n+1)}{2\\cdot 6\\cdot 10\\cdots(4n+2)}\\cdot\\frac{1}{n+1}$.",
+     "answer": "Let $x_n$ be the general term, $x_n > 0$.\nRatio test: $\\frac{x_{n+1}}{x_n} = \\frac{4n+5}{4n+6}\\cdot\\frac{n+1}{n+2} \\to 1$, inconclusive.\nRaabe-Duhamel: $n\\left(\\frac{x_n}{x_{n+1}} - 1\\right) = n\\left(\\frac{(4n+6)(n+2)}{(4n+5)(n+1)} - 1\\right) = \\frac{n(5n+7)}{(4n+5)(n+1)} \\to \\frac54 > 1$.\nSo the series is **convergent**.",
+     "rubric": [
+      "7.5p: the ratio $\\frac{x_{n+1}}{x_n}$ and its limit $= 1$ (inconclusive)",
+      "12.5p: Raabe-Duhamel limit $\\frac54 > 1$ and the conclusion: convergent"
+     ],
+     "refs": [
+      "c2 p10",
+      "c2 p11",
+      "s3 p4"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "title": "Local extrema",
+   "points": 20,
+   "parts": [
+    {
+     "id": "2",
+     "points": 20,
+     "q": "Find the local extremum points of $f:\\mathbb{R}\\times(0,\\infty)\\to\\mathbb{R}$, $f(x,y) = y\\ln(x^2+y^2)$.",
+     "answer": "$f$ is of class $C^2$ on the open set $\\mathbb{R}\\times(0,\\infty)$.\n$f_x = \\frac{2xy}{x^2+y^2}$, $f_y = \\ln(x^2+y^2) + \\frac{2y^2}{x^2+y^2}$.\n$f_x = 0$ with $y > 0$ gives $x = 0$; then $\\ln y^2 + 2 = 0$, $y = \\frac1e$. Only critical point: $\\left(0,\\frac1e\\right)$.\nAt $(0,y)$: $f_{xx} = \\frac2y$, $f_{xy} = 0$, $f_{yy} = \\frac2y$. At $\\left(0,\\frac1e\\right)$: $H = \\begin{pmatrix}2e & 0\\\\ 0 & 2e\\end{pmatrix}$, $\\Delta_1 = 2e > 0$, $\\Delta_2 = 4e^2 > 0$.\nSo $\\left(0,\\frac1e\\right)$ is a **local minimum**, $f = -\\frac2e$.",
+     "rubric": [
+      "2.5p: $f$ is of class $C^2$ (elementary functions)",
+      "5p: critical points: only $\\left(0,\\frac1e\\right)$",
+      "7.5p: Hessian at the critical points and the minors $\\Delta_1 = 2e$, $\\Delta_2 = 4e^2$",
+      "5p: conclusion: local minimum (value $-\\frac2e$)"
+     ],
+     "refs": [
+      "c10 p3",
+      "c10 p5",
+      "c10 p6"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "title": "An inequality via Taylor",
+   "points": 20,
+   "parts": [
+    {
+     "id": "3",
+     "points": 20,
+     "q": "Prove that $\\ln(1+x) < x - \\frac{x^2}{2} + \\frac{x^3}{3}$ for all $x\\in(0,\\infty)$.",
+     "answer": "Let $f(x) = \\ln(1+x)$ on $(-1,\\infty)$, of class $C^\\infty$: $f'(x) = \\frac{1}{1+x}$, $f''(x) = -\\frac{1}{(1+x)^2}$, $f'''(x) = \\frac{2}{(1+x)^3}$, $f^{(4)}(x) = -\\frac{6}{(1+x)^4}$; $f(0) = 0$, $f'(0) = 1$, $f''(0) = -1$, $f'''(0) = 2$.\nTaylor's formula around 0 of order 3 with Lagrange remainder: for $x > 0$ there is $c\\in(0,x)$ with\n$$\\ln(1+x) = x - \\frac{x^2}{2} + \\frac{x^3}{3} + \\frac{f^{(4)}(c)}{4!}x^4 = x - \\frac{x^2}{2} + \\frac{x^3}{3} - \\frac{x^4}{4(1+c)^4}.$$\nThe remainder $-\\frac{x^4}{4(1+c)^4} < 0$ for $x > 0$, so $\\ln(1+x) < x - \\frac{x^2}{2} + \\frac{x^3}{3}$.",
+     "rubric": [
+      "12.5p: Taylor's formula with the Lagrange remainder: the function = polynomial of degree $n$ + $\\frac{f^{(n+1)}(c)}{(n+1)!}x^{n+1}$",
+      "5p: the sign of the remainder",
+      "2.5p: conclusion (strict inequality)"
+     ],
+     "refs": [
+      "c6 p10",
+      "c6 p11"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "title": "Double integral and a limit",
+   "points": 30,
+   "parts": [
+    {
+     "id": "4a",
+     "points": 20,
+     "q": "Compute $\\displaystyle\\iint_D \\sqrt{x+y}\\,dx\\,dy$, where $D = \\{(x,y)\\in\\mathbb{R}^2 \\mid 0 \\le x+y \\le 1,\\ y \\ge -1\\}$.",
+     "note": "As printed $D$ is unbounded. Say what happens; if you think a bound such as $x \\ge 0$ is missing, solve that version.",
+     "answer": "For a fixed $y \\ge -1$ the condition is $-y \\le x \\le 1 - y$, and $\\int_{-y}^{1-y}\\sqrt{x+y}\\,dx = \\int_0^1\\sqrt u\\,du = \\frac23$.\nAs printed, $D$ is an unbounded strip ($y$ runs over $[-1,\\infty)$), so $\\iint_D \\sqrt{x+y}\\,dx\\,dy = \\int_{-1}^{\\infty}\\frac23\\,dy = +\\infty$ (it diverges).\nA bound is probably missing; with $x \\ge 0$ added, $D = \\{y\\in[-1,1],\\ \\max(0,-y) \\le x \\le 1-y\\}$:\n$\\int_{-1}^{0}\\frac23\\,dy + \\int_0^1\\int_0^{1-y}\\sqrt{x+y}\\,dx\\,dy = \\frac23 + \\int_0^1\\frac23\\left(1 - y^{3/2}\\right)dy = \\frac23 + \\frac23\\cdot\\frac35 = \\frac{16}{15}$.",
+     "rubric": [
+      "7.5p: describe $D$ as a simple region: $y \\ge -1$, $-y \\le x \\le 1-y$",
+      "2.5p: write the double integral as an iterated integral",
+      "10p: finish the computation: as printed $+\\infty$; with $x \\ge 0$ added, $\\frac{16}{15}$ (accept either if justified)"
+     ],
+     "refs": []
+    },
+    {
+     "id": "4b",
+     "points": 10,
+     "q": "Let $f:(0,\\infty)\\to\\mathbb{R}$ be differentiable with $\\lim_{x\\to\\infty}\\left(3f(x) + xf'(x)\\right) = l\\in\\mathbb{R}$. Prove that $\\lim_{x\\to\\infty} f(x) = \\frac{l}{3}$.",
+     "answer": "Write $f(x) = \\frac{x^3 f(x)}{x^3}$. The denominator $x^3 \\to \\infty$, both are differentiable and $(x^3)' = 3x^2 \\ne 0$ for $x > 0$.\n$\\frac{(x^3 f(x))'}{(x^3)'} = \\frac{3x^2 f(x) + x^3 f'(x)}{3x^2} = \\frac{3f(x) + xf'(x)}{3} \\to \\frac{l}{3}$.\nBy L'Hospital's rule (the $\\frac{\\cdot}{\\infty}$ case needs only the denominator to tend to $\\infty$), $\\lim_{x\\to\\infty} f(x) = \\frac{l}{3}$.",
+     "rubric": [
+      "5p: the idea $f = \\frac{x^3 f(x)}{x^3}$ (or $g = x^3 f$)",
+      "5p: L'Hospital's rule with the hypotheses checked, limit $\\frac{l}{3}$"
+     ],
+     "refs": [
+      "c6 p6",
+      "c6 p7"
+     ]
+    }
+   ]
+  }
+ ]
+}

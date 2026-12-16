@@ -1,0 +1,26 @@
+// Glossary for Course 11 (writer 9).
+window.HUB_GLOSS = (window.HUB_GLOSS || []).concat([
+  ["Lagrange multiplier|Lagrange function", "$\\lambda$ in $L = f + \\lambda g$", "The extra unknown used to find extrema of $f$ under a constraint $g = 0$: solve $\\nabla L = 0$ together with $g = 0$.", "n"],
+  ["constrained extremum|conditional extremum", "extremum subject to a constraint", "A point that is a local min/max of $f$ among the points satisfying $g = 0$ only."],
+  ["Schwarz lemma|Schwarz theorem", "equality of mixed partials", "For $C^2$ functions, $f_{xy} = f_{yx}$.", "n"],
+  ["second differential|$d^2L$", "second differential", "The quadratic form $\\sum \\frac{\\partial^2 L}{\\partial x_i \\partial x_j} dx_i\\,dx_j$; its sign decides min or max."],
+  ["partition", "partition of $[a,b]$, $\\Delta$", "Points $a = x_0 \\le x_1 \\le \\dots \\le x_n = b$ cutting the interval into pieces."],
+  ["norm of a partition|$\\|\\Delta\\|$", "norm $\\|\\Delta\\|$", "The length of the longest piece of the partition."],
+  ["intermediate points", "system of intermediate points $\\xi$", "One chosen point $\\xi_i$ in each piece $[x_{i-1}, x_i]$."],
+  ["Riemann sum|$\\sigma_\\Delta(f,\\xi)$", "Riemann sum $\\sigma_\\Delta(f,\\xi)$", "$\\sum f(\\xi_i)(x_i - x_{i-1})$: area of rectangles approximating the area under the graph.", "n"],
+  ["integrable|Riemann integrable", "Riemann integrable function", "One whose Riemann sums converge to a single number $\\int_a^b f$ as the partition gets finer, for every choice of intermediate points.", "n"],
+  ["Lebesgue negligible|negligible set|measure zero", "Lebesgue negligible set", "A set coverable by countably many open intervals of arbitrarily small total length; e.g. any countable set.", "n"],
+  ["$D_f$|discontinuity set", "$D_f$, set of discontinuity points", "All $x \\in [a,b]$ where $f$ is not continuous."],
+  ["Lebesgue criterion", "Lebesgue criterion of integrability", "$f$ integrable $\\iff$ bounded and $D_f$ negligible.", "n"],
+  ["Darboux sum|upper Darboux sum|lower Darboux sum", "Darboux sums $S_\\Delta(f)$, $s_\\Delta(f)$", "Sums using the sup (upper) or inf (lower) of $f$ on each piece times its length.", "n"],
+  ["Darboux integral|upper Darboux integral|lower Darboux integral", "upper / lower Darboux integral", "Infimum of all upper sums / supremum of all lower sums; equal exactly when $f$ is integrable.", "n"],
+  ["Darboux criterion", "Darboux criterion of integrability", "$f$ integrable $\\iff$ upper and lower Darboux integrals coincide.", "n"],
+  ["improper integral", "improper integral", "Integral over an unbounded interval or near a point where $f$ is unbounded, defined as a limit of ordinary integrals."],
+  ["convergent integral|divergent integral", "convergent / divergent improper integral", "Convergent: the defining limit exists and is finite; divergent: otherwise."],
+  ["$\\overline{\\mathbb{R}}$|extended real line", "extended real line $\\overline{\\mathbb{R}}$", "$\\mathbb{R} \\cup \\{-\\infty, +\\infty\\}$."],
+  ["comparison criterion", "comparison criterion (for integrals)", "Decide convergence of $\\int f$ by comparing $f$ with a known $g$, using an inequality or the limit of $f/g$."],
+  ["Cauchy criterion|integral test", "Cauchy criterion (integral test)", "For $f \\ge 0$ decreasing, $\\int_a^\\infty f$ and $\\sum f(n)$ converge or diverge together.", "n"],
+  ["Gamma function|$\\Gamma$", "Gamma function $\\Gamma(x) = \\int_0^\\infty t^{x-1}e^{-t}dt$", "Extends the factorial: $\\Gamma(n+1) = n!$, $\\Gamma(\\frac12) = \\sqrt\\pi$.", "n"],
+  ["Beta function|$B(x,y)$", "Beta function $B(x,y) = \\int_0^1 t^{x-1}(1-t)^{y-1}dt$", "Equals $\\frac{\\Gamma(x)\\Gamma(y)}{\\Gamma(x+y)}$; used to compute integrals of powers of $t$, $1-t$, $\\sin$, $\\cos$.", "n"],
+  ["complement formula|reflection formula", "complement formula for $\\Gamma$", "$\\Gamma(x)\\Gamma(1-x) = \\frac{\\pi}{\\sin \\pi x}$ for $0 < x < 1$."]
+]);

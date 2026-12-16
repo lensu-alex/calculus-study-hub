@@ -1,0 +1,113 @@
+{
+ "id": "past-2024-v26",
+ "title": "Exam 2024 · variant 26",
+ "kind": "past",
+ "date": "January 2024",
+ "focus": "Real final exam, January 2024 (Series 13), variant 26, with the official marking scheme (one scheme for all variants); shared by a student in [mateiungureanu/FMI-INFO-2023-2026](https://github.com/mateiungureanu/FMI-INFO-2023-2026) (folder \"examene ilias\"; lecturer Aurelian Cernea, seminar Ilias Petre). Raabe-Duhamel with a parameter, local extrema where the Hessian test fails, a Taylor inequality, a double integral over a triangle, the Riemann-Lebesgue lemma. Original marks: 9 points + 1 point ex officio (oficiu); here ×10, so add 10 to your score for the mark out of 100. Local extrema of functions of two variables (Hessian, Sylvester's criterion) are in Course 10. Double integrals are not in the notes yet (they come later in the semester).",
+ "minutes": 120,
+ "total": 90,
+ "subjects": [
+  {
+   "n": 1,
+   "title": "Series with a parameter",
+   "points": 20,
+   "parts": [
+    {
+     "id": "1",
+     "points": 20,
+     "q": "Determine the nature of the series $\\displaystyle\\sum_{n=1}^{\\infty}\\frac{a(a+1)\\cdots(a+n-1)}{n!}\\cdot\\frac1{n^2}$, where $a > 0$.",
+     "answer": "$x_n > 0$, $\\frac{x_{n+1}}{x_n} = \\frac{a+n}{n+1}\\cdot\\frac{n^2}{(n+1)^2} \\to 1$: inconclusive.\nRaabe-Duhamel: $n\\left(\\frac{x_n}{x_{n+1}} - 1\\right) = n\\cdot\\frac{(n+1)^3 - (a+n)n^2}{(a+n)n^2} = \\frac{(3-a)n^3 + 3n^2 + n}{(a+n)n^2} \\to 3 - a$.\n- $3 - a > 1$, i.e. $a < 2$: **convergent**; $a > 2$: **divergent**.\n- $a = 2$: $x_n = \\frac{2\\cdot3\\cdots(n+1)}{n!}\\cdot\\frac1{n^2} = \\frac{n+1}{n^2} \\ge \\frac1n$, so by comparison with the harmonic series: **divergent**.\nAnswer: convergent for $a\\in(0,2)$, divergent for $a \\ge 2$.",
+     "rubric": [
+      "7.5p: the limit of $\\frac{x_{n+1}}{x_n}$",
+      "12.5p: discussion of the parameter with the nature of the series in each case (Raabe-Duhamel where the ratio test is inconclusive)"
+     ],
+     "refs": [
+      "c2 p10",
+      "c2 p11",
+      "s3 p4",
+      "c2 p12"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "title": "Local extrema",
+   "points": 20,
+   "parts": [
+    {
+     "id": "2",
+     "points": 20,
+     "q": "Find the local extremum points of $f:\\mathbb{R}^2\\to\\mathbb{R}$, $f(x,y) = x^2 - 2xy + y^2 + x^4 + y^4$.",
+     "answer": "$f$ is a polynomial, of class $C^2$.\n$f_x = 2x - 2y + 4x^3$, $f_y = -2x + 2y + 4y^3$. Adding: $4(x^3 + y^3) = 0$, so $y = -x$; then $4x + 4x^3 = 0$, $x = 0$. Only critical point $(0,0)$.\n$H(0,0) = \\begin{pmatrix}2 & -2\\\\ -2 & 2\\end{pmatrix}$, $\\Delta_1 = 2$, $\\Delta_2 = 0$: Sylvester's criterion does not decide.\nDirectly: $f(x,y) = (x-y)^2 + x^4 + y^4 \\ge 0 = f(0,0)$, with equality only at $(0,0)$. So $(0,0)$ is a **(strict, even global) local minimum**, $f(0,0) = 0$.",
+     "rubric": [
+      "2.5p: $f$ is of class $C^2$",
+      "5p: the critical points",
+      "7.5p: the Hessian at the critical points and the minors $\\Delta_1$, $\\Delta_2$",
+      "5p: conclusion (nature of each point)"
+     ],
+     "refs": [
+      "c10 p3",
+      "c10 p5",
+      "c10 p6"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "title": "An inequality",
+   "points": 20,
+   "parts": [
+    {
+     "id": "3",
+     "points": 20,
+     "q": "Prove that $\\ln(x-1) < (x-2) - \\frac{(x-2)^2}{2} + \\frac{(x-2)^3}{3}$ for all $x\\in(2,\\infty)$.",
+     "answer": "Let $g(x) = \\ln(x-1)$ on $(1,\\infty)$; it is $C^\\infty$. Taylor's formula at $x_0 = 2$ of order 3 with Lagrange remainder: for $x > 2$ there is $c\\in(2,x)$ with\n$$\\ln(x-1) = (x-2) - \\frac{(x-2)^2}{2} + \\frac{(x-2)^3}{3} + \\frac{g^{(4)}(c)}{4!}(x-2)^4,$$\nsince $g(2) = 0$, $g'(x) = \\frac1{x-1}$, $g''(x) = -\\frac1{(x-1)^2}$, $g'''(x) = \\frac{2}{(x-1)^3}$ give $g'(2) = 1$, $g''(2) = -1$, $g'''(2) = 2$.\n$g^{(4)}(c) = -\\frac{6}{(c-1)^4} < 0$ and $(x-2)^4 > 0$, so the remainder is negative and the inequality is strict.",
+     "rubric": [
+      "12.5p: Taylor's formula of order 3 at $2$ with the Lagrange remainder $\\frac{g^{(4)}(c)}{4!}(x-2)^4$",
+      "5p: the sign of the remainder ($g^{(4)}(c) = -\\frac{6}{(c-1)^4} < 0$)",
+      "2.5p: conclusion"
+     ],
+     "refs": [
+      "c6 p10",
+      "c6 p11"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "title": "Double integral and a limit",
+   "points": 30,
+   "parts": [
+    {
+     "id": "4a",
+     "points": 20,
+     "q": "Compute $\\displaystyle\\iint_D\\frac{1}{\\sqrt{x^2+4y+4}}\\,dx\\,dy$, where $D = \\{(x,y)\\in\\mathbb{R}^2 \\mid y \\le x,\\ -x \\le y,\\ x \\le 1\\}$.",
+     "answer": "$D$ is the triangle with vertices $(0,0)$, $(1,1)$, $(1,-1)$: $D = \\{(x,y) \\mid x\\in[0,1],\\ -x \\le y \\le x\\}$.\n$\\int_{-x}^{x}\\frac{dy}{\\sqrt{x^2+4y+4}} = \\frac12\\left[\\sqrt{x^2+4y+4}\\right]_{-x}^{x} = \\frac12\\left(\\sqrt{(x+2)^2} - \\sqrt{(x-2)^2}\\right) = \\frac12\\left((x+2) - (2-x)\\right) = x$ (for $x\\in[0,1]$).\n$$\\iint_D = \\int_0^1x\\,dx = \\frac12.$$",
+     "rubric": [
+      "7.5p: describe $D$ as a simple region: $x\\in[0,1]$, $-x \\le y \\le x$",
+      "2.5p: write the double integral as an iterated integral",
+      "10p: finish the computation (correct value)"
+     ],
+     "refs": []
+    },
+    {
+     "id": "4b",
+     "points": 10,
+     "q": "Let $f:[a,b]\\to\\mathbb{R}$ be a function of class $C^1$ on $[a,b]$. Prove that $\\displaystyle\\lim_{n\\to\\infty}\\int_a^b f(x)\\cos(nx)\\,dx = 0$.",
+     "answer": "Integrate by parts, with $f$ and $\\frac{\\sin(nx)}{n}$ (an antiderivative of $\\cos(nx)$):\n$\\int_a^b f(x)\\cos(nx)\\,dx = \\left[\\frac{f(x)\\sin(nx)}{n}\\right]_a^b - \\frac1n\\int_a^b f'(x)\\sin(nx)\\,dx$.\n$f'$ is continuous on the compact interval $[a,b]$, so it is bounded (Weierstrass): $|f'(x)| \\le M$. Also $|\\sin|, |\\cos| \\le 1$. Hence\n$\\left|\\int_a^b f(x)\\cos(nx)\\,dx\\right| \\le \\frac{|f(a)| + |f(b)|}{n} + \\frac{M(b-a)}{n} \\to 0$,\nso the limit is $0$.",
+     "rubric": [
+      "4p: integration by parts",
+      "4p: bound both terms using $|f'| \\le M$ ($f'$ continuous on a compact interval) and $|\\sin|,|\\cos| \\le 1$",
+      "2p: conclusion: the limit is $0$"
+     ],
+     "refs": [
+      "c5 p17"
+     ]
+    }
+   ]
+  }
+ ]
+}

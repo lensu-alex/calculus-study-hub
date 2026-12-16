@@ -3,7 +3,7 @@
  "title": "Exam 2025 · group 131",
  "kind": "past",
  "date": "January 2025",
- "focus": "Real final exam, Series 13, group 131 (January 2025), with the official marking scheme; shared by a student in [tudororor/FMI-UNIBUC-LICENTA-INFO-GRUPA-34-2024-2027](https://github.com/tudororor/FMI-UNIBUC-LICENTA-INFO-GRUPA-34-2024-2027). Ratio + Raabe-Duhamel test, local extrema in $\\mathbb{R}^2$, an integral with the Beta function, a double integral over a triangle. Original marks: 9 points + 1 point ex officio (oficiu); here ×10, so add 10 to your score for the mark out of 100. Local extrema of functions of two variables (Hessian, Sylvester's criterion) come after Course 8; the notes so far only define partial derivatives. Double integrals are not in the notes yet (they come later in the semester). The Beta/Gamma functions are not in the notes either.",
+ "focus": "Real final exam, Series 13, group 131 (January 2025), with the official marking scheme; shared by a student in [tudororor/FMI-UNIBUC-LICENTA-INFO-GRUPA-34-2024-2027](https://github.com/tudororor/FMI-UNIBUC-LICENTA-INFO-GRUPA-34-2024-2027). Ratio + Raabe-Duhamel test, local extrema in $\\mathbb{R}^2$, an integral with the Beta function, a double integral over a triangle. Original marks: 9 points + 1 point ex officio (oficiu); here ×10, so add 10 to your score for the mark out of 100. Local extrema of functions of two variables (Hessian, Sylvester's criterion) are in Course 10. Double integrals are not in the notes yet (they come later in the semester). The Beta/Gamma functions are in Course 11.",
  "minutes": 120,
  "total": 90,
  "subjects": [
@@ -46,7 +46,8 @@
       "5p: conclusion: local minimum (value $-12$)"
      ],
      "refs": [
-      "c8 p15"
+      "c10 p4",
+      "c10 p5"
      ]
     }
    ]
@@ -66,7 +67,10 @@
       "7.5p: $B\\left(\\frac74,\\frac54\\right) = \\frac{3}{32}\\cdot\\frac{\\pi}{\\sin(\\pi/4)}$ via Gamma and the complement formula",
       "2.5p: final value $\\frac{3\\pi\\sqrt2}{64}$"
      ],
-     "refs": []
+     "refs": [
+      "c11 p28",
+      "c11 p29"
+     ]
     }
    ]
   },

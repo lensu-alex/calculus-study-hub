@@ -3,7 +3,7 @@
  "title": "Exam 2025 · group 133",
  "kind": "past",
  "date": "January 2025",
- "focus": "Real final exam, Series 13, group 133 (January 2025), with the official marking scheme and a student's solution; from [tudororor/FMI-UNIBUC-LICENTA-INFO-GRUPA-34-2024-2027](https://github.com/tudororor/FMI-UNIBUC-LICENTA-INFO-GRUPA-34-2024-2027). Limit comparison test, local extrema where the Hessian test fails, lim inf / lim sup with subsequences, a double integral over a quarter disk. Original marks: 9 points + 1 point ex officio (oficiu); here ×10, so add 10 to your score for the mark out of 100. Local extrema of functions of two variables (Hessian, Sylvester's criterion) come after Course 8; the notes so far only define partial derivatives. Double integrals are not in the notes yet (they come later in the semester).",
+ "focus": "Real final exam, Series 13, group 133 (January 2025), with the official marking scheme and a student's solution; from [tudororor/FMI-UNIBUC-LICENTA-INFO-GRUPA-34-2024-2027](https://github.com/tudororor/FMI-UNIBUC-LICENTA-INFO-GRUPA-34-2024-2027). Limit comparison test, local extrema where the Hessian test fails, lim inf / lim sup with subsequences, a double integral over a quarter disk. Original marks: 9 points + 1 point ex officio (oficiu); here ×10, so add 10 to your score for the mark out of 100. Local extrema of functions of two variables (Hessian, Sylvester's criterion) are in Course 10. Double integrals are not in the notes yet (they come later in the semester).",
  "minutes": 120,
  "total": 90,
  "subjects": [
@@ -48,7 +48,8 @@
       "5p: with the definition (points arbitrarily close, e.g. $f(x_0,1+t) - f(x_0,1) = t^3$) show neither point is an extremum"
      ],
      "refs": [
-      "c8 p15"
+      "c10 p4",
+      "c10 p5"
      ]
     }
    ]

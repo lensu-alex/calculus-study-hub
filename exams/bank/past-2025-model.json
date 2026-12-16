@@ -3,7 +3,7 @@
  "title": "Exam model 2025 · Series 13",
  "kind": "past",
  "date": "January 2025",
- "focus": "The model exam given to Series 13 before the January 2025 exam (no official solutions; model answers written and checked here); from [tudororor/FMI-UNIBUC-LICENTA-INFO-GRUPA-34-2024-2027](https://github.com/tudororor/FMI-UNIBUC-LICENTA-INFO-GRUPA-34-2024-2027). Raabe-Duhamel, local extrema of $y\\ln(x^2+y^2)$, an inequality via monotonicity, a double integral, and a L'Hôpital argument. Original marks: 9 points + 1 point ex officio (oficiu); here ×10, so add 10 to your score for the mark out of 100. Local extrema of functions of two variables (Hessian, Sylvester's criterion) come after Course 8; the notes so far only define partial derivatives. Double integrals are not in the notes yet (they come later in the semester).",
+ "focus": "The model exam given to Series 13 before the January 2025 exam (no official solutions; model answers written and checked here); from [tudororor/FMI-UNIBUC-LICENTA-INFO-GRUPA-34-2024-2027](https://github.com/tudororor/FMI-UNIBUC-LICENTA-INFO-GRUPA-34-2024-2027). Raabe-Duhamel, local extrema of $y\\ln(x^2+y^2)$, an inequality via monotonicity, a double integral, and a L'Hôpital argument. Original marks: 9 points + 1 point ex officio (oficiu); here ×10, so add 10 to your score for the mark out of 100. Local extrema of functions of two variables (Hessian, Sylvester's criterion) are in Course 10. Double integrals are not in the notes yet (they come later in the semester).",
  "minutes": 120,
  "total": 90,
  "subjects": [
@@ -45,7 +45,8 @@
       "4p: conclusion: local minimum, value $-2/e$"
      ],
      "refs": [
-      "c8 p15"
+      "c10 p4",
+      "c10 p5"
      ]
     }
    ]

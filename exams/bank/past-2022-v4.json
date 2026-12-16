@@ -3,7 +3,7 @@
  "title": "Exam 2022 · groups 133-134, variant 2",
  "kind": "past",
  "date": "3 February 2022",
- "focus": "Real final exam of 3 February 2022, Series 13, groups 133 & 134, variant NR. 2, with the official marking scheme; from [ionutdd/FMI-Unibuc](https://github.com/ionutdd/FMI-Unibuc). Series with a parameter, a degenerate critical point, lim inf / lim sup, a double integral and a concave-function proof. Original marks: 9 points + 1 point ex officio (oficiu); here ×10, so add 10 to your score for the mark out of 100. Local extrema of functions of two variables (Hessian, Sylvester's criterion) come after Course 8; the notes so far only define partial derivatives. Double integrals are not in the notes yet (they come later in the semester).",
+ "focus": "Real final exam of 3 February 2022, Series 13, groups 133 & 134, variant NR. 2, with the official marking scheme; from [ionutdd/FMI-Unibuc](https://github.com/ionutdd/FMI-Unibuc). Series with a parameter, a degenerate critical point, lim inf / lim sup, a double integral and a concave-function proof. Original marks: 9 points + 1 point ex officio (oficiu); here ×10, so add 10 to your score for the mark out of 100. Local extrema of functions of two variables (Hessian, Sylvester's criterion) are in Course 10. Double integrals are not in the notes yet (they come later in the semester).",
  "minutes": 120,
  "total": 90,
  "subjects": [
@@ -46,7 +46,8 @@
       "8p: by the definition ($2x^3$ changes sign) not an extremum"
      ],
      "refs": [
-      "c8 p15"
+      "c10 p4",
+      "c10 p5"
      ]
     }
    ]

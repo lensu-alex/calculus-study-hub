@@ -1,0 +1,109 @@
+{
+ "id": "past-2024-v14",
+ "title": "Exam 2024 · variant 14",
+ "kind": "past",
+ "date": "January 2024",
+ "focus": "Real final exam, Series 13, variant 14 (January 2024; lecturer Aurelian Cernea), with the official marking scheme; shared by a student in [mateiungureanu/FMI-INFO-2023-2026](https://github.com/mateiungureanu/FMI-INFO-2023-2026). Series with a parameter (Raabe-Duhamel), local extrema in $\\mathbb{R}^2$, an inequality from Taylor's formula, a double integral in polar coordinates, a Stolz-Cesàro limit. Original marks: 9 points + 1 point ex officio (oficiu); here ×10, so add 10 to your score for the mark out of 100. Local extrema are in Course 10. Double integrals (and polar coordinates) are not in the notes yet; neither is the Stolz-Cesàro theorem.",
+ "minutes": 120,
+ "total": 90,
+ "subjects": [
+  {
+   "n": 1,
+   "title": "Series with a parameter",
+   "points": 20,
+   "parts": [
+    {
+     "id": "1",
+     "points": 20,
+     "q": "Determine the nature of the series $\\displaystyle\\sum_{n=1}^{\\infty}\\frac{n!}{(a+1)(a+2)\\cdots(a+n)}\\cdot\\frac{1}{2n-1}$, where $a > 0$.",
+     "answer": "Let $x_n$ be the general term, $x_n > 0$.\nRatio test: $\\frac{x_{n+1}}{x_n} = \\frac{n+1}{a+n+1}\\cdot\\frac{2n-1}{2n+1} \\to 1$, inconclusive.\nRaabe-Duhamel: $n\\left(\\frac{x_n}{x_{n+1}} - 1\\right) = n\\cdot\\frac{(a+n+1)(2n+1) - (n+1)(2n-1)}{(n+1)(2n-1)} = \\frac{n\\left((2a+2)n + a + 2\\right)}{(n+1)(2n-1)} \\to a + 1 > 1$.\nSo the series is **convergent for every** $a > 0$.",
+     "rubric": [
+      "7.5p: the ratio $\\frac{x_{n+1}}{x_n}$ and its limit $= 1$ (inconclusive)",
+      "12.5p: Raabe-Duhamel limit $a + 1 > 1$: convergent for every $a > 0$"
+     ],
+     "refs": [
+      "c2 p10",
+      "c2 p11",
+      "s3 p4"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "title": "Local extrema",
+   "points": 20,
+   "parts": [
+    {
+     "id": "2",
+     "points": 20,
+     "q": "Find the local extremum points of $f:\\mathbb{R}^2\\to\\mathbb{R}$, $f(x,y) = \\frac{x^3}{3} + \\frac{x^2y}{2} - y$.",
+     "answer": "$f$ is a polynomial, so of class $C^2$.\n$f_x = x^2 + xy = x(x+y)$, $f_y = \\frac{x^2}{2} - 1$. So $x = \\pm\\sqrt2$ ($\\ne 0$), hence $y = -x$. Critical points: $(\\sqrt2,-\\sqrt2)$, $(-\\sqrt2,\\sqrt2)$.\n$f_{xx} = 2x + y$, $f_{xy} = x$, $f_{yy} = 0$, so $\\Delta_2 = 0 - x^2 = -2 < 0$ at both points.\nAnswer: **no local extremum points** (both critical points are saddle points).",
+     "rubric": [
+      "2.5p: $f$ is of class $C^2$ (elementary functions)",
+      "5p: critical points: $(\\sqrt2,-\\sqrt2)$, $(-\\sqrt2,\\sqrt2)$",
+      "7.5p: Hessian at the critical points and the minors $\\Delta_2 = -2 < 0$ at both",
+      "5p: conclusion: no local extrema"
+     ],
+     "refs": [
+      "c10 p3",
+      "c10 p5",
+      "c10 p6"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "title": "An inequality via Taylor",
+   "points": 20,
+   "parts": [
+    {
+     "id": "3",
+     "points": 20,
+     "q": "Prove that $4^{-x} < 1 - \\frac{(\\ln4)x}{1!} + \\frac{(\\ln4)^2x^2}{2!} - \\frac{(\\ln4)^3x^3}{3!} + \\frac{(\\ln4)^4x^4}{4!}$ for all $x\\in(0,\\infty)$.",
+     "answer": "Let $f(x) = 4^{-x} = e^{-x\\ln4}$, of class $C^\\infty$, $f^{(k)}(x) = (-\\ln4)^k4^{-x}$, so $f^{(k)}(0) = (-\\ln 4)^k$.\nTaylor's formula around 0 of order 4 with Lagrange remainder: for $x > 0$ there is $c\\in(0,x)$ with\n$$4^{-x} = \\sum_{k=0}^{4}\\frac{(-\\ln4)^kx^k}{k!} + \\frac{f^{(5)}(c)}{5!}x^5 = \\sum_{k=0}^{4}\\frac{(-\\ln4)^kx^k}{k!} - \\frac{(\\ln4)^5\\,4^{-c}}{120}x^5.$$\nThe remainder is $< 0$ for $x > 0$ ($\\ln 4 > 0$, $4^{-c} > 0$), which is exactly the inequality.",
+     "rubric": [
+      "12.5p: Taylor's formula with the Lagrange remainder: the function = polynomial of degree $n$ + $\\frac{f^{(n+1)}(c)}{(n+1)!}x^{n+1}$",
+      "5p: the sign of the remainder",
+      "2.5p: conclusion (strict inequality)"
+     ],
+     "refs": [
+      "c6 p10",
+      "c6 p11"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "title": "Double integral and a limit",
+   "points": 30,
+   "parts": [
+    {
+     "id": "4a",
+     "points": 20,
+     "q": "Compute $\\displaystyle\\iint_D \\frac{1}{\\sqrt{x^2+y^2+1}}\\,dx\\,dy$, where $D = \\{(x,y)\\in\\mathbb{R}^2 \\mid x^2+y^2 \\le 1,\\ x\\sqrt3 \\le y,\\ y \\ge 0\\}$.",
+     "answer": "Polar coordinates $x = r\\cos\\alpha$, $y = r\\sin\\alpha$, Jacobian $r$. $y \\ge 0$ gives $\\alpha\\in[0,\\pi]$; $\\sqrt3\\cos\\alpha \\le \\sin\\alpha$ gives $\\alpha\\in\\left[\\frac{\\pi}{3},\\pi\\right]$; $r\\in[0,1]$.\n$\\iint_D = \\int_{\\pi/3}^{\\pi}d\\alpha\\int_0^1\\frac{r}{\\sqrt{r^2+1}}dr = \\frac{2\\pi}{3}\\left[\\sqrt{r^2+1}\\right]_0^1 = \\frac{2\\pi(\\sqrt2 - 1)}{3} \\approx 0.8675$.",
+     "rubric": [
+      "2.5p: polar coordinates $x = r\\cos\\alpha$, $y = r\\sin\\alpha$",
+      "7.5p: the new integral with the Jacobian $r$ over $r\\in[0,1]$, $\\alpha\\in\\left[\\frac{\\pi}{3},\\pi\\right]$",
+      "10p: compute it: $\\frac{2\\pi(\\sqrt2-1)}{3}$"
+     ],
+     "refs": []
+    },
+    {
+     "id": "4b",
+     "points": 10,
+     "q": "Let $(x_n)$ be a sequence of reals such that $\\lim_{n\\to\\infty}\\left[(n+1)^2x_{n+1} - n^2x_n\\right] = l\\in\\mathbb{R}$. Compute $\\lim_{n\\to\\infty}x_n$.",
+     "answer": "Stolz-Cesàro with $a_n = n^2x_n$ and $b_n = n$ (strictly increasing, $\\to\\infty$): $\\frac{a_{n+1} - a_n}{b_{n+1} - b_n} = (n+1)^2x_{n+1} - n^2x_n \\to l$, so $\\frac{a_n}{b_n} = nx_n \\to l$.\nThen $x_n = \\frac{nx_n}{n} \\to l\\cdot 0 = 0$. Answer: $\\lim x_n = 0$.",
+     "rubric": [
+      "5p: Stolz-Cesàro with $a_n = n^2x_n$, $b_n = n$: $nx_n \\to l$",
+      "5p: conclusion $\\lim x_n = 0$"
+     ],
+     "refs": []
+    }
+   ]
+  }
+ ]
+}

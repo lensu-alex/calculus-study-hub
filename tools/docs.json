@@ -90,6 +90,39 @@
    "topics": []
   },
   {
+   "id": "c9",
+   "pdf": "Course 9.pdf",
+   "src": "Courses/Course 9.pdf",
+   "kind": "lecture",
+   "n": 9,
+   "label": "Course 9",
+   "title": "Course 9",
+   "blurb": "",
+   "topics": []
+  },
+  {
+   "id": "c10",
+   "pdf": "Course 10.pdf",
+   "src": "Courses/Course 10.pdf",
+   "kind": "lecture",
+   "n": 10,
+   "label": "Course 10",
+   "title": "Course 10",
+   "blurb": "",
+   "topics": []
+  },
+  {
+   "id": "c11",
+   "pdf": "Course 11.pdf",
+   "src": "Courses/Course 11.pdf",
+   "kind": "lecture",
+   "n": 11,
+   "label": "Course 11",
+   "title": "Course 11",
+   "blurb": "",
+   "topics": []
+  },
+  {
    "id": "s1",
    "pdf": "Seminar 1.pdf",
    "src": "Seminars/Seminar 1.pdf",
@@ -174,6 +207,28 @@
    "n": 8,
    "label": "Seminar 8",
    "title": "Seminar 8",
+   "blurb": "",
+   "topics": []
+  },
+  {
+   "id": "s9",
+   "pdf": "Seminar 9.pdf",
+   "src": "Seminars/Seminar 9.pdf",
+   "kind": "seminar",
+   "n": 9,
+   "label": "Seminar 9",
+   "title": "Seminar 9",
+   "blurb": "",
+   "topics": []
+  },
+  {
+   "id": "s10",
+   "pdf": "Seminar 10.pdf",
+   "src": "Seminars/Seminar 10.pdf",
+   "kind": "seminar",
+   "n": 10,
+   "label": "Seminar 10",
+   "title": "Seminar 10",
    "blurb": "",
    "topics": []
   }

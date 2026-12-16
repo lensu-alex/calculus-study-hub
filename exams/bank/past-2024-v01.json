@@ -1,0 +1,111 @@
+{
+ "id": "past-2024-v01",
+ "title": "Exam 2024 · variant 1",
+ "kind": "past",
+ "date": "January 2024",
+ "focus": "Real final exam, Series 13, variant 1 (January 2024; lecturer Aurelian Cernea), with the official marking scheme; shared by a student in [mateiungureanu/FMI-INFO-2023-2026](https://github.com/mateiungureanu/FMI-INFO-2023-2026). Ratio + Raabe-Duhamel test, local extrema in $\\mathbb{R}^2$, a definite integral with the Beta function, a double integral in polar coordinates, a symmetry substitution. Original marks: 9 points + 1 point ex officio (oficiu); here ×10, so add 10 to your score for the mark out of 100. Local extrema are in Course 10, the Beta and Gamma functions at the end of Course 11. Double integrals (and polar coordinates) are not in the notes yet. Subject 4a has a problem as printed (see its note).",
+ "minutes": 120,
+ "total": 90,
+ "subjects": [
+  {
+   "n": 1,
+   "title": "Nature of a series",
+   "points": 20,
+   "parts": [
+    {
+     "id": "1",
+     "points": 20,
+     "q": "Determine the nature of the series $\\displaystyle\\sum_{n=1}^{\\infty} \\frac{[(n-1)!]^2}{(1^2+1)(2^2+1)\\cdots[(n-1)^2+1]}\\cdot\\frac{n}{n+1}$.",
+     "answer": "Let $x_n$ be the general term ($x_1 = \\frac12$, empty product $= 1$), $x_n > 0$.\nRatio test: $\\frac{x_{n+1}}{x_n} = \\frac{n^2}{n^2+1}\\cdot\\frac{(n+1)^2}{n(n+2)} = \\frac{n(n+1)^2}{(n^2+1)(n+2)} \\to 1$, inconclusive.\nRaabe-Duhamel: $n\\left(\\frac{x_n}{x_{n+1}} - 1\\right) = n\\cdot\\frac{(n^2+1)(n+2) - n(n+1)^2}{n(n+1)^2} = \\frac{2}{(n+1)^2} \\to 0 < 1$.\nSo the series is **divergent**. (Check: $x_n = \\prod_{k=1}^{n-1}\\frac{k^2}{k^2+1}\\cdot\\frac{n}{n+1}$ tends to a positive constant, so $x_n \\not\\to 0$.)",
+     "rubric": [
+      "7.5p: the ratio $\\frac{x_{n+1}}{x_n}$ and its limit $= 1$ (inconclusive)",
+      "12.5p: Raabe-Duhamel limit $0 < 1$ and the conclusion: divergent"
+     ],
+     "refs": [
+      "c2 p10",
+      "c2 p11",
+      "s3 p4"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "title": "Local extrema",
+   "points": 20,
+   "parts": [
+    {
+     "id": "2",
+     "points": 20,
+     "q": "Find the local extremum points of $f:(0,\\infty)\\times\\mathbb{R}\\to\\mathbb{R}$, $f(x,y) = x\\ln(x^2+y^2)$.",
+     "answer": "$f$ is of class $C^2$ on the open set $(0,\\infty)\\times\\mathbb{R}$ (elementary functions, $x^2+y^2 > 0$).\n$f_x = \\ln(x^2+y^2) + \\frac{2x^2}{x^2+y^2}$, $f_y = \\frac{2xy}{x^2+y^2}$.\n$f_y = 0$ with $x > 0$ gives $y = 0$; then $f_x = \\ln x^2 + 2 = 0$, so $x = \\frac1e$. Only critical point: $\\left(\\frac1e, 0\\right)$.\nAt $(x,0)$: $f_{xx} = \\frac{2}{x}$, $f_{xy} = 0$, $f_{yy} = \\frac{2}{x}$. At $\\left(\\frac1e,0\\right)$: $H = \\begin{pmatrix}2e & 0\\\\ 0 & 2e\\end{pmatrix}$, $\\Delta_1 = 2e > 0$, $\\Delta_2 = 4e^2 > 0$.\nSo $\\left(\\frac1e, 0\\right)$ is a **local minimum**, $f\\left(\\frac1e,0\\right) = -\\frac2e$.",
+     "rubric": [
+      "2.5p: $f$ is of class $C^2$ (elementary functions)",
+      "5p: critical points: only $\\left(\\frac1e,0\\right)$",
+      "7.5p: Hessian at the critical points and the minors $\\Delta_1 = 2e$, $\\Delta_2 = 4e^2$",
+      "5p: conclusion: local minimum (value $-\\frac2e$)"
+     ],
+     "refs": [
+      "c10 p3",
+      "c10 p5",
+      "c10 p6"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "title": "Integral with the Beta function",
+   "points": 20,
+   "parts": [
+    {
+     "id": "3",
+     "points": 20,
+     "q": "Compute $\\displaystyle\\int_0^1 (1-x)^3\\sqrt{x^2(1-x)}\\,dx$.",
+     "answer": "For $x\\in[0,1]$: $\\sqrt{x^2(1-x)} = x(1-x)^{1/2}$, so the integral is $\\int_0^1 x^{1}(1-x)^{7/2}dx = B\\left(2, \\frac92\\right)$ (with $B(p,q) = \\int_0^1 t^{p-1}(1-t)^{q-1}dt$).\n$B\\left(2,\\frac92\\right) = \\frac{\\Gamma(2)\\Gamma(9/2)}{\\Gamma(13/2)} = \\frac{1\\cdot\\Gamma(9/2)}{\\frac{11}{2}\\cdot\\frac92\\,\\Gamma(9/2)} = \\frac{4}{99}$.\nResult: $\\frac{4}{99}$.",
+     "rubric": [
+      "10p: write the integral as $B\\left(2,\\frac92\\right)$",
+      "10p: compute it with Gamma: $\\frac{4}{99}$"
+     ],
+     "refs": [
+      "c11 p28",
+      "c11 p29"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "title": "Double integral and a symmetry",
+   "points": 30,
+   "parts": [
+    {
+     "id": "4a",
+     "points": 20,
+     "q": "Compute $\\displaystyle\\iint_D \\frac{x^2}{y^2}\\,dx\\,dy$, where $D = \\{(x,y)\\in\\mathbb{R}^2 \\mid 1 \\le x^2+y^2 \\le 2x\\}$.",
+     "note": "As printed the integrand is unbounded on $D$ (on the $x$-axis). Say what happens; if you think it is a typo, solve it for $\\frac{y^2}{x^2}$.",
+     "answer": "$D$ lies between the circle $x^2+y^2 = 1$ and the circle $x^2+y^2 = 2x$ (centre $(1,0)$, radius 1). Polar coordinates $x = r\\cos\\alpha$, $y = r\\sin\\alpha$, Jacobian $r$: $1 \\le r \\le 2\\cos\\alpha$, which needs $\\cos\\alpha \\ge \\frac12$, so $\\alpha\\in\\left[-\\frac{\\pi}{3},\\frac{\\pi}{3}\\right]$.\n$\\iint_D \\frac{x^2}{y^2}dx\\,dy = \\int_{-\\pi/3}^{\\pi/3}\\cot^2\\alpha\\int_1^{2\\cos\\alpha} r\\,dr\\,d\\alpha = \\int_{-\\pi/3}^{\\pi/3}\\cot^2\\alpha\\cdot\\frac{4\\cos^2\\alpha - 1}{2}\\,d\\alpha$.\nAs printed, the segment $y = 0$, $1 \\le x \\le 2$ lies in $D$ and the integrand blows up there: near $\\alpha = 0$ the integrand behaves like $\\frac{3}{2\\alpha^2}$, so the integral **diverges** ($+\\infty$).\nMost likely the intended integrand is $\\frac{y^2}{x^2}$ ($x \\ge \\frac12$ on $D$, so it is bounded): $\\int_{-\\pi/3}^{\\pi/3}\\tan^2\\alpha\\cdot\\frac{4\\cos^2\\alpha-1}{2}d\\alpha = \\int_{-\\pi/3}^{\\pi/3}\\left(2\\sin^2\\alpha - \\frac{\\tan^2\\alpha}{2}\\right)d\\alpha = \\left(\\frac{2\\pi}{3} - \\frac{\\sqrt3}{2}\\right) - \\left(\\sqrt3 - \\frac{\\pi}{3}\\right) = \\pi - \\frac{3\\sqrt3}{2} \\approx 0.5435$.",
+     "rubric": [
+      "2.5p: polar coordinates $x = r\\cos\\alpha$, $y = r\\sin\\alpha$",
+      "7.5p: the new integral with the Jacobian $r$ over $1 \\le r \\le 2\\cos\\alpha$, $|\\alpha| \\le \\frac{\\pi}{3}$",
+      "10p: compute it: as printed it diverges; with $\\frac{y^2}{x^2}$ the value is $\\pi - \\frac{3\\sqrt3}{2}$ (accept either if justified)"
+     ],
+     "refs": []
+    },
+    {
+     "id": "4b",
+     "points": 10,
+     "q": "Let $f:[0,1]\\to\\mathbb{R}$ be continuous. Show that $\\displaystyle\\int_0^{\\pi} x f(\\sin x)\\,dx = \\frac{\\pi}{2}\\int_0^{\\pi} f(\\sin x)\\,dx$.",
+     "answer": "Both integrals exist ($x \\mapsto f(\\sin x)$ is continuous). Let $I = \\int_0^\\pi x f(\\sin x)dx$ and substitute $x = \\pi - t$, $dx = -dt$, $\\sin(\\pi - t) = \\sin t$:\n$I = \\int_0^\\pi (\\pi - t) f(\\sin t)\\,dt = \\pi\\int_0^\\pi f(\\sin t)dt - I$.\nSo $2I = \\pi\\int_0^\\pi f(\\sin x)dx$, i.e. $I = \\frac{\\pi}{2}\\int_0^\\pi f(\\sin x)dx$.",
+     "rubric": [
+      "5p: substitution $x = \\pi - t$ and $\\sin(\\pi - t) = \\sin t$",
+      "5p: get $I = \\pi\\int_0^\\pi f(\\sin x)dx - I$ and conclude"
+     ],
+     "refs": [
+      "c11 p10"
+     ]
+    }
+   ]
+  }
+ ]
+}

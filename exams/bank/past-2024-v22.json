@@ -1,0 +1,113 @@
+{
+ "id": "past-2024-v22",
+ "title": "Exam 2024 · variant 22",
+ "kind": "past",
+ "date": "January 2024",
+ "focus": "Real final exam, January 2024 (Series 13), variant 22, with the official marking scheme (one scheme for all variants); shared by a student in [mateiungureanu/FMI-INFO-2023-2026](https://github.com/mateiungureanu/FMI-INFO-2023-2026) (folder \"examene ilias\"; lecturer Aurelian Cernea, seminar Ilias Petre). Ratio test with a parameter (the case $a = e$), local extrema of $xye^{x-y}$, uniform convergence, a double integral over half an ellipse, a bijectivity proof. Original marks: 9 points + 1 point ex officio (oficiu); here ×10, so add 10 to your score for the mark out of 100. Local extrema of functions of two variables (Hessian, Sylvester's criterion) are in Course 10. Double integrals are not in the notes yet (they come later in the semester).",
+ "minutes": 120,
+ "total": 90,
+ "subjects": [
+  {
+   "n": 1,
+   "title": "Series with a parameter",
+   "points": 20,
+   "parts": [
+    {
+     "id": "1",
+     "points": 20,
+     "q": "Determine the nature of the series $\\displaystyle\\sum_{n=1}^{\\infty}\\frac{a^n\\cdot n!}{n^n}$, where $a > 0$.",
+     "answer": "$x_n = \\frac{a^nn!}{n^n} > 0$, $\\frac{x_{n+1}}{x_n} = \\frac{a(n+1)n^n}{(n+1)^{n+1}} = \\frac{a}{\\left(1+\\frac1n\\right)^n} \\to \\frac ae$.\n- $a < e$: **convergent**; $a > e$: **divergent**.\n- $a = e$: $\\frac{x_{n+1}}{x_n} = \\frac{e}{(1+\\frac1n)^n} > 1$ because $\\left(1+\\frac1n\\right)^n < e$ (the sequence increases to $e$). So $(x_n)$ is increasing, $x_n \\ge x_1 = e$, and $x_n \\not\\to 0$: **divergent**.\nAnswer: convergent for $a\\in(0,e)$, divergent for $a \\ge e$.",
+     "rubric": [
+      "7.5p: the limit of $\\frac{x_{n+1}}{x_n}$",
+      "12.5p: discussion of the parameter with the nature of the series in each case (Raabe-Duhamel where the ratio test is inconclusive)"
+     ],
+     "refs": [
+      "c2 p10",
+      "c2 p11",
+      "s3 p4",
+      "c1 p6"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "title": "Local extrema",
+   "points": 20,
+   "parts": [
+    {
+     "id": "2",
+     "points": 20,
+     "q": "Find the local extremum points of $f:\\mathbb{R}^2\\to\\mathbb{R}$, $f(x,y) = xye^{x-y}$.",
+     "answer": "$f$ is of class $C^2$ on $\\mathbb{R}^2$ (elementary functions).\n$f_x = y(1+x)e^{x-y}$, $f_y = x(1-y)e^{x-y}$. Critical points: $(0,0)$ and $(-1,1)$.\n$f_{xx} = y(x+2)e^{x-y}$, $f_{xy} = (1+x)(1-y)e^{x-y}$, $f_{yy} = x(y-2)e^{x-y}$.\n- $(0,0)$: $H = \\begin{pmatrix}0 & 1\\\\ 1 & 0\\end{pmatrix}$, $\\Delta_2 = -1 < 0$: not an extremum.\n- $(-1,1)$: $H = \\begin{pmatrix}e^{-2} & 0\\\\ 0 & e^{-2}\\end{pmatrix}$, $\\Delta_1 > 0$, $\\Delta_2 = e^{-4} > 0$: **local minimum**, $f(-1,1) = -e^{-2}$.",
+     "rubric": [
+      "2.5p: $f$ is of class $C^2$",
+      "5p: the critical points",
+      "7.5p: the Hessian at the critical points and the minors $\\Delta_1$, $\\Delta_2$",
+      "5p: conclusion (nature of each point)"
+     ],
+     "refs": [
+      "c10 p3",
+      "c10 p5",
+      "c10 p6"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "title": "Sequence of functions",
+   "points": 20,
+   "parts": [
+    {
+     "id": "3",
+     "points": 20,
+     "q": "Study the pointwise and the uniform convergence of $f_n:(2,5]\\to\\mathbb{R}$, $f_n(x) = \\frac{nx^3}{n+x^2}$, $n\\in\\mathbb{N}$.",
+     "answer": "Pointwise: $f_n(x) = \\frac{x^3}{1 + x^2/n} \\to x^3 = f(x)$ for every $x\\in(2,5]$.\n$|f_n(x) - f(x)| = \\left|\\frac{nx^3 - nx^3 - x^5}{n+x^2}\\right| = \\frac{x^5}{n+x^2}$, which is increasing in $x$, so $\\sup_{x\\in(2,5]}|f_n(x) - f(x)| = \\frac{5^5}{n+25} = \\frac{3125}{n+25} \\to 0$.\nHence **$f_n \\to f$, $f(x) = x^3$, uniformly** on $(2,5]$.",
+     "rubric": [
+      "10p: the pointwise limit $f(x) = x^3$",
+      "7.5p: evaluate $\\sup|f_n(x) - f(x)|$: $\\frac{3125}{n+25}$ (or the bound $\\frac{5^5}{n}$)",
+      "2.5p: conclusion about uniform convergence"
+     ],
+     "refs": [
+      "c7 p2",
+      "s8 p1"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "title": "Double integral and a proof",
+   "points": 30,
+   "parts": [
+    {
+     "id": "4a",
+     "points": 20,
+     "q": "Compute $\\displaystyle\\iint_D (x+2y)\\,dx\\,dy$, where $D = \\left\\{(x,y)\\in\\mathbb{R}^2 \\mid x^2 + \\frac{y^2}{4} \\le 1,\\ x \\ge 0\\right\\}$.",
+     "answer": "Generalised polar coordinates $x = R\\cos\\alpha$, $y = 2R\\sin\\alpha$, $|J| = 2R$; $D$ becomes $R\\in[0,1]$, $\\alpha\\in\\left[-\\frac\\pi2,\\frac\\pi2\\right]$.\n$$\\iint_D(x+2y)\\,dx\\,dy = \\int_{-\\pi/2}^{\\pi/2}\\int_0^1(R\\cos\\alpha + 4R\\sin\\alpha)\\,2R\\,dR\\,d\\alpha = \\frac23\\int_{-\\pi/2}^{\\pi/2}(\\cos\\alpha + 4\\sin\\alpha)\\,d\\alpha = \\frac23(2 + 0) = \\frac43.$$\n(The $y$ part vanishes by symmetry: $D$ is symmetric with respect to the $x$-axis.) Result: $\\frac43$.",
+     "rubric": [
+      "2.5p: change to polar coordinates (generalised: $x = R\\cos\\alpha$, $y = 2R\\sin\\alpha$, $R\\in[0,1]$, $\\alpha\\in[-\\frac\\pi2,\\frac\\pi2]$)",
+      "7.5p: transform the integral, including the Jacobian $|J| = 2R$",
+      "10p: compute the transformed integral (correct value)"
+     ],
+     "refs": []
+    },
+    {
+     "id": "4b",
+     "points": 10,
+     "q": "Let $f:\\mathbb{R}\\to\\mathbb{R}$ be a continuous function such that $|f(x) - f(y)| \\ge |x^3 - y^3|$ for all $x,y\\in\\mathbb{R}$. Prove that $f$ is bijective.",
+     "answer": "**Injective:** $f(x) = f(y) \\Rightarrow |x^3 - y^3| \\le 0 \\Rightarrow x^3 = y^3 \\Rightarrow x = y$.\nA continuous injective function on an interval is strictly monotone; say $f$ is increasing (the decreasing case is symmetric).\nWith $y = 0$: $|f(x) - f(0)| \\ge |x|^3 \\to \\infty$ as $x \\to \\pm\\infty$. Since $f$ is increasing, $f(x) \\ge f(0) + x^3 \\to +\\infty$ for $x \\to +\\infty$ and $f(x) \\le f(0) + x^3 \\to -\\infty$ for $x \\to -\\infty$.\n**Surjective:** $f(\\mathbb{R})$ is an interval (continuity, intermediate value property) that is unbounded above and below, so $f(\\mathbb{R}) = \\mathbb{R}$. Hence $f$ is **bijective**.",
+     "rubric": [
+      "4p: injectivity from the inequality",
+      "4p: $f$ strictly monotone and $|f(x)| \\to \\infty$ at $\\pm\\infty$ with opposite signs",
+      "2p: intermediate value property: surjective, so bijective"
+     ],
+     "refs": [
+      "c5 p16"
+     ]
+    }
+   ]
+  }
+ ]
+}
