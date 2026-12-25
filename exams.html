@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Practice tests</title>
-<link rel="stylesheet" href="assets/katex/katex.min.css?v=13">
-<link rel="stylesheet" href="assets/app.css?v=13">
-<link rel="stylesheet" href="assets/theme.css?v=13">
-<script src="data/hub.js?v=13"></script>
+<link rel="stylesheet" href="assets/katex/katex.min.css?v=16">
+<link rel="stylesheet" href="assets/app.css?v=16">
+<link rel="stylesheet" href="assets/theme.css?v=16">
+<script src="data/hub.js?v=16"></script>
 <script>try { var t = localStorage.getItem(HUB.key + '.theme'); if (t) document.documentElement.dataset.theme = JSON.parse(t); } catch (e) {}</script>
 <style>
 .ex-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
@@ -74,7 +74,7 @@ details.model ul { margin: 6px 0 0 18px; color: var(--muted); font-size: 13.5px;
 @keyframes sp { to { transform: rotate(360deg); } }
 @media (max-width: 760px) {
   .nav { display: none; }
-  .bar { top: 56px; }
+  .bar { top: 56px; margin: 0 -16px 24px; padding: 10px 16px; }
   .score-big b { font-size: 42px; }
 }
 </style>
@@ -86,6 +86,7 @@ details.model ul { margin: 6px 0 0 18px; color: var(--muted); font-size: 13.5px;
     <span class="brand-name"><b id="bname"></b> <span>study hub</span></span>
   </a>
   <nav class="nav" aria-label="Sections">
+    <a class="all-subjects" href="/" title="All subjects">All subjects</a>
     <a href="index.html#/">Notes</a>
     <a href="index.html#/drills">Exercises</a>
     <a href="index.html#/quiz">Quizzes</a>
@@ -99,9 +100,9 @@ details.model ul { margin: 6px 0 0 18px; color: var(--muted); font-size: 13.5px;
 
 <main id="app"><p class="boot">Loading…</p></main>
 
-<script src="assets/katex/katex.min.js?v=13"></script>
-<script src="assets/katex/contrib/auto-render.min.js?v=13"></script>
-<script src="assets/math.js?v=13"></script>
+<script src="assets/katex/katex.min.js?v=16"></script>
+<script src="assets/katex/contrib/auto-render.min.js?v=16"></script>
+<script src="assets/math.js?v=16"></script>
 <script>
 document.getElementById('mark').textContent = HUB.mark; document.getElementById('bname').textContent = HUB.name;
 document.getElementById('brand').setAttribute('aria-label', HUB.name + ' Study Hub, home');
@@ -115,7 +116,7 @@ const store = {
 };
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 // Formulas ($…$, $$…$$) are left for KaTeX (assets/math.js); backticks outside them become code.
-const md = s => String(s == null ? '' : s).split(/(\$\$[\s\S]+?\$\$|\$[^$]+?\$)/).map((t, i) => i % 2 ? esc(t) : esc(t).replace(/`([^`]+)`/g, '<code>$1</code>')).join('');
+const md = s => { const math = [], put = t => `\u0001${math.push(esc(t)) - 1}\u0001`; return esc(String(s == null ? '' : s).replace(/\$\$[\s\S]+?\$\$|\$[^$]+?\$/g, put)).replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/\u0001(\d+)\u0001/g, (m, k) => math[k]); };
 const pts = n => (Math.round(n * 2) / 2).toString().replace('.5', '½').replace(/^0½$/, '½');
 const fmt = n => Number.isInteger(n) ? String(n) : n.toFixed(1);
 const KINDS = { c: 'Course', s: 'Seminar', t: 'Tutoring' };
@@ -148,7 +149,7 @@ async function bank() {
 const selfBest = id => { const r = store.get('self.' + id, null); return r && r.scores ? Object.values(r.scores).reduce((a, b) => a + b, 0) : null; };
 
 function offline() {
-  app.innerHTML = `<div class="page narrow"><div class="page-head"><h1>Practice tests</h1>
+  app.innerHTML = `<div class="page narrow"><div class="page-head"><h1>Practice exams</h1>
     <p>The tests and the grader run on your laptop, so this page needs the local test server.</p></div>
     <div class="panel warn"><p><b>Start it from a terminal in the study-hub folder:</b></p>
     <pre>python3 exams/server.py --open</pre>
@@ -188,16 +189,18 @@ async function home() {
         <span class="att">${e.total} pts · ${e.minutes} min${e.partial ? ' · first pages only' : ''}${best != null ? ` · ${done.length ? 'best' : 'self-marked'} <b>${fmt(best)}</b>` : ''}<br>${att}${!done.length && store.get('self.' + e.id, null) ? `<a href="#/self/${e.id}">last attempt</a>` : ''}</span>
       </div></article>`;
   };
-  const practice = data.exams.filter(e => e.kind !== 'past'), past = data.exams.filter(e => e.kind === 'past');
+  const group = (t, sub, l) => l.length ? `<h2 class="sec">${t} <small>${l.length}</small></h2>${sub ? `<p class="hint" style="margin:-4px 0 14px">${sub}</p>` : ''}<div class="ex-grid">${l.map(card).join('')}</div>` : '';
+  const X = data.exams, order = ['sfetcu-model', 'sfetcu-2026-01-v1', 'sfetcu-2026-01-v2', 'sfetcu-2026-02', 'sfetcu-2026-09'], prof = X.filter(e => e.prof).sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
   app.innerHTML = `<div class="page">
-    <div class="page-head"><h1>Practice tests</h1>
+    <div class="page-head"><h1>Practice exams</h1>
       <p>Written papers in the style of the ${esc(HUB.course)} seminars and tests. Solve on paper, type the key steps and results
       (plain text is fine: <code>x^2</code>, <code>sqrt(n)</code>, <code>lim n->oo</code>, or LaTeX between dollar signs)${OFFLINE ? '. Every part has a model solution and a rubric to check yours against.' : ', press <b>Submit for grading</b>, and Claude grades every part against a model solution and rubric, then shows you the corrections.'}</p></div>
     ${OFFLINE ? `<div class="panel warn" style="margin-bottom:20px"><b>Checking yourself.</b> Write your answers and press <b>Finish and mark</b>. Then compare each one with the model answer and rubric and give yourself the points. Everything stays in this browser.</div>` : ''}
     ${data.grader ? '' : `<div class="panel bad" style="margin-bottom:20px">The <code>claude</code> command was not found on this machine, so answers will be saved but not graded. Install Claude Code, log in, restart the server and press Regrade.</div>`}
-    <h2 class="sec">Practice papers <small>${practice.length}</small></h2>
-    <div class="ex-grid">${practice.map(card).join('')}</div>
-    ${past.length ? `<h2 class="sec">Real past papers, translated <small>${past.length}</small></h2><div class="ex-grid">${past.map(card).join('')}</div>` : ''}
+    ${group('From this year&#39;s professor', 'The exam model for 2026-2027 and the papers given in 2026. Start here: this is what your exam will look like. The 2026 papers came without solutions, so those answers are ours. Marks are shown times 10, and 10 more come free, as in the real exam; the 120 minutes are our guess.', prof)}
+    ${group('Like the model', 'New papers with the same structure; the variations use question types from the course that these papers have not asked yet.', X.filter(e => e.style === 'model'))}
+    ${group('Older papers from other series', '', X.filter(e => e.kind === 'past' && !e.prof))}
+    ${group('Tests by topic', 'Older format, good for revising one part of the course.', X.filter(e => e.kind !== 'past' && !e.style))}
     ${HUB.examInfo ? `<h2 class="sec">About the exam</h2><div class="panel">${HUB.examInfo}</div>` : ''}
   </div>`;
 }

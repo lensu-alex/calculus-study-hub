@@ -11,6 +11,9 @@ cfg = json.load(open(os.path.join(site, "tools", "docs.json")))
 total = 0
 for doc in cfg["docs"]:
     d = fitz.open(os.path.join(site, "pdfs", doc["pdf"]))
+    if doc.get("typed"):   # shared only inside the course's Teams: the site shows typed slides, the scan is never published
+        doc["ar"] = round(d[0].rect.width / d[0].rect.height, 4); doc["pages"] = [dict(t=f"Page {i}", x="") for i in range(1, len(d) + 1)]
+        total += len(d); print(doc["id"], len(d), "(typed only)"); continue
     sd = os.path.join(site, "slides", doc["id"]); td = os.path.join(site, "thumbs", doc["id"])
     os.makedirs(sd, exist_ok=True); os.makedirs(td, exist_ok=True)
     for i, p in enumerate(d, 1):

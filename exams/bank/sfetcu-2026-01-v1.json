@@ -1,0 +1,196 @@
+{
+ "id": "sfetcu-2026-01-v1",
+ "title": "Exam 29.01.2026 · No. 1",
+ "kind": "past",
+ "prof": true,
+ "date": "29 January 2026",
+ "focus": "The paper given by Răzvan Sfetcu on 29 January 2026, variant 1. A convergence proof with a bounded sequence, uniform continuity, a sequence of functions, continuity and differentiability of a function of two variables, extreme values on the closed disc, a double integral.",
+ "minutes": 120,
+ "total": 90,
+ "subjects": [
+  {
+   "n": 1,
+   "title": "Convergence of a sequence",
+   "points": 10,
+   "parts": [
+    {
+     "id": "1",
+     "points": 10,
+     "q": "Let $(x_n)_{n\\in\\mathbb{N}^\\ast}\\subset\\mathbb{R}$ be a bounded sequence and let $y_n=\\frac{x_1}{3}+\\frac{x_2}{3^2}+\\ldots+\\frac{x_n}{3^n}$ for any $n\\in\\mathbb{N}^\\ast$. Prove that the sequence of real numbers $(y_n)_{n\\in\\mathbb{N}^\\ast}$ is convergent.",
+     "answer": "We show that $(y_n)_n$ is a Cauchy sequence; in $\\mathbb{R}$ a sequence is convergent if and only if it is Cauchy.\n$(x_n)_n$ is bounded, so there exists $M>0$ such that $|x_n|\\le M$ for all $n\\in\\mathbb{N}^\\ast$.\nLet $m,n\\in\\mathbb{N}^\\ast$, $m>n$. Then\n$$|y_m-y_n|=\\left|\\frac{x_{n+1}}{3^{n+1}}+\\ldots+\\frac{x_m}{3^m}\\right|\\le\\frac{|x_{n+1}|}{3^{n+1}}+\\ldots+\\frac{|x_m|}{3^m}\\le M\\left(\\frac{1}{3^{n+1}}+\\ldots+\\frac{1}{3^m}\\right).$$\nThe bracket is a geometric sum, smaller than the sum of the whole series: $\\sum_{k=n+1}^{\\infty}\\frac{1}{3^k}=\\frac{1}{3^{n+1}}\\cdot\\frac{1}{1-\\frac{1}{3}}=\\frac{1}{2\\cdot 3^n}$. Hence $|y_m-y_n|\\le\\frac{M}{2\\cdot 3^n}$ for all $m>n$.\nLet $\\varepsilon>0$. Since $\\lim_{n\\to\\infty}\\frac{M}{2\\cdot 3^n}=0$, there exists $n_\\varepsilon\\in\\mathbb{N}^\\ast$ such that $\\frac{M}{2\\cdot 3^n}<\\varepsilon$ for all $n\\ge n_\\varepsilon$. So $|y_m-y_n|<\\varepsilon$ for all $m>n\\ge n_\\varepsilon$ (for $m=n$ the difference is $0$, and $m<n$ is symmetric).\nTherefore $(y_n)_n$ is a Cauchy sequence, hence it is **convergent**.\nAnother way: $y_n$ is the partial sum of $\\sum_{n=1}^{\\infty}\\frac{x_n}{3^n}$, and $\\left|\\frac{x_n}{3^n}\\right|\\le\\frac{M}{3^n}$. The geometric series $\\sum\\frac{M}{3^n}$ converges, so by the comparison criterion with inequalities our series is absolutely convergent, hence convergent, i.e. $(y_n)_n$ converges.",
+     "rubric": [
+      "2p: boundedness written as $|x_n|\\le M$ for all $n$",
+      "2p: the right plan: $(y_n)$ is Cauchy (or: $y_n$ is the partial sum of $\\sum x_n/3^n$)",
+      "4p: the estimate with the geometric sum, $|y_m-y_n|\\le\\frac{M}{2\\cdot 3^n}$ (or $\\left|\\frac{x_n}{3^n}\\right|\\le\\frac{M}{3^n}$ and the comparison criterion)",
+      "2p: conclusion: Cauchy in $\\mathbb{R}$ implies convergent (or: absolutely convergent implies convergent)"
+     ],
+     "refs": [
+      "c1 p8",
+      "c1 p9",
+      "s1 p8",
+      "c2 p12",
+      "c2 p14"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "title": "Uniform continuity; sequence of functions",
+   "points": 20,
+   "parts": [
+    {
+     "id": "2a",
+     "points": 10,
+     "q": "Let $f:(0,\\infty)\\to\\mathbb{R}$, $f(x)=5^{\\frac1x}$. Study the uniform continuity of the function $f$.",
+     "answer": "We use the characterisation with sequences: $f$ is uniformly continuous on $(0,\\infty)$ if and only if for all $(x_n)_n,(y_n)_n\\subset(0,\\infty)$ with $\\lim_{n\\to\\infty}(x_n-y_n)=0$ we have $\\lim_{n\\to\\infty}(f(x_n)-f(y_n))=0$.\nThe problem is near $0$, where $f$ is unbounded. Let $x_n=\\frac{1}{n+1}$ and $y_n=\\frac1n$ for all $n\\in\\mathbb{N}^\\ast$. Then $(x_n)_n,(y_n)_n\\subset(0,\\infty)$ and $\\lim_{n\\to\\infty}(x_n-y_n)=0-0=0$.\n$$\\lim_{n\\to\\infty}\\left(f(x_n)-f(y_n)\\right)=\\lim_{n\\to\\infty}\\left(5^{n+1}-5^n\\right)=\\lim_{n\\to\\infty}4\\cdot 5^n=\\infty\\ne0.$$\nHence $f$ is **not uniformly continuous** on $(0,\\infty)$ (although it is continuous, as a composition of continuous functions).",
+     "rubric": [
+      "2p: the criterion with sequences, stated correctly",
+      "4p: two sequences in $(0,\\infty)$ with $x_n-y_n\\to0$, for example $\\frac{1}{n+1}$ and $\\frac1n$",
+      "3p: $f(x_n)-f(y_n)=4\\cdot 5^n\\to\\infty\\ne0$",
+      "1p: conclusion: $f$ is not uniformly continuous"
+     ],
+     "refs": [
+      "c6 p14",
+      "s7 p8",
+      "s7 p9"
+     ]
+    },
+    {
+     "id": "2b",
+     "points": 10,
+     "q": "Let $f_n:[29,\\infty)\\to\\mathbb{R}$, $f_n(x)=\\frac{nx}{nx^2+1}$ for any $n\\in\\mathbb{N}$. Study the pointwise and uniform convergence of the sequence of functions $(f_n)_{n\\in\\mathbb{N}}$.",
+     "answer": "**Pointwise convergence.** Let $x\\in[29,\\infty)$.\n$$\\lim_{n\\to\\infty}f_n(x)=\\lim_{n\\to\\infty}\\frac{nx}{nx^2+1}=\\lim_{n\\to\\infty}\\frac{x}{x^2+\\frac1n}=\\frac{x}{x^2}=\\frac1x\\in\\mathbb{R}.$$\nSo $f_n\\xrightarrow{s}f$ (pointwise), where $f:[29,\\infty)\\to\\mathbb{R}$, $f(x)=\\frac1x$.\n**Uniform convergence.** Let $x\\in[29,\\infty)$ and $n\\in\\mathbb{N}$.\n$$|f_n(x)-f(x)|=\\left|\\frac{nx}{nx^2+1}-\\frac1x\\right|=\\left|\\frac{nx^2-nx^2-1}{x(nx^2+1)}\\right|=\\frac{1}{x(nx^2+1)}\\le\\frac{1}{29(841n+1)},$$\nbecause $x\\ge29$ and $x^2\\ge29^2=841$. Hence\n$$0\\le\\sup_{x\\in[29,\\infty)}|f_n(x)-f(x)|\\le\\frac{1}{29(841n+1)}\\xrightarrow[n\\to\\infty]{}0$$\n(in fact the supremum is equal to this bound, attained at $x=29$). By the squeeze criterion $\\lim_{n\\to\\infty}\\sup_{x\\in[29,\\infty)}|f_n(x)-f(x)|=0$, so $f_n\\xrightarrow{u}f$: the convergence is **uniform**, to $f(x)=\\frac1x$.",
+     "rubric": [
+      "4p: the pointwise limit $f(x)=\\frac1x$",
+      "2p: the criterion: uniform convergence $\\iff\\sup|f_n-f|\\to0$",
+      "3p: $|f_n(x)-f(x)|=\\frac{1}{x(nx^2+1)}\\le\\frac{1}{29(841n+1)}$ (or another bound that does not depend on $x$ and tends to $0$)",
+      "1p: conclusion: uniformly convergent on $[29,\\infty)$"
+     ],
+     "refs": [
+      "c7 p1",
+      "c7 p2",
+      "c7 p4",
+      "s8 p2",
+      "s8 p3"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "title": "Continuity, partial derivatives, differentiability",
+   "points": 20,
+   "parts": [
+    {
+     "id": "3a",
+     "points": 5,
+     "q": "Let $f:\\mathbb{R}^2\\to\\mathbb{R}$, $$f(x,y)=\\begin{cases}\\dfrac{x^8y}{\\sqrt{x^{24}+y^4}}&;\\ \\text{if }(x,y)\\neq(0,0)\\\\[2ex]0&;\\ \\text{if }(x,y)=(0,0).\\end{cases}$$\nStudy the continuity of the function $f$.",
+     "answer": "$f$ is continuous on $\\mathbb{R}^2\\setminus\\{(0,0)\\}$ (operations with elementary functions). We study the continuity at $(0,0)$.\nLet $(x,y)\\in\\mathbb{R}^2\\setminus\\{(0,0)\\}$. From $a^2+b^2\\ge2|ab|$ with $a=x^{12}$, $b=y^2$ we get $x^{24}+y^4\\ge2x^{12}y^2$, so $\\sqrt{x^{24}+y^4}\\ge\\sqrt2\\,x^6|y|$, i.e. $\\frac{x^6|y|}{\\sqrt{x^{24}+y^4}}\\le\\frac{1}{\\sqrt2}$. Then\n$$|f(x,y)-f(0,0)|=\\frac{x^8|y|}{\\sqrt{x^{24}+y^4}}=x^2\\cdot\\frac{x^6|y|}{\\sqrt{x^{24}+y^4}}\\le\\frac{x^2}{\\sqrt2}\\xrightarrow[(x,y)\\to(0,0)]{}0.$$\nBy the squeeze criterion $\\lim_{(x,y)\\to(0,0)}f(x,y)=0=f(0,0)$, so $f$ is continuous at $(0,0)$. Hence $f$ is **continuous on $\\mathbb{R}^2$**.",
+     "rubric": [
+      "1p: continuous on $\\mathbb{R}^2\\setminus\\{(0,0)\\}$ (elementary functions)",
+      "3p: a correct bound, $|f(x,y)|\\le\\frac{x^2}{\\sqrt2}$, tending to $0$",
+      "1p: conclusion: continuous at $(0,0)$, so on $\\mathbb{R}^2$"
+     ],
+     "refs": [
+      "s11 p2",
+      "s10 p1",
+      "c5 p17"
+     ]
+    },
+    {
+     "id": "3b",
+     "points": 10,
+     "q": "For the function $f$ from a), determine $\\frac{\\partial f}{\\partial x}$ and $\\frac{\\partial f}{\\partial y}$.",
+     "answer": "Let $(x,y)\\in\\mathbb{R}^2\\setminus\\{(0,0)\\}$. By the quotient rule:\n$$\\frac{\\partial f}{\\partial x}(x,y)=\\frac{8x^7y\\sqrt{x^{24}+y^4}-x^8y\\cdot\\frac{24x^{23}}{2\\sqrt{x^{24}+y^4}}}{x^{24}+y^4}=\\frac{8x^7y(x^{24}+y^4)-12x^{31}y}{(x^{24}+y^4)\\sqrt{x^{24}+y^4}},$$\n$$\\frac{\\partial f}{\\partial y}(x,y)=\\frac{x^8\\sqrt{x^{24}+y^4}-x^8y\\cdot\\frac{4y^3}{2\\sqrt{x^{24}+y^4}}}{x^{24}+y^4}=\\frac{x^8(x^{24}+y^4)-2x^8y^4}{(x^{24}+y^4)\\sqrt{x^{24}+y^4}}.$$\nAt $(0,0)$ we use the definition:\n$$\\frac{\\partial f}{\\partial x}(0,0)=\\lim_{t\\to0}\\frac{f((0,0)+te_1)-f(0,0)}{t}=\\lim_{t\\to0}\\frac{f(t,0)-0}{t}=\\lim_{t\\to0}\\frac{\\frac{t^8\\cdot0}{\\sqrt{t^{24}+0}}}{t}=\\lim_{t\\to0}\\frac0t=0,$$\n$$\\frac{\\partial f}{\\partial y}(0,0)=\\lim_{t\\to0}\\frac{f((0,0)+te_2)-f(0,0)}{t}=\\lim_{t\\to0}\\frac{f(0,t)-0}{t}=\\lim_{t\\to0}\\frac{\\frac{0\\cdot t}{\\sqrt{0+t^4}}}{t}=\\lim_{t\\to0}\\frac0t=0.$$\nSo both partial derivatives exist on the whole of $\\mathbb{R}^2$, with the formulas above away from the origin and the value $0$ at $(0,0)$.\nSimplified: $\\frac{\\partial f}{\\partial x}=\\frac{4x^7y(2y^4-x^{24})}{(x^{24}+y^4)^{3/2}}$ and $\\frac{\\partial f}{\\partial y}=\\frac{x^8(x^{24}-y^4)}{(x^{24}+y^4)^{3/2}}$ for $(x,y)\\ne(0,0)$.",
+     "rubric": [
+      "3p: $\\frac{\\partial f}{\\partial x}=\\frac{4x^7y(2y^4-x^{24})}{(x^{24}+y^4)^{3/2}}$ for $(x,y)\\ne(0,0)$ (any equivalent form)",
+      "3p: $\\frac{\\partial f}{\\partial y}=\\frac{x^8(x^{24}-y^4)}{(x^{24}+y^4)^{3/2}}$ for $(x,y)\\ne(0,0)$ (any equivalent form)",
+      "2p: $\\frac{\\partial f}{\\partial x}(0,0)=0$ from the definition",
+      "2p: $\\frac{\\partial f}{\\partial y}(0,0)=0$ from the definition"
+     ],
+     "refs": [
+      "s11 p3",
+      "s11 p4",
+      "c8 p13"
+     ]
+    },
+    {
+     "id": "3c",
+     "points": 5,
+     "q": "For the function $f$ from a), study the differentiability of $f$.",
+     "answer": "$\\frac{\\partial f}{\\partial x}$ and $\\frac{\\partial f}{\\partial y}$ are continuous on $\\mathbb{R}^2\\setminus\\{(0,0)\\}$ (operations with elementary functions) and $\\mathbb{R}^2\\setminus\\{(0,0)\\}$ is open, so by the differentiability criterion $f$ is differentiable on $\\mathbb{R}^2\\setminus\\{(0,0)\\}$.\nWe study the differentiability at $(0,0)$. If $f$ were differentiable at $(0,0)$, its differential would be $df(0,0):\\mathbb{R}^2\\to\\mathbb{R}$, $df(0,0)(u,v)=\\frac{\\partial f}{\\partial x}(0,0)u+\\frac{\\partial f}{\\partial y}(0,0)v=0$. So we study\n$$\\lim_{(x,y)\\to(0,0)}\\frac{f(x,y)-f(0,0)-df(0,0)((x,y)-(0,0))}{\\|(x,y)-(0,0)\\|}=\\lim_{(x,y)\\to(0,0)}\\frac{x^8y}{\\sqrt{x^{24}+y^4}\\cdot\\sqrt{x^2+y^2}}.$$\nWith the bound from a) and $\\sqrt{x^2+y^2}\\ge|x|$, for $x\\ne0$:\n$$0\\le\\left|\\frac{x^8y}{\\sqrt{x^{24}+y^4}\\sqrt{x^2+y^2}}\\right|\\le\\frac{x^2}{\\sqrt2\\sqrt{x^2+y^2}}\\le\\frac{|x|}{\\sqrt2}\\xrightarrow[(x,y)\\to(0,0)]{}0$$\n(for $x=0$, $y\\ne0$ the quotient is $0$, so the bound holds too).\nBy the squeeze criterion the limit is $0$, so $f$ is differentiable at $(0,0)$, with $df(0,0)=0$. Hence $f$ is **differentiable on $\\mathbb{R}^2$**.",
+     "rubric": [
+      "1p: differentiable on $\\mathbb{R}^2\\setminus\\{(0,0)\\}$: continuous partial derivatives on an open set",
+      "2p: candidate $df(0,0)=0$ and the right limit to study, with $\\sqrt{x^2+y^2}$ in the denominator",
+      "2p: the quotient is at most $\\frac{|x|}{\\sqrt2}\\to0$, so $f$ is differentiable at $(0,0)$ and on $\\mathbb{R}^2$"
+     ],
+     "refs": [
+      "s11 p4",
+      "s11 p5",
+      "s11 p6",
+      "c8 p14",
+      "c8 p19"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "title": "Extreme values on the closed disc",
+   "points": 20,
+   "parts": [
+    {
+     "id": "4",
+     "points": 20,
+     "q": "Let $f:\\mathbb{R}^2\\to\\mathbb{R}$, $$f(x,y)=-x^2+3xy-y^2.$$ Determine the extreme values of the function $f|_{B[(0,0),1]}$, where $B[(0,0),1]=\\overline{B}((0,0),1)=\\{(x,y)\\in\\mathbb{R}^2\\mid x^2+y^2\\le1\\}$.",
+     "answer": "$\\overline{B}((0,0),1)$ is closed and bounded, so it is compact (Heine-Borel). $f$ is continuous, so by the Weierstrass theorem $f|_{\\overline{B}((0,0),1)}$ is bounded and attains its bounds: the maximum and the minimum exist. We look for the points where they can be attained.\n**I. In the interior** $B((0,0),1)=\\{(x,y)\\mid x^2+y^2<1\\}$, which is open. $f$ is of class $C^2$ there, and by Fermat's theorem an extremum point in the interior is a critical point:\n$\\frac{\\partial f}{\\partial x}=-2x+3y=0$, $\\frac{\\partial f}{\\partial y}=3x-2y=0$.\nThe determinant of this homogeneous system is $(-2)(-2)-3\\cdot3=-5\\ne0$, so the only critical point is $(0,0)$.\n**II. On the boundary** $A=\\{(x,y)\\mid g(x,y)=0\\}$, where $g:\\mathbb{R}^2\\to\\mathbb{R}$, $g(x,y)=x^2+y^2-1$. $\\mathbb{R}^2$ is open and $f,g$ are of class $C^2$. The rank condition holds: $\\text{rank}\\left(\\frac{\\partial g}{\\partial x}\\ \\ \\frac{\\partial g}{\\partial y}\\right)=\\text{rank}(2x\\ \\ 2y)=1$ for all $(x,y)\\in A$, because $(0,0)\\notin A$. So we can apply Lagrange's Multipliers Theorem.\nLet $L:\\mathbb{R}^2\\to\\mathbb{R}$, $L(x,y)=f(x,y)+\\lambda g(x,y)=-x^2+3xy-y^2+\\lambda(x^2+y^2-1)$. The system is\n$$\\begin{cases}\\frac{\\partial L}{\\partial x}=0\\\\\\frac{\\partial L}{\\partial y}=0\\\\g(x,y)=0\\end{cases}\\iff\\begin{cases}2(\\lambda-1)x+3y=0\\\\3x+2(\\lambda-1)y=0\\\\x^2+y^2=1.\\end{cases}$$\nSince $(x,y)\\ne(0,0)$, the determinant of the first two equations must be $0$: $4(\\lambda-1)^2-9=0\\iff\\lambda-1=\\pm\\frac32\\iff\\lambda\\in\\left\\{-\\frac12,\\frac52\\right\\}$.\nIf $\\lambda=-\\frac12$: $-3x+3y=0\\Rightarrow y=x$, and $2x^2=1$, so the points are $\\pm\\left(\\frac{1}{\\sqrt2},\\frac{1}{\\sqrt2}\\right)$.\nIf $\\lambda=\\frac52$: $3x+3y=0\\Rightarrow y=-x$, and $2x^2=1$, so the points are $\\pm\\left(\\frac{1}{\\sqrt2},-\\frac{1}{\\sqrt2}\\right)$.\n**III. We compare the values.** $f(0,0)=0$; $f\\left(\\pm\\left(\\frac{1}{\\sqrt2},\\frac{1}{\\sqrt2}\\right)\\right)=-\\frac12+\\frac32-\\frac12=\\frac12$; $f\\left(\\pm\\left(\\frac{1}{\\sqrt2},-\\frac{1}{\\sqrt2}\\right)\\right)=-\\frac12-\\frac32-\\frac12=-\\frac52$.\nTherefore the **maximum value** of $f|_{\\overline{B}((0,0),1)}$ is $\\frac12$ and the **minimum value** is $-\\frac52$.",
+     "rubric": [
+      "3p: the closed disc is compact and $f$ is continuous, so the extreme values are attained (Weierstrass)",
+      "4p: the interior: the only critical point is $(0,0)$",
+      "3p: the boundary: the function $L=f+\\lambda g$, with the rank condition checked",
+      "6p: the system solved: $\\lambda=-\\frac12$ gives $\\pm(\\frac{1}{\\sqrt2},\\frac{1}{\\sqrt2})$, $\\lambda=\\frac52$ gives $\\pm(\\frac{1}{\\sqrt2},-\\frac{1}{\\sqrt2})$",
+      "4p: comparing the values: maximum $\\frac12$, minimum $-\\frac52$"
+     ],
+     "refs": [
+      "s12 p14",
+      "s12 p15",
+      "s12 p16",
+      "s12 p17",
+      "s12 p18",
+      "s12 p19",
+      "c5 p17",
+      "c10 p20",
+      "c10 p23"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "title": "Double integral",
+   "points": 20,
+   "parts": [
+    {
+     "id": "5",
+     "points": 20,
+     "q": "Calculate $$\\iint_A2x\\,dx\\,dy,$$ where $A=\\{(x,y)\\in\\mathbb{R}^2\\mid x^2+y^2\\le9,\\ x\\le3-y,\\ x\\le y+3,\\ y\\le2,\\ y\\ge-2\\}$.",
+     "answer": "**The set.** For a fixed $y\\in[-2,2]$: $x^2+y^2\\le9\\iff-\\sqrt{9-y^2}\\le x\\le\\sqrt{9-y^2}$, while $x\\le3-y$ and $x\\le3+y$ together mean $x\\le3-|y|$.\nThe line bound is the stronger one on the right: $(3-|y|)^2=9-6|y|+y^2\\le9-y^2\\iff2y^2\\le6|y|\\iff|y|\\le3$, true. So $3-|y|\\le\\sqrt{9-y^2}$, and also $3-|y|\\ge1>0>-\\sqrt{9-y^2}$. Therefore\n$$A=\\{(x,y)\\in\\mathbb{R}^2\\mid y\\in[-2,2],\\ -\\sqrt{9-y^2}\\le x\\le3-|y|\\}.$$\nLet $\\varphi,\\psi:[-2,2]\\to\\mathbb{R}$, $\\varphi(y)=-\\sqrt{9-y^2}$, $\\psi(y)=3-|y|$. $\\varphi$ and $\\psi$ are continuous and $\\varphi\\le\\psi$, so $A$ is a Jordan measurable and compact set. Let $f:A\\to\\mathbb{R}$, $f(x,y)=2x$. $f$ is continuous.\n**Fubini's theorem:**\n$$\\iint_A2x\\,dx\\,dy=\\int_{-2}^2\\left(\\int_{-\\sqrt{9-y^2}}^{3-|y|}2x\\,dx\\right)dy=\\int_{-2}^2\\left(x^2\\Big|_{x=-\\sqrt{9-y^2}}^{x=3-|y|}\\right)dy=\\int_{-2}^2\\left((3-|y|)^2-(9-y^2)\\right)dy$$\n$$=\\int_{-2}^2\\left(2y^2-6|y|\\right)dy=2\\int_0^2(2y^2-6y)\\,dy=2\\left(\\left.\\frac{2y^3}{3}\\right|_0^2-\\left.3y^2\\right|_0^2\\right)=2\\left(\\frac{16}{3}-12\\right)=-\\frac{40}{3}$$\n(the function $2y^2-6|y|$ is even). The negative sign is natural: most of $A$ lies where $x<0$.\nYou can also cut $A$ along $y=0$ to avoid $|y|$: $x\\le y+3$ for $y\\in[-2,0]$ and $x\\le3-y$ for $y\\in[0,2]$; each half gives $-\\frac{20}{3}$.",
+     "rubric": [
+      "7p: the set described as $y\\in[-2,2]$, $-\\sqrt{9-y^2}\\le x\\le3-|y|$ (or cut at $y=0$ into two pieces)",
+      "3p: continuous bounds, so $A$ is compact and Jordan measurable, and $f$ is continuous (Fubini applies)",
+      "6p: the inner integral, $(3-|y|)^2-(9-y^2)=2y^2-6|y|$",
+      "4p: the final result $-\\frac{40}{3}$"
+     ],
+     "refs": [
+      "c12 p19",
+      "c12 p20",
+      "c12 p23",
+      "c12 p24",
+      "c12 p17"
+     ]
+    }
+   ]
+  }
+ ]
+}

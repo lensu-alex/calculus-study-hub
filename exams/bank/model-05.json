@@ -1,0 +1,192 @@
+{
+ "id": "model-05",
+ "title": "Model-style exam 5",
+ "kind": "practice",
+ "style": "model",
+ "focus": "Structure of the January 2026 papers, second set: a Cauchy sequence proof, uniform continuity, a sequence of functions, the continuity / partial derivatives / differentiability question, extreme values on the closed unit disc, double integral over a disc sector (polar coordinates). Points are the real ones times 10; the missing 10 are ex officio (add 10 to your score). No materials or calculators, like at the exam.",
+ "minutes": 120,
+ "total": 90,
+ "subjects": [
+  {
+   "n": 1,
+   "title": "Convergence proof",
+   "points": 10,
+   "parts": [
+    {
+     "id": "1",
+     "points": 10,
+     "q": "Let $(x_n)_{n\\in\\mathbb{N}^{\\ast}}\\subset\\mathbb{R}$ be a sequence such that $|x_{n+1}-x_n|\\le\\frac{2}{3^n}$ for any $n\\in\\mathbb{N}^{\\ast}$. Prove that the sequence $(x_n)_{n\\in\\mathbb{N}^{\\ast}}$ is convergent.",
+     "answer": "We show that $(x_n)_n$ is a Cauchy sequence. Let $m>n\\ge1$. By the triangle inequality:\n$$|x_m-x_n|\\le\\sum_{k=n}^{m-1}|x_{k+1}-x_k|\\le\\sum_{k=n}^{m-1}\\frac2{3^k}<\\frac2{3^n}\\cdot\\frac1{1-\\frac13}=\\frac3{3^n}=\\frac1{3^{n-1}}.$$\n$\\lim_{n\\to\\infty}\\frac1{3^{n-1}}=0$, so for every $\\varepsilon>0$ there is $n_\\varepsilon$ with $\\frac1{3^{n-1}}<\\varepsilon$ for all $n\\ge n_\\varepsilon$. Then $|x_m-x_n|<\\varepsilon$ for all $m>n\\ge n_\\varepsilon$, so $(x_n)_n$ is Cauchy.\nA Cauchy sequence of real numbers is convergent, so $(x_n)_n$ is convergent.\n(Other way: $\\sum(x_{k+1}-x_k)$ is absolutely convergent by comparison with $\\sum\\frac2{3^k}$, and its partial sums are $x_{n+1}-x_1$.)",
+     "rubric": [
+      "4p: triangle inequality for $|x_m-x_n|$, or the telescoping series $\\sum(x_{k+1}-x_k)$",
+      "3p: bounds the sum by a geometric series that tends to 0 (or is convergent)",
+      "3p: Cauchy (or absolutely convergent), so convergent in $\\mathbb{R}$"
+     ],
+     "refs": [
+      "c1 p8",
+      "c1 p9",
+      "c2 p7",
+      "s1 p8",
+      "s1 p9"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "title": "Uniform continuity and a sequence of functions",
+   "points": 20,
+   "parts": [
+    {
+     "id": "2a",
+     "points": 10,
+     "q": "Let $f:[0,\\infty)\\to\\mathbb{R}$, $f(x)=e^x$. Study the uniform continuity of the function $f$.",
+     "answer": "We look for two sequences whose difference tends to 0 but whose images stay at a distance.\nLet $x_n=\\ln(n+1)$ and $y_n=\\ln n$ for $n\\in\\mathbb{N}^{\\ast}$; both are in $[0,\\infty)$.\n$$\\lim_{n\\to\\infty}(x_n-y_n)=\\lim_{n\\to\\infty}\\ln\\frac{n+1}n=\\ln1=0,$$\n$$f(x_n)-f(y_n)=(n+1)-n=1\\ \\Rightarrow\\ \\lim_{n\\to\\infty}(f(x_n)-f(y_n))=1\\neq0.$$\nBy the characterisation of uniform continuity with sequences, $f$ is **not uniformly continuous**.",
+     "rubric": [
+      "4p: chooses two suitable sequences in $[0,\\infty)$",
+      "2p: shows $x_n-y_n\\to0$",
+      "2p: shows $f(x_n)-f(y_n)\\not\\to0$",
+      "2p: names the characterisation and concludes: not uniformly continuous"
+     ],
+     "refs": [
+      "c6 p14",
+      "s7 p8",
+      "s7 p9"
+     ]
+    },
+    {
+     "id": "2b",
+     "points": 10,
+     "q": "Let $f_n:[0,1]\\to\\mathbb{R}$, $f_n(x)=nx\\,e^{-nx}$ for any $n\\in\\mathbb{N}^{\\ast}$. Study the pointwise and uniform convergence of the sequence of functions $(f_n)_{n\\in\\mathbb{N}^{\\ast}}$.",
+     "answer": "**Pointwise.** $f_n(0)=0\\to0$. For $x\\in(0,1]$: $nx\\to\\infty$ and $\\lim_{t\\to\\infty}te^{-t}=0$, so $f_n(x)\\to0$. Hence $f_n\\xrightarrow{p}f$, $f(x)=0$ on $[0,1]$.\n**Uniform.** For every $n\\in\\mathbb{N}^{\\ast}$ we have $\\frac1n\\in[0,1]$ and\n$$\\sup_{x\\in[0,1]}|f_n(x)-f(x)|\\ge f_n\\!\\left(\\frac1n\\right)=e^{-1}=\\frac1e.$$\nSo the supremum does not tend to 0 and $(f_n)_n$ does **not converge uniformly** to $f$. (In fact $f_n'(x)=ne^{-nx}(1-nx)$, so the supremum is exactly $\\frac1e$.)",
+     "rubric": [
+      "4p: pointwise limit $f(x)=0$, with $x=0$ and $x>0$ treated",
+      "4p: supremum at least $\\frac1e$ (value at $x=\\frac1n$, or the derivative)",
+      "2p: the supremum does not tend to 0, so the convergence is not uniform"
+     ],
+     "refs": [
+      "c6 p17",
+      "c6 p19",
+      "c7 p2",
+      "c7 p5",
+      "s8 p2"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "title": "Continuity, partial derivatives, differentiability",
+   "points": 20,
+   "parts": [
+    {
+     "id": "3a",
+     "points": 5,
+     "q": "Let $f:\\mathbb{R}^2\\to\\mathbb{R}$, $f(x,y)=\\begin{cases}\\dfrac{x^3y}{\\sqrt{x^8+y^4}}, & (x,y)\\neq(0,0)\\\\ 0, & (x,y)=(0,0).\\end{cases}$\nStudy the continuity of the function $f$.",
+     "answer": "$f$ is continuous on $\\mathbb{R}^2\\setminus\\{(0,0)\\}$ (operations with elementary functions). We study the continuity at $(0,0)$. Let $(x,y)\\neq(0,0)$.\nFrom $\\frac{x^8+y^4}2\\ge\\sqrt{x^8y^4}=x^4y^2$ we get $\\sqrt{x^8+y^4}\\ge\\sqrt2\\,x^2|y|$, so $\\frac{x^2|y|}{\\sqrt{x^8+y^4}}\\le\\frac1{\\sqrt2}$ and\n$$|f(x,y)-f(0,0)|=|x|\\cdot\\frac{x^2|y|}{\\sqrt{x^8+y^4}}\\le\\frac{|x|}{\\sqrt2}\\xrightarrow[(x,y)\\to(0,0)]{}0.$$\nSo $f$ is continuous at $(0,0)$, hence on $\\mathbb{R}^2$.",
+     "rubric": [
+      "1p: continuous away from the origin (elementary functions)",
+      "3p: a correct upper bound of $|f(x,y)-f(0,0)|$, justified",
+      "1p: the bound tends to 0, so $f$ is continuous on $\\mathbb{R}^2$"
+     ],
+     "refs": [
+      "c8 p23",
+      "s10 p1",
+      "s11 p2"
+     ]
+    },
+    {
+     "id": "3b",
+     "points": 10,
+     "q": "For the function $f$ from part a), determine $\\frac{\\partial f}{\\partial x}$ and $\\frac{\\partial f}{\\partial y}$.",
+     "answer": "Let $(x,y)\\neq(0,0)$. By the quotient rule:\n$$\\frac{\\partial f}{\\partial x}(x,y)=\\frac{3x^2y\\sqrt{x^8+y^4}-x^3y\\cdot\\frac{8x^7}{2\\sqrt{x^8+y^4}}}{x^8+y^4}=\\frac{x^2y(3y^4-x^8)}{(x^8+y^4)\\sqrt{x^8+y^4}}$$\n$$\\frac{\\partial f}{\\partial y}(x,y)=\\frac{x^3\\sqrt{x^8+y^4}-x^3y\\cdot\\frac{4y^3}{2\\sqrt{x^8+y^4}}}{x^8+y^4}=\\frac{x^3(x^8-y^4)}{(x^8+y^4)\\sqrt{x^8+y^4}}$$\nAt $(0,0)$ we use the definition:\n$\\frac{\\partial f}{\\partial x}(0,0)=\\lim_{t\\to0}\\frac{f(t,0)-f(0,0)}{t}=\\lim_{t\\to0}\\frac{0-0}{t}=0$ and $\\frac{\\partial f}{\\partial y}(0,0)=\\lim_{t\\to0}\\frac{f(0,t)-f(0,0)}{t}=\\lim_{t\\to0}\\frac{0-0}{t}=0$.",
+     "rubric": [
+      "3p: $\\frac{\\partial f}{\\partial x}$ for $(x,y)\\neq(0,0)$ (any equivalent form)",
+      "3p: $\\frac{\\partial f}{\\partial y}$ for $(x,y)\\neq(0,0)$ (any equivalent form)",
+      "2p: $\\frac{\\partial f}{\\partial x}(0,0)$ from the definition",
+      "2p: $\\frac{\\partial f}{\\partial y}(0,0)$ from the definition"
+     ],
+     "refs": [
+      "c8 p13",
+      "s10 p2",
+      "s11 p3"
+     ]
+    },
+    {
+     "id": "3c",
+     "points": 5,
+     "q": "Study the differentiability of the function $f$ from part a).",
+     "answer": "$\\frac{\\partial f}{\\partial x}$ and $\\frac{\\partial f}{\\partial y}$ are continuous on $\\mathbb{R}^2\\setminus\\{(0,0)\\}$, which is open, so $f$ is differentiable on $\\mathbb{R}^2\\setminus\\{(0,0)\\}$.\nAt $(0,0)$: if $f$ were differentiable, then $df(0,0)(u,v)=0\\cdot u+0\\cdot v=0$. So $f$ is differentiable at $(0,0)$ if and only if\n$$\\lim_{(x,y)\\to(0,0)}\\frac{f(x,y)-f(0,0)-0}{\\|(x,y)\\|}=\\lim_{(x,y)\\to(0,0)}\\frac{x^3y}{\\sqrt{x^8+y^4}\\,\\sqrt{x^2+y^2}}=0.$$\nThe two terms under the root have the same size when $y=x^2$. Choose $(x_n,y_n)=\\left(\\frac1n,\\frac1{n^2}\\right)\\to(0,0)$. The quotient is\n$$\\frac{\\frac1{n^5}}{\\sqrt{\\frac2{n^8}}\\cdot\\sqrt{\\frac1{n^2}+\\frac1{n^4}}}=\\frac{\\frac1{n^5}}{\\frac{\\sqrt2}{n^4}\\cdot\\frac1n\\sqrt{1+\\frac1{n^2}}}=\\frac1{\\sqrt2\\sqrt{1+\\frac1{n^2}}}\\to\\frac1{\\sqrt2}\\neq0.$$\nSo $f$ is **not differentiable at $(0,0)$**; it is differentiable exactly on $\\mathbb{R}^2\\setminus\\{(0,0)\\}$.",
+     "rubric": [
+      "1p: differentiable on $\\mathbb{R}^2\\setminus\\{(0,0)\\}$ (continuous partial derivatives, open set)",
+      "2p: the only candidate for $df(0,0)$ and the limit that has to be studied",
+      "2p: a sequence such as $(\\frac1n,\\frac1{n^2})$ gives the limit $\\frac1{\\sqrt2}\\neq0$, so $f$ is not differentiable at $(0,0)$"
+     ],
+     "refs": [
+      "c8 p14",
+      "c8 p19",
+      "s10 p4",
+      "s11 p6",
+      "s10 p9",
+      "s10 p10"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "title": "Extreme values on the closed disc",
+   "points": 20,
+   "parts": [
+    {
+     "id": "4",
+     "points": 20,
+     "q": "Let $f:\\mathbb{R}^2\\to\\mathbb{R}$, $f(x,y)=6x^2+4xy+3y^2$. Determine the extreme values of the function $f|_{B[(0,0),1]}$, where $B[(0,0),1]=\\overline{B}((0,0),1)=\\{(x,y)\\in\\mathbb{R}^2\\mid x^2+y^2\\le1\\}$.",
+     "answer": "$B[(0,0),1]$ is closed and bounded in $\\mathbb{R}^2$, so it is compact. $f$ is continuous, so by the Weierstrass theorem $f|_{B[(0,0),1]}$ is bounded and attains its bounds.\n**Points in the open ball** $B((0,0),1)$ (open set, $f$ of class $C^2$): a global extremum point placed there is a critical point (Fermat). The system $12x+4y=0$, $4x+6y=0$ has only the solution $(0,0)$, and $f(0,0)=0$.\n**Points on the boundary**: let $g(x,y)=x^2+y^2-1$, $A=\\{(x,y)\\mid g(x,y)=0\\}$. $f,g$ are of class $C^2$ on the open set $\\mathbb{R}^2$ and $\\operatorname{rank}(2x\\ \\ 2y)=1$ on $A$ (because $(0,0)\\notin A$), so we can use Lagrange's Multipliers Theorem.\n$L(x,y)=6x^2+4xy+3y^2+\\lambda(x^2+y^2-1)$. The system $\\frac{\\partial L}{\\partial x}=0$, $\\frac{\\partial L}{\\partial y}=0$, $g=0$ is, after dividing by 2:\n$$(6+\\lambda)x+2y=0,\\qquad 2x+(3+\\lambda)y=0,\\qquad x^2+y^2=1.$$\nWe need $(x,y)\\neq(0,0)$, so the determinant of the linear system is 0: $(6+\\lambda)(3+\\lambda)-4=\\lambda^2+9\\lambda+14=0$, i.e. $\\lambda=-7\\text{ or }\\lambda=-2$.\nFor $\\lambda=-7$: $x=2y$, $5y^2=1$, points $\\pm\\left(\\frac2{\\sqrt5},\\frac1{\\sqrt5}\\right)$, $f=\\frac{24+8+3}5=7$.\nFor $\\lambda=-2$: $y=-2x$, $5x^2=1$, points $\\pm\\left(\\frac1{\\sqrt5},-\\frac2{\\sqrt5}\\right)$, $f=\\frac{6-8+12}5=2$.\n**Comparison**: the values are $0$, $7$ and $2$.\nThe maximum value of $f|_{B[(0,0),1]}$ is **7** and the minimum value is **0**.",
+     "rubric": [
+      "3p: the closed disc is compact and $f$ is continuous, so the extreme values are attained",
+      "4p: interior: the only critical point is $(0,0)$, with $f(0,0)=0$",
+      "4p: boundary: Lagrange function, correct system, rank condition",
+      "6p: solves the system: $\\lambda=-7\\text{ or }\\lambda=-2$ (3p), the points and the values of $f$ (3p)",
+      "3p: compares all values: maximum $7$, minimum $0$"
+     ],
+     "refs": [
+      "c5 p17",
+      "c10 p23",
+      "c10 p24",
+      "s12 p14",
+      "s12 p15",
+      "s12 p17",
+      "s12 p18",
+      "s12 p19"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "title": "Double integral",
+   "points": 20,
+   "parts": [
+    {
+     "id": "5",
+     "points": 20,
+     "q": "Calculate $\\displaystyle\\iint_Ax^2y\\,dx\\,dy$, where $A=\\{(x,y)\\in\\mathbb{R}^2\\mid x^2+y^2\\le4,\\ y\\ge|x|\\}$.",
+     "answer": "$A$ is the sector of the disc of radius 2 between the half-lines $y=x$ ($x\\ge0$) and $y=-x$ ($x\\le0$). Polar coordinates: $x=r\\cos\\theta$, $y=r\\sin\\theta$, $dx\\,dy=r\\,dr\\,d\\theta$ (the Jacobian is $r$).\n$x^2+y^2\\le4\\Leftrightarrow r\\in[0,2]$; $y\\ge|x|\\Leftrightarrow\\theta\\in[\\frac\\pi4,\\frac{3\\pi}4]$.\n$A$ is compact and Jordan measurable and $f(x,y)=x^2y$ is continuous, so\n$$\\iint_Ax^2y\\,dx\\,dy=\\int_{\\frac\\pi4}^{\\frac{3\\pi}4}\\left(\\int_0^2r^3\\cos^2\\theta\\sin\\theta\\cdot r\\,dr\\right)d\\theta=\\int_0^2r^4dr\\cdot\\int_{\\frac\\pi4}^{\\frac{3\\pi}4}\\cos^2\\theta\\sin\\theta\\,d\\theta.$$\n$\\int_0^2r^4dr=\\frac{32}5$.\n$\\int_{\\pi/4}^{3\\pi/4}\\cos^2\\theta\\sin\\theta\\,d\\theta=-\\frac{\\cos^3\\theta}3\\Big|_{\\pi/4}^{3\\pi/4}=\\frac23\\left(\\frac{\\sqrt2}2\\right)^3=\\frac{\\sqrt2}6$.\nResult: $\\frac{32}5\\cdot\\frac{\\sqrt2}6=\\frac{16\\sqrt2}{15}$.",
+     "rubric": [
+      "4p: polar coordinates with the factor $r$",
+      "5p: correct domain $r\\in[0,2]$, $\\theta\\in[\\frac\\pi4,\\frac{3\\pi}4]$",
+      "3p: transformed integrand $r^4\\cos^2\\theta\\sin\\theta$, separated integrals",
+      "3p: $\\int_0^2r^4dr=\\frac{32}5$",
+      "5p: angular integral $\\frac{\\sqrt2}6$ and result $\\frac{16\\sqrt2}{15}$"
+     ],
+     "refs": [
+      "c12 p15",
+      "c12 p18"
+     ],
+     "note": "The change to polar coordinates is not in Course 12 yet, but the resit paper of 18.02.2026 asked an integral that needs it."
+    }
+   ]
+  }
+ ]
+}

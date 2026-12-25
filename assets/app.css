@@ -459,3 +459,9 @@ details.written p { margin-top: 8px; color: var(--muted); }
   .typed .stitle { font-size: 22px; }
   .sbox { padding: 10px 12px; }
 }
+
+/* documents without page pictures (typed only) and drawn figures */
+.doc-t { display: grid; place-items: center; background: var(--card, #fff); border: 1px solid var(--line, #ddd); border-radius: 6px; font: 600 30px/1 ui-serif, Georgia, serif; color: var(--accent); }
+.sfig { margin: 14px auto; text-align: center; } .sfig img { max-width: min(100%, 460px); height: auto; background: #fff; border-radius: 8px; padding: 8px; }
+.stage .sfig img { width: 460px; aspect-ratio: auto; margin: 0 auto; }
+.results .res > div { min-width: 0; overflow: hidden; }

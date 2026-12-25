@@ -1,0 +1,187 @@
+{
+ "id": "model-06",
+ "title": "Model-style exam 6",
+ "kind": "practice",
+ "style": "model",
+ "focus": "Structure of the February 2026 resit paper: a convergence proof with parameters, set of convergence of a power series, the continuity / partial derivatives / differentiability question (bounded with powers), $\\Gamma$ and $B$, double integral between a parabola and a line. Points are the real ones times 10; the missing 10 are ex officio (add 10 to your score). No materials or calculators, like at the exam.",
+ "minutes": 120,
+ "total": 90,
+ "subjects": [
+  {
+   "n": 1,
+   "title": "Convergence proof",
+   "points": 10,
+   "parts": [
+    {
+     "id": "1",
+     "points": 10,
+     "q": "Let $\\alpha\\in(0,\\infty)$ and $x\\in\\mathbb{R}$ be arbitrary fixed values and $\\displaystyle x_n=\\frac{\\sin x}{\\alpha+1}+\\frac{\\sin(4x)}{(\\alpha+1)(\\alpha+2)}+\\ldots+\\frac{\\sin(n^2x)}{(\\alpha+1)(\\alpha+2)\\cdot\\ldots\\cdot(\\alpha+n)}$ for any $n\\in\\mathbb{N}^{\\ast}$. Prove that the sequence of real numbers $(x_n)_{n\\in\\mathbb{N}^{\\ast}}$ is convergent.",
+     "answer": "$x_n$ is the partial sum of order $n$ of the series $\\sum_{k=1}^\\infty a_k$, $a_k=\\frac{\\sin(k^2x)}{(\\alpha+1)\\cdot\\ldots\\cdot(\\alpha+k)}$. Let $u_k=\\frac1{(\\alpha+1)\\cdot\\ldots\\cdot(\\alpha+k)}>0$. Since $|\\sin(k^2x)|\\le1$:\n$$|a_k|\\le u_k\\quad\\forall k\\in\\mathbb{N}^{\\ast}.$$\n$$\\lim_{k\\to\\infty}\\frac{u_{k+1}}{u_k}=\\lim_{k\\to\\infty}\\frac1{\\alpha+k+1}=0<1,$$\nso $\\sum u_k$ is convergent by the Ratio Criterion. By the Comparison Criterion with inequalities $\\sum|a_k|$ is convergent, so $\\sum a_k$ is absolutely convergent, hence convergent. So $(x_n)_n$, its sequence of partial sums, is convergent.",
+     "rubric": [
+      "2p: $x_n$ is the partial sum of a series",
+      "3p: the bound $|a_k|\\le\\frac1{(\\alpha+1)\\cdots(\\alpha+k)}$",
+      "3p: the majorant series converges (Ratio Criterion, limit 0)",
+      "2p: absolutely convergent, so convergent; conclusion for $(x_n)$"
+     ],
+     "refs": [
+      "c2 p10",
+      "c2 p12",
+      "c2 p14"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "title": "Power series",
+   "points": 20,
+   "parts": [
+    {
+     "id": "2",
+     "points": 20,
+     "q": "Determine the set of convergence of the power series $\\displaystyle\\sum_{n=1}^{\\infty}\\frac{n}{3^n(n^2+1)}\\cdot(x+2)^n$.",
+     "answer": "Let $y=x+2$: $\\sum_{n\\ge1}a_ny^n$ with $a_n=\\frac n{3^n(n^2+1)}$.\n$$\\lim_{n\\to\\infty}\\frac{|a_{n+1}|}{|a_n|}=\\lim_{n\\to\\infty}\\frac{(n+1)(n^2+1)}{3n\\left((n+1)^2+1\\right)}=\\frac13\\ \\Rightarrow\\ R=3.$$\nLet $B$ be the set of convergence in $y$. By Abel's First Theorem $(-3,3)\\subseteq B\\subseteq[-3,3]$.\n**$y=3$**: the series is $\\sum\\frac n{n^2+1}$. $\\lim_{n\\to\\infty}\\frac{\\frac n{n^2+1}}{\\frac1n}=\\lim\\frac{n^2}{n^2+1}=1\\in(0,\\infty)$ and $\\sum\\frac1n$ is divergent, so by the **Comparison Criterion with limits** it is divergent: $3\\notin B$.\n**$y=-3$**: the series is $\\sum(-1)^nb_n$, $b_n=\\frac n{n^2+1}$. $b_n\\to0$ and $(b_n)_n$ is decreasing, because for $h(t)=\\frac t{t^2+1}$ we have $h'(t)=\\frac{1-t^2}{(t^2+1)^2}\\le0$ on $[1,\\infty)$. By the **Leibniz Criterion** it is convergent: $-3\\in B$.\nSo $B=[-3,3)$ and, since $x=y-2$, the set of convergence is $A=[-5,1)$.",
+     "rubric": [
+      "2p: substitution $y=x+2$ and the coefficients",
+      "5p: radius of convergence $R=3$",
+      "2p: $(-3,3)\\subseteq B\\subseteq[-3,3]$ (Abel)",
+      "4p: $y=3$: divergent by comparison with $\\sum\\frac1n$",
+      "4p: $y=-3$: convergent by Leibniz, decreasing to 0 checked",
+      "3p: back to $x$: $A=[-5,1)$"
+     ],
+     "refs": [
+      "c7 p17",
+      "c7 p18",
+      "c2 p13",
+      "c2 p15",
+      "s9 p11",
+      "s9 p12",
+      "s9 p13"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "title": "Continuity, partial derivatives, differentiability",
+   "points": 20,
+   "parts": [
+    {
+     "id": "3a",
+     "points": 5,
+     "q": "Let $f:\\mathbb{R}^2\\to\\mathbb{R}$, $f(x,y)=\\begin{cases}\\dfrac{x^4y^2}{\\sqrt{x^{10}+y^6}}, & (x,y)\\neq(0,0)\\\\ 0, & (x,y)=(0,0).\\end{cases}$\nStudy the continuity of the function $f$.",
+     "answer": "$f$ is continuous on $\\mathbb{R}^2\\setminus\\{(0,0)\\}$ (operations with elementary functions). We study the continuity at $(0,0)$. Let $(x,y)\\neq(0,0)$.\nLet $S=\\sqrt{x^{10}+y^6}>0$. Then $|x|^5\\le S$ and $|y|^3\\le S$, i.e. $|x|\\le S^{\\frac15}$ and $|y|\\le S^{\\frac13}$. So\n$$|f(x,y)-f(0,0)|=\\frac{x^4y^2}S\\le\\frac{S^{\\frac45}\\cdot S^{\\frac23}}S=S^{\\frac45+\\frac23-1}=S^{\\frac7{15}}\\xrightarrow[(x,y)\\to(0,0)]{}0.$$\nSo $f$ is continuous at $(0,0)$, hence on $\\mathbb{R}^2$.",
+     "rubric": [
+      "1p: continuous away from the origin (elementary functions)",
+      "3p: a correct upper bound of $|f(x,y)-f(0,0)|$, justified",
+      "1p: the bound tends to 0, so $f$ is continuous on $\\mathbb{R}^2$"
+     ],
+     "refs": [
+      "c8 p23",
+      "s10 p1",
+      "s11 p2",
+      "s10 p7"
+     ]
+    },
+    {
+     "id": "3b",
+     "points": 10,
+     "q": "For the function $f$ from part a), determine $\\frac{\\partial f}{\\partial x}$ and $\\frac{\\partial f}{\\partial y}$.",
+     "answer": "Let $(x,y)\\neq(0,0)$. By the quotient rule:\n$$\\frac{\\partial f}{\\partial x}(x,y)=\\frac{4x^3y^2\\sqrt{x^{10}+y^6}-x^4y^2\\cdot\\frac{10x^9}{2\\sqrt{x^{10}+y^6}}}{x^{10}+y^6}=\\frac{x^3y^2(4y^6-x^{10})}{(x^{10}+y^6)\\sqrt{x^{10}+y^6}}$$\n$$\\frac{\\partial f}{\\partial y}(x,y)=\\frac{2x^4y\\sqrt{x^{10}+y^6}-x^4y^2\\cdot\\frac{6y^5}{2\\sqrt{x^{10}+y^6}}}{x^{10}+y^6}=\\frac{x^4y(2x^{10}-y^6)}{(x^{10}+y^6)\\sqrt{x^{10}+y^6}}$$\nAt $(0,0)$ we use the definition:\n$\\frac{\\partial f}{\\partial x}(0,0)=\\lim_{t\\to0}\\frac{f(t,0)-f(0,0)}{t}=\\lim_{t\\to0}\\frac{0-0}{t}=0$ and $\\frac{\\partial f}{\\partial y}(0,0)=\\lim_{t\\to0}\\frac{f(0,t)-f(0,0)}{t}=\\lim_{t\\to0}\\frac{0-0}{t}=0$.",
+     "rubric": [
+      "3p: $\\frac{\\partial f}{\\partial x}$ for $(x,y)\\neq(0,0)$ (any equivalent form)",
+      "3p: $\\frac{\\partial f}{\\partial y}$ for $(x,y)\\neq(0,0)$ (any equivalent form)",
+      "2p: $\\frac{\\partial f}{\\partial x}(0,0)$ from the definition",
+      "2p: $\\frac{\\partial f}{\\partial y}(0,0)$ from the definition"
+     ],
+     "refs": [
+      "c8 p13",
+      "s10 p2",
+      "s11 p3"
+     ]
+    },
+    {
+     "id": "3c",
+     "points": 5,
+     "q": "Study the differentiability of the function $f$ from part a).",
+     "answer": "$\\frac{\\partial f}{\\partial x}$ and $\\frac{\\partial f}{\\partial y}$ are continuous on $\\mathbb{R}^2\\setminus\\{(0,0)\\}$, which is open, so $f$ is differentiable on $\\mathbb{R}^2\\setminus\\{(0,0)\\}$.\nAt $(0,0)$: if $f$ were differentiable, then $df(0,0)(u,v)=0\\cdot u+0\\cdot v=0$. So $f$ is differentiable at $(0,0)$ if and only if\n$$\\lim_{(x,y)\\to(0,0)}\\frac{f(x,y)-f(0,0)-0}{\\|(x,y)\\|}=\\lim_{(x,y)\\to(0,0)}\\frac{x^4y^2}{\\sqrt{x^{10}+y^6}\\,\\sqrt{x^2+y^2}}=0.$$\nFor $x=0$, $y\\neq0$ the quotient is 0. For $x\\neq0$, $\\sqrt{x^2+y^2}\\ge|x|$, so with $S=\\sqrt{x^{10}+y^6}$ and the bounds from a):\n$$0\\le\\frac{x^4y^2}{S\\sqrt{x^2+y^2}}\\le\\frac{|x|^3y^2}S\\le\\frac{S^{\\frac35}\\cdot S^{\\frac23}}S=S^{\\frac4{15}}\\to0.$$\nThe limit is 0, so $f$ is differentiable at $(0,0)$, with $df(0,0)=0$. Hence $f$ is **differentiable on $\\mathbb{R}^2$**.",
+     "rubric": [
+      "1p: differentiable on $\\mathbb{R}^2\\setminus\\{(0,0)\\}$ (continuous partial derivatives, open set)",
+      "2p: the only candidate for $df(0,0)$ and the limit that has to be studied",
+      "2p: bounds the quotient, for example by $S^{\\frac4{15}}$ with $S=\\sqrt{x^{10}+y^6}$, limit 0, so $f$ is differentiable at $(0,0)$ and on $\\mathbb{R}^2$"
+     ],
+     "refs": [
+      "c8 p14",
+      "c8 p19",
+      "s10 p4",
+      "s11 p6",
+      "s10 p14",
+      "s10 p15"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "title": "Gamma and Beta",
+   "points": 20,
+   "parts": [
+    {
+     "id": "4a",
+     "points": 10,
+     "q": "Using, if necessary, the functions $\\Gamma$ and $B$, determine $\\displaystyle\\int_0^{\\infty}x^{20}e^{-x^6}\\,dx$.",
+     "answer": "Substitution $x^6=t$: $x=t^{\\frac16}$, $dx=\\frac16t^{-\\frac56}dt$, $x=0\\Rightarrow t=0$, $x\\to\\infty\\Rightarrow t\\to\\infty$.\n$$\\int_0^\\infty x^{20}e^{-x^6}dx=\\frac16\\int_0^\\infty t^{\\frac{20}6-\\frac56}e^{-t}dt=\\frac16\\int_0^\\infty t^{\\frac72-1}e^{-t}dt=\\frac16\\Gamma\\!\\left(\\frac72\\right).$$\n$\\Gamma\\left(\\frac72\\right)=\\frac52\\cdot\\frac32\\cdot\\frac12\\Gamma\\left(\\frac12\\right)=\\frac{15\\sqrt\\pi}8$. Result: $\\frac{15\\sqrt\\pi}{48}=\\frac{5\\sqrt\\pi}{16}$.",
+     "rubric": [
+      "4p: substitution $t=x^6$ with $dx$ and the limits",
+      "3p: $\\frac16\\Gamma(\\frac72)$",
+      "3p: $\\Gamma(\\frac72)=\\frac{15\\sqrt\\pi}8$, result $\\frac{5\\sqrt\\pi}{16}$"
+     ],
+     "refs": [
+      "c11 p28",
+      "c11 p29"
+     ]
+    },
+    {
+     "id": "4b",
+     "points": 10,
+     "q": "Using, if necessary, the functions $\\Gamma$ and $B$, determine $\\displaystyle\\int_0^1\\sqrt[4]{\\left(\\frac{x}{1-x}\\right)^3}\\,dx$.",
+     "answer": "$$\\int_0^1x^{\\frac34}(1-x)^{-\\frac34}dx=\\int_0^1x^{\\frac74-1}(1-x)^{\\frac14-1}dx=B\\!\\left(\\frac74,\\frac14\\right)=\\frac{\\Gamma(\\frac74)\\Gamma(\\frac14)}{\\Gamma(2)}.$$\n$\\Gamma(2)=1$ and $\\Gamma\\left(\\frac74\\right)=\\frac34\\Gamma\\left(\\frac34\\right)$, so the integral is $\\frac34\\Gamma\\left(\\frac34\\right)\\Gamma\\left(\\frac14\\right)$. By $\\Gamma(x)\\Gamma(1-x)=\\frac\\pi{\\sin(\\pi x)}$ with $x=\\frac14$:\n$$\\frac34\\cdot\\frac\\pi{\\sin\\frac\\pi4}=\\frac34\\cdot\\pi\\sqrt2=\\frac{3\\pi\\sqrt2}4.$$",
+     "rubric": [
+      "4p: identifies $B(\\frac74,\\frac14)$",
+      "3p: expresses it through $\\Gamma$: $\\frac34\\Gamma(\\frac34)\\Gamma(\\frac14)$",
+      "3p: $\\Gamma(\\frac14)\\Gamma(\\frac34)=\\pi\\sqrt2$, result $\\frac{3\\pi\\sqrt2}4$"
+     ],
+     "refs": [
+      "c11 p28",
+      "c11 p29"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "title": "Double integral",
+   "points": 20,
+   "parts": [
+    {
+     "id": "5",
+     "points": 20,
+     "q": "Calculate $\\displaystyle\\iint_Axy\\,dx\\,dy$, where $A$ is the planar set bounded by the parabola $y=x^2$ and the line $y=x+2$.",
+     "answer": "Intersection: $x^2=x+2\\Leftrightarrow x^2-x-2=0$, $\\Delta=9$, $x_1=-1$, $x_2=2$. For $x\\in[-1,2]$ we have $x^2\\le x+2$ (test $x=0$), so\n$$A=\\{(x,y)\\mid x\\in[-1,2],\\ x^2\\le y\\le x+2\\}.$$\n$\\alpha(x)=x^2$, $\\beta(x)=x+2$ are continuous, so $A$ is Jordan measurable and compact; $f(x,y)=xy$ is continuous. By Fubini:\n$$\\iint_Axy\\,dx\\,dy=\\int_{-1}^2\\left(x\\frac{y^2}2\\Big|_{y=x^2}^{y=x+2}\\right)dx=\\frac12\\int_{-1}^2\\left(x^3+4x^2+4x-x^5\\right)dx.$$\n$\\int_{-1}^2x^3=\\frac{15}4$, $\\int_{-1}^24x^2=12$, $\\int_{-1}^24x=6$, $\\int_{-1}^2x^5=\\frac{63}6=\\frac{21}2$.\n$$\\iint_Axy\\,dx\\,dy=\\frac12\\left(\\frac{15}4+12+6-\\frac{21}2\\right)=\\frac12\\cdot\\frac{45}4=\\frac{45}8.$$",
+     "rubric": [
+      "5p: intersection points $x=-1$, $x=2$",
+      "4p: $A$ between two continuous functions, measurable and compact, $f$ continuous (Fubini)",
+      "5p: inner integral $\\frac x2[(x+2)^2-x^4]$",
+      "6p: outer integral and result $\\frac{45}8$"
+     ],
+     "refs": [
+      "c12 p17",
+      "c12 p19",
+      "c12 p22",
+      "c12 p23"
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -22,7 +22,7 @@ window.HUB_GLOSS = (window.HUB_GLOSS || []).concat([
   ["uniform continuity|uniformly continuous|u.c.", "uniform continuity", "$\\forall \\varepsilon > 0\\ \\exists \\delta > 0$ such that $|x - y| < \\delta \\Rightarrow |f(x) - f(y)| < \\varepsilon$ for all $x, y$: one $\\delta$ for the whole domain.", "n", "uniform(ly)? continu|u\\.c\\."],
   ["Cantor theorem|Heine-Cantor theorem", "Cantor (Heine) theorem", "A continuous function on a compact set is uniformly continuous.", "n"],
   ["Cauchy sequence", "Cauchy sequence", "A sequence whose terms get arbitrarily close to each other: $d(x_n, x_m) < \\varepsilon$ for all large $n, m$.", "n"],
-  ["$f|_A$|restriction", "$f$ restricted to $A$", "The same function, but only looked at on the smaller set $A$.", "n", "f\\|_A|restriction"],
+  ["$f\\vert_A$|restriction", "$f$ restricted to $A$", "The same function, but only looked at on the smaller set $A$.", "n", "f\\|_A|restriction"],
   ["pointwise convergence|p.c.", "$f_n \\xrightarrow{p} f$", "For every fixed $x$, the numbers $f_n(x)$ converge to $f(x)$.", "n", "pointwise|P\\.C\\."],
   ["uniform convergence|U.C.", "$f_n \\xrightarrow{u} f$", "$\\sup_x |f_n(x) - f(x)| \\to 0$: the whole graph of $f_n$ gets uniformly close to the graph of $f$.", "n", "uniform convergence|U\\.C\\."],
   ["sup|supremum", "supremum (least upper bound)", "The smallest number that is $\\ge$ every element of a set; for a function, its largest value or the value it approaches.", "n", "sup_|supremum"],

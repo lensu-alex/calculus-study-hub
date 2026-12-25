@@ -1,0 +1,181 @@
+{
+ "id": "model-08",
+ "title": "Variation 2",
+ "kind": "practice",
+ "style": "model",
+ "focus": "What is different: lower and upper limit of a sequence, the sum of a power series with Abel's second theorem, local extrema of a function of three variables, homogeneous functions and the chain rule, a triple integral. All are taught in the course, none was asked in the model or the 2026 papers. Points are the real ones times 10; the missing 10 are ex officio (add 10 to your score). No materials or calculators, like at the exam.",
+ "minutes": 120,
+ "total": 90,
+ "subjects": [
+  {
+   "n": 1,
+   "title": "Limit superior and limit inferior",
+   "points": 10,
+   "parts": [
+    {
+     "id": "1",
+     "points": 10,
+     "q": "Find $\\underline{\\lim}\\,x_n$, $\\overline{\\lim}\\,x_n$ and specify if there exists $\\lim_{n\\to\\infty}x_n$, where $x_n=\\left(2+(-1)^n\\right)\\frac n{n+1}+\\cos\\frac{n\\pi}2$ for any $n\\in\\mathbb{N}$.",
+     "answer": "$(-1)^n$ depends on the parity of $n$ and $\\cos\\frac{n\\pi}2$ on $n$ modulo 4, so we split $\\mathbb{N}=4\\mathbb{N}\\cup(4\\mathbb{N}+2)\\cup(2\\mathbb{N}+1)$.\n$x_{4k}=3\\cdot\\frac{4k}{4k+1}+1\\to4$.\n$x_{4k+2}=3\\cdot\\frac{4k+2}{4k+3}-1\\to2$.\n$x_{2k+1}=1\\cdot\\frac{2k+1}{2k+2}+0\\to1$.\nThese subsequences cover all the indices, so the set of limit points is $\\{1,2,4\\}$. Hence $\\underline{\\lim}\\,x_n=1$ and $\\overline{\\lim}\\,x_n=4$. They are different, so $\\lim_{n\\to\\infty}x_n$ does **not exist**.",
+     "rubric": [
+      "2p: splits $\\mathbb{N}$ into suitable subsequences",
+      "4p: the limits 4, 2 and 1",
+      "2p: set of limit points $\\{1,2,4\\}$ (the subsequences cover $\\mathbb{N}$)",
+      "2p: lower limit 1, upper limit 4, the limit does not exist"
+     ],
+     "refs": [
+      "c1 p11",
+      "c1 p12",
+      "c1 p13",
+      "s2 p1",
+      "s2 p3"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "title": "Set of convergence and sum of a power series",
+   "points": 20,
+   "parts": [
+    {
+     "id": "2a",
+     "points": 10,
+     "q": "Determine the set of convergence of the power series $\\displaystyle\\sum_{n=1}^{\\infty}\\frac{x^n}{n\\cdot2^n}$.",
+     "answer": "$a_n=\\frac1{n2^n}$, $\\lim_{n\\to\\infty}\\frac{|a_{n+1}|}{|a_n|}=\\lim_{n\\to\\infty}\\frac n{2(n+1)}=\\frac12$, so $R=2$ and, by Abel's First Theorem, $(-2,2)\\subseteq M\\subseteq[-2,2]$.\n$x=2$: $\\sum\\frac1n$ is divergent (harmonic series), so $2\\notin M$.\n$x=-2$: $\\sum\\frac{(-1)^n}n$ is convergent by the Leibniz Criterion ($\\frac1n$ decreasing, limit 0), so $-2\\in M$.\nThe set of convergence is $M=[-2,2)$.",
+     "rubric": [
+      "4p: $R=2$",
+      "2p: $x=2$: divergent",
+      "3p: $x=-2$: convergent by Leibniz",
+      "1p: $M=[-2,2)$"
+     ],
+     "refs": [
+      "c7 p17",
+      "c7 p18",
+      "c2 p15",
+      "s9 p3",
+      "s9 p4"
+     ]
+    },
+    {
+     "id": "2b",
+     "points": 10,
+     "q": "Determine the sum of the power series from part a) for every $x$ in its set of convergence, then deduce the sum of the series $\\displaystyle\\sum_{n=1}^{\\infty}\\frac{(-1)^n}{n}$.",
+     "answer": "Let $s:[-2,2)\\to\\mathbb{R}$, $s(x)=\\sum_{n=1}^\\infty\\frac{x^n}{n2^n}$. By term-by-term differentiation, for $x\\in(-2,2)$:\n$$s'(x)=\\sum_{n=1}^\\infty\\frac{x^{n-1}}{2^n}=\\frac12\\sum_{m=0}^\\infty\\left(\\frac x2\\right)^m=\\frac12\\cdot\\frac1{1-\\frac x2}=\\frac1{2-x}.$$\nSo $s(x)=-\\ln(2-x)+C$ on $(-2,2)$. $s(0)=0$ gives $C=\\ln2$, hence\n$$s(x)=\\ln\\frac2{2-x}\\quad\\forall x\\in(-2,2).$$\n**At $x=-2$**: by Abel's Second Theorem $s$ is continuous on the set of convergence $[-2,2)$, so\n$$s(-2)=\\lim_{x\\to-2,\\,x>-2}\\ln\\frac2{2-x}=\\ln\\frac12=-\\ln2.$$\nSo $s(x)=\\ln\\frac2{2-x}$ for all $x\\in[-2,2)$. For $x=-2$ the series is $\\sum_{n=1}^\\infty\\frac{(-1)^n}n$, therefore its sum is $-\\ln2$.",
+     "rubric": [
+      "4p: term-by-term differentiation and $s^{\\prime}(x)=\\frac1{2-x}$ on $(-2,2)$",
+      "3p: $s(x)=\\ln\\frac2{2-x}$, with the constant from $s(0)=0$",
+      "2p: Abel's Second Theorem at $x=-2$",
+      "1p: $\\sum_{n\\ge1}\\frac{(-1)^n}n=-\\ln2$"
+     ],
+     "refs": [
+      "c7 p22",
+      "c7 p23",
+      "c8 p6",
+      "c8 p8",
+      "s9 p18"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "title": "Local extrema in three variables",
+   "points": 20,
+   "parts": [
+    {
+     "id": "3",
+     "points": 20,
+     "q": "Determine the local extremum points of the function $f:\\mathbb{R}^3\\to\\mathbb{R}$, $f(x,y,z)=x^3+3y^2+z^2-6xy+2z$, and specify their nature.",
+     "answer": "$\\mathbb{R}^3$ is open and $f$ is of class $C^2$. Critical points:\n$$\\frac{\\partial f}{\\partial x}=3x^2-6y=0,\\qquad\\frac{\\partial f}{\\partial y}=6y-6x=0,\\qquad\\frac{\\partial f}{\\partial z}=2z+2=0.$$\nSo $y=x$, $z=-1$ and $3x^2-6x=0$, i.e. $x\\in\\{0,2\\}$. The critical points are $(0,0,-1)$ and $(2,2,-1)$.\n$$H_f(x,y,z)=\\begin{pmatrix}6x&-6&0\\\\-6&6&0\\\\0&0&2\\end{pmatrix}.$$\n**At $(2,2,-1)$**: $\\Delta_1=12>0$, $\\Delta_2=\\begin{vmatrix}12&-6\\\\-6&6\\end{vmatrix}=36>0$, $\\Delta_3=2\\cdot36=72>0$, so $(2,2,-1)$ is a **local minimum point**, with $f(2,2,-1)=8+12+1-24-2=-5$.\n**At $(0,0,-1)$**: $\\Delta_1=0$, $\\Delta_2=\\begin{vmatrix}0&-6\\\\-6&6\\end{vmatrix}=-36<0$, $\\Delta_3=-72<0$. We are in the last case of the criterion, so $(0,0,-1)$ is **not a local extremum point**. (Directly: $f(t,0,-1)-f(0,0,-1)=t^3$ changes sign near $t=0$.)\nThe only local extremum point is $(2,2,-1)$.",
+     "rubric": [
+      "4p: system of the partial derivatives",
+      "4p: critical points $(0,0,-1)$ and $(2,2,-1)$",
+      "4p: Hessian matrix",
+      "4p: $(2,2,-1)$: $\\Delta_1=12$, $\\Delta_2=36$, $\\Delta_3=72$, local minimum",
+      "4p: $(0,0,-1)$: $\\Delta_2=-36<0$ (or a direct argument), not an extremum point"
+     ],
+     "refs": [
+      "c10 p3",
+      "c10 p5",
+      "c10 p6",
+      "s11 p17",
+      "s11 p18",
+      "s11 p20"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "title": "Chain rule and homogeneous functions",
+   "points": 20,
+   "parts": [
+    {
+     "id": "4a",
+     "points": 10,
+     "q": "Let $h:\\mathbb{R}^2\\to\\mathbb{R}$ be a differentiable function such that $h(\\lambda x,\\lambda y)=\\lambda^3h(x,y)$ for any $\\lambda\\in\\mathbb{R}$ and any $(x,y)\\in\\mathbb{R}^2$. Show that $x\\frac{\\partial h}{\\partial x}(x,y)+y\\frac{\\partial h}{\\partial y}(x,y)=3h(x,y)$ for any $(x,y)\\in\\mathbb{R}^2$.",
+     "answer": "Fix $(x,y)\\in\\mathbb{R}^2$ and let $\\varphi:\\mathbb{R}\\to\\mathbb{R}$, $\\varphi(\\lambda)=h(\\lambda x,\\lambda y)$. $\\varphi$ is the composition of $\\lambda\\mapsto(\\lambda x,\\lambda y)$ (differentiable, components $u=\\lambda x$, $v=\\lambda y$) with the differentiable function $h$, so it is differentiable, and by the chain rule\n$$\\varphi'(\\lambda)=\\frac{\\partial h}{\\partial x}(\\lambda x,\\lambda y)\\cdot x+\\frac{\\partial h}{\\partial y}(\\lambda x,\\lambda y)\\cdot y.$$\nOn the other hand $\\varphi(\\lambda)=\\lambda^3h(x,y)$, so $\\varphi'(\\lambda)=3\\lambda^2h(x,y)$.\nThe two expressions are equal for every $\\lambda\\in\\mathbb{R}$. For $\\lambda=1$:\n$$x\\frac{\\partial h}{\\partial x}(x,y)+y\\frac{\\partial h}{\\partial y}(x,y)=3h(x,y).$$",
+     "rubric": [
+      "3p: fixes $(x,y)$ and differentiates with respect to $\\lambda$",
+      "4p: chain rule for $h(\\lambda x,\\lambda y)$",
+      "2p: derivative of the right side $3\\lambda^2h(x,y)$",
+      "1p: takes $\\lambda=1$"
+     ],
+     "refs": [
+      "c9 p10",
+      "c9 p18"
+     ]
+    },
+    {
+     "id": "4b",
+     "points": 10,
+     "q": "Let $g:\\mathbb{R}^2\\to\\mathbb{R}$ be a differentiable function and $h:\\mathbb{R}^2\\to\\mathbb{R}$, $h(x,y)=g(x^2-y^2,\\,xy)$. Show that $h$ is differentiable, determine $\\frac{\\partial h}{\\partial x}$ and $\\frac{\\partial h}{\\partial y}$, and prove that $y\\frac{\\partial h}{\\partial x}(x,y)+x\\frac{\\partial h}{\\partial y}(x,y)=(x^2+y^2)\\frac{\\partial g}{\\partial v}(x^2-y^2,xy)$ for any $(x,y)\\in\\mathbb{R}^2$, where $g=g(u,v)$.",
+     "answer": "Let $f=(u,v):\\mathbb{R}^2\\to\\mathbb{R}^2$, $u(x,y)=x^2-y^2$, $v(x,y)=xy$. Then $h=g\\circ f$.\n$\\frac{\\partial f}{\\partial x}=(2x,y)$ and $\\frac{\\partial f}{\\partial y}=(-2y,x)$ are continuous on the open set $\\mathbb{R}^2$, so $f$ is differentiable. $g$ is differentiable, hence $h=g\\circ f$ is differentiable. By the chain rule (all derivatives of $g$ are taken at $(x^2-y^2,xy)$):\n$$\\frac{\\partial h}{\\partial x}=2x\\frac{\\partial g}{\\partial u}+y\\frac{\\partial g}{\\partial v},\\qquad\\frac{\\partial h}{\\partial y}=-2y\\frac{\\partial g}{\\partial u}+x\\frac{\\partial g}{\\partial v}.$$\n$$y\\frac{\\partial h}{\\partial x}+x\\frac{\\partial h}{\\partial y}=(2xy-2xy)\\frac{\\partial g}{\\partial u}+(y^2+x^2)\\frac{\\partial g}{\\partial v}=(x^2+y^2)\\frac{\\partial g}{\\partial v}(x^2-y^2,xy).$$",
+     "rubric": [
+      "3p: $h=g\\circ f$ with $f$ and $g$ differentiable, so $h$ is differentiable",
+      "2.5p: $\\frac{\\partial h}{\\partial x}=2x\\frac{\\partial g}{\\partial u}+y\\frac{\\partial g}{\\partial v}$",
+      "2.5p: $\\frac{\\partial h}{\\partial y}=-2y\\frac{\\partial g}{\\partial u}+x\\frac{\\partial g}{\\partial v}$",
+      "2p: the requested equality"
+     ],
+     "refs": [
+      "c9 p10",
+      "c9 p14",
+      "c9 p18",
+      "s11 p7",
+      "s11 p9",
+      "s11 p10",
+      "s11 p12"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "title": "Triple integral",
+   "points": 20,
+   "parts": [
+    {
+     "id": "5",
+     "points": 20,
+     "q": "Calculate $\\displaystyle\\iiint_Az\\,dx\\,dy\\,dz$, where $A=\\{(x,y,z)\\in\\mathbb{R}^3\\mid0\\le x\\le1,\\ 0\\le y\\le x,\\ 0\\le z\\le x+y\\}$.",
+     "answer": "Let $B=\\{(x,y)\\in\\mathbb{R}^2\\mid x\\in[0,1],\\ 0\\le y\\le x\\}$. The functions $0$ and $x$ are continuous on $[0,1]$, so $B$ is Jordan measurable and compact. $A=\\{(x,y,z)\\mid(x,y)\\in B,\\ 0\\le z\\le x+y\\}$ with $\\alpha(x,y)=0\\le\\beta(x,y)=x+y$ continuous on $B$, so $A$ is Jordan measurable and compact, and $f(x,y,z)=z$ is continuous. By Fubini:\n$$\\iiint_Az\\,dx\\,dy\\,dz=\\iint_B\\left(\\int_0^{x+y}z\\,dz\\right)dx\\,dy=\\iint_B\\frac{(x+y)^2}2\\,dx\\,dy=\\int_0^1\\left(\\int_0^x\\frac{(x+y)^2}2\\,dy\\right)dx.$$\n$$\\int_0^x\\frac{(x+y)^2}2dy=\\frac{(x+y)^3}6\\Big|_{y=0}^{y=x}=\\frac{8x^3-x^3}6=\\frac{7x^3}6.$$\n$$\\iiint_Az\\,dx\\,dy\\,dz=\\frac76\\int_0^1x^3dx=\\frac7{24}.$$",
+     "rubric": [
+      "5p: writes $A$ over the base $B$ with $0\\le z\\le x+y$, measurable and compact sets, continuous $f$",
+      "4p: Fubini: correct iterated integral",
+      "4p: integral in $z$: $\\frac{(x+y)^2}2$",
+      "4p: integral in $y$: $\\frac{7x^3}6$",
+      "3p: result $\\frac7{24}$"
+     ],
+     "refs": [
+      "c12 p17",
+      "c12 p18",
+      "c12 p20",
+      "c12 p21",
+      "c12 p25"
+     ]
+    }
+   ]
+  }
+ ]
+}

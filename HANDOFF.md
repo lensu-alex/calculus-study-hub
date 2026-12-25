@@ -1,5 +1,13 @@
 # Handoff
 
+**2026-12-25 (Teams materials):** the professor's own files from Teams (Class Materials) are in: exam model with official solutions + the four 2026 papers
+(`exams/bank/sfetcu-*`, field `prof`), 10 new exams like them (`model-01..10`, field `style`), exercise lists 1-5 as 105 practice exercises (`data/drills-15/16.js`,
+field `from`), Course 12 (Jordan measure, multiple integrals, Fubini), Seminars 11 and 12. exams.html shows these first. Documents with `"typed": true` in
+tools/docs.json have no scans on the site on purpose (the originals are behind the university login; local copies in `pdfs/`); drawings are `figs/*.svg` (`@fig` in decks).
+Polar coordinates (needed in the February 2026 paper) are not in the notes yet; the exam answers explain them. Not added: group 152's Seminar 13.
+
+**2026-12-25 (evening):** one Desktop shortcut, "Study Hubs", opens the front page with all hubs at http://localhost:8640 and Claude corrects exams in each of them (server: `../lensu-alex.github.io/local/`, shortcut: `sh ../lensu-alex.github.io/local/make-shortcut.sh`, once per laptop). `exams/start.sh` now opens that server; the per-hub shortcut and script are gone. This hub's `exams/server.py` still does its own grading logic. Every page links back to "All subjects".
+
 **2026-12-25:** the public exam page is self-check only (model answers and rubrics, no mention of Claude). Claude grading works when the page is opened through the local server / Desktop shortcut.
 
 **2026-12-16 (evening):** (1) New notes from Collage-Classes commit 4459261: Course 9 (chain rule, higher partials, Taylor in R^p), Course 10 (local extrema, implicit functions, Lagrange multipliers), Course 11 (constrained extrema, Riemann integral, improper integrals, Gamma/Beta), Seminar 9 (series of functions, power/Taylor series), Seminar 10 (continuity and differentiability in R^2). Full content sets writers 7-10 (deck/text/notes/quiz/theory/cheats/gloss/drills), drill-lessons entries for s9/s10. (2) 16 more REAL past papers: past-2024-v01..v29 (January 2024, Series 13, 16 variants, from github.com/mateiungureanu/FMI-INFO-2023-2026 "examene ilias", official barem). v01 and v02 Subject 4a are misprinted in the original (divergent integral); answers note it and solve the intended version. Older past papers now point extrema refs to c10 p4-5 and Beta to c11 p28-29. Double integrals are still not in the notes. Total 24 past papers + 8 practice tests.
@@ -28,7 +36,7 @@ Integral Calculus. Public repo, live on GitHub Pages: https://lensu-alex.github.
   transcript (data/text-*.js) and an explanation (data/notes-*.js); KaTeX for math (assets/katex, offline).
 - 157 quiz questions, 150 theory flashcards, 115 formula-sheet rows, 232 glossary terms, 97 practice exercises
   with hints and solutions (#/drills), 8 practice tests (exams/bank/test01-08.json) graded by the local Claude
-  grader on port 8645 (exams/server.py, "Calculus Tests" shortcut via sh exams/make-shortcut.sh).
+  grader on port 8645 (exams/server.py).
 - App code (assets/app.js, app.css, math.js, exams.html, exams/server.py, tools/*) is identical to
   ~/Projects/algebra-study-hub; course settings live in data/hub.js and assets/theme.css. Change both repos together.
 
@@ -38,5 +46,3 @@ More past papers: translate into exams/bank/past-*.json (EXAM-GUIDE.md), then ex
 **Machine-specific:** pdfs/ and .venv exist only on the Mac (gitignored; re-download from the Collage-Classes repo).
 exams/results/ is private and synced via `proj data`.
 
-- 2026-12-16: Desktop shortcut created on the Mac (sh exams/make-shortcut.sh; run it once on the Linux laptop too).
-  exams/start.sh now restarts a server left running from an older server.py (it had been serving stale code since Dec 4).

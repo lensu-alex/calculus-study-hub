@@ -1,0 +1,191 @@
+{
+ "id": "model-02",
+ "title": "Model-style exam 2",
+ "kind": "practice",
+ "style": "model",
+ "focus": "Structure of the January 2026 papers: a convergence proof, uniform continuity, a sequence of functions, the continuity / partial derivatives / differentiability question, extreme values on the closed unit disc, double integral over a piece of a disc. Points are the real ones times 10; the missing 10 are ex officio (add 10 to your score). No materials or calculators, like at the exam.",
+ "minutes": 120,
+ "total": 90,
+ "subjects": [
+  {
+   "n": 1,
+   "title": "Convergence proof",
+   "points": 10,
+   "parts": [
+    {
+     "id": "1",
+     "points": 10,
+     "q": "Let $(x_n)_{n\\in\\mathbb{N}^{\\ast}}\\subset\\mathbb{R}$ be a bounded sequence and let $y_n=\\frac{x_1}{1\\cdot2}+\\frac{x_2}{2\\cdot3}+\\ldots+\\frac{x_n}{n(n+1)}$ for any $n\\in\\mathbb{N}^{\\ast}$. Prove that the sequence of real numbers $(y_n)_{n\\in\\mathbb{N}^{\\ast}}$ is convergent.",
+     "answer": "$(x_n)_n$ is bounded, so there is $M>0$ with $|x_n|\\le M$ for all $n$.\n$y_n$ is the partial sum of the series $\\sum_{k=1}^{\\infty}\\frac{x_k}{k(k+1)}$, and\n$$\\left|\\frac{x_k}{k(k+1)}\\right|\\le\\frac{M}{k(k+1)}\\quad\\forall k\\in\\mathbb{N}^{\\ast}.$$\nThe series $\\sum\\frac{M}{k(k+1)}$ is convergent, because its partial sums are $M\\left(1-\\frac1{n+1}\\right)\\to M$ (telescoping).\nBy the Comparison Criterion with inequalities $\\sum\\left|\\frac{x_k}{k(k+1)}\\right|$ is convergent, so $\\sum\\frac{x_k}{k(k+1)}$ is absolutely convergent, hence convergent. Therefore its sequence of partial sums $(y_n)_n$ is convergent.",
+     "rubric": [
+      "2p: $y_n$ is the partial sum of a series (or sets up the Cauchy condition)",
+      "3p: the bound $\\frac{M}{k(k+1)}$",
+      "3p: $\\sum\\frac{M}{k(k+1)}$ is convergent (telescoping or comparison with $\\frac1{k^2}$)",
+      "2p: absolutely convergent, so convergent; conclusion for $(y_n)$"
+     ],
+     "refs": [
+      "c2 p5",
+      "c2 p12",
+      "c2 p14"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "title": "Uniform continuity and a sequence of functions",
+   "points": 20,
+   "parts": [
+    {
+     "id": "2a",
+     "points": 10,
+     "q": "Let $f:(0,\\infty)\\to\\mathbb{R}$, $f(x)=e^{-\\frac2x}$. Study the uniform continuity of the function $f$.",
+     "answer": "$f$ is differentiable on the interval $(0,\\infty)$ and $f'(x)=\\frac{2}{x^2}e^{-\\frac2x}>0$.\nPut $t=\\frac2x>0$. Then $f'(x)=\\frac{t^2}{2}e^{-t}$. From $e^t=1+t+\\frac{t^2}2+\\ldots\\ge\\frac{t^2}{2}$ for $t>0$ we get\n$$0<f'(x)=\\frac{t^2}{2e^t}\\le1\\quad\\forall x\\in(0,\\infty).$$\nSo the derivative is bounded on the interval $(0,\\infty)$, hence $f$ is **uniformly continuous**.\n(Other way: $\\lim_{x\\to0}f(x)=0$, so $f$ extends continuously to $[0,1]$ and is u.c. on $(0,1]$; on $[1,\\infty)$ we have $0<f'(x)\\le2$, so $f$ is u.c. there; hence f is u.c. on $(0,\\infty)$.)",
+     "rubric": [
+      "3p: $f^{\\prime}(x)=\\frac2{x^2}e^{-2/x}$, or splits the domain at a point",
+      "5p: proves that the derivative is bounded on $(0,\\infty)$, or continuous extension at 0 plus bounded derivative away from 0",
+      "2p: names the proposition used and concludes: uniformly continuous"
+     ],
+     "refs": [
+      "c6 p14",
+      "c6 p15",
+      "s7 p2",
+      "s7 p3"
+     ]
+    },
+    {
+     "id": "2b",
+     "points": 10,
+     "q": "Let $f_n:[0,3]\\to\\mathbb{R}$, $f_n(x)=\\frac{nx}{n+x}$ for any $n\\in\\mathbb{N}^{\\ast}$. Study the pointwise and uniform convergence of the sequence of functions $(f_n)_{n\\in\\mathbb{N}^{\\ast}}$.",
+     "answer": "**Pointwise.** For $x\\in[0,3]$: $\\lim_{n\\to\\infty}\\frac{nx}{n+x}=\\lim_{n\\to\\infty}\\frac{x}{1+\\frac xn}=x$. So $f_n\\xrightarrow{p}f$, $f:[0,3]\\to\\mathbb{R}$, $f(x)=x$.\n**Uniform.** For $x\\in[0,3]$:\n$$|f_n(x)-f(x)|=\\left|\\frac{nx-nx-x^2}{n+x}\\right|=\\frac{x^2}{n+x}\\le\\frac9n.$$\nSo $0\\le\\sup_{x\\in[0,3]}|f_n(x)-f(x)|\\le\\frac9n\\to0$, hence $f_n\\xrightarrow{u}f$ on $[0,3]$.",
+     "rubric": [
+      "4p: pointwise limit $f(x)=x$",
+      "4p: $|f_n(x)-f(x)|=\\frac{x^2}{n+x}\\le\\frac9n$ on $[0,3]$ (or the exact supremum $\\frac9{n+3}$)",
+      "2p: the supremum tends to 0, so the convergence is uniform"
+     ],
+     "refs": [
+      "c6 p17",
+      "c6 p19",
+      "c7 p2",
+      "s8 p3"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "title": "Continuity, partial derivatives, differentiability",
+   "points": 20,
+   "parts": [
+    {
+     "id": "3a",
+     "points": 5,
+     "q": "Let $f:\\mathbb{R}^2\\to\\mathbb{R}$, $f(x,y)=\\begin{cases}\\dfrac{x^5y^2}{\\sqrt{x^8+y^{12}}}, & (x,y)\\neq(0,0)\\\\ 0, & (x,y)=(0,0).\\end{cases}$\nStudy the continuity of the function $f$.",
+     "answer": "$f$ is continuous on $\\mathbb{R}^2\\setminus\\{(0,0)\\}$ (operations with elementary functions). We study the continuity at $(0,0)$. Let $(x,y)\\neq(0,0)$.\nSince $\\sqrt{x^8+y^{12}}\\ge\\sqrt{x^8}=x^4$, we have $\\frac{x^4}{\\sqrt{x^8+y^{12}}}\\le1$ and\n$$|f(x,y)-f(0,0)|=|x|\\,y^2\\cdot\\frac{x^4}{\\sqrt{x^8+y^{12}}}\\le|x|\\,y^2\\xrightarrow[(x,y)\\to(0,0)]{}0.$$\nSo $f$ is continuous at $(0,0)$, hence on $\\mathbb{R}^2$.",
+     "rubric": [
+      "1p: continuous away from the origin (elementary functions)",
+      "3p: a correct upper bound of $|f(x,y)-f(0,0)|$, justified",
+      "1p: the bound tends to 0, so $f$ is continuous on $\\mathbb{R}^2$"
+     ],
+     "refs": [
+      "c8 p23",
+      "s10 p1",
+      "s11 p2"
+     ]
+    },
+    {
+     "id": "3b",
+     "points": 10,
+     "q": "For the function $f$ from part a), determine $\\frac{\\partial f}{\\partial x}$ and $\\frac{\\partial f}{\\partial y}$.",
+     "answer": "Let $(x,y)\\neq(0,0)$. By the quotient rule:\n$$\\frac{\\partial f}{\\partial x}(x,y)=\\frac{5x^4y^2\\sqrt{x^8+y^{12}}-x^5y^2\\cdot\\frac{8x^7}{2\\sqrt{x^8+y^{12}}}}{x^8+y^{12}}=\\frac{x^4y^2(x^8+5y^{12})}{(x^8+y^{12})\\sqrt{x^8+y^{12}}}$$\n$$\\frac{\\partial f}{\\partial y}(x,y)=\\frac{2x^5y\\sqrt{x^8+y^{12}}-x^5y^2\\cdot\\frac{12y^{11}}{2\\sqrt{x^8+y^{12}}}}{x^8+y^{12}}=\\frac{2x^5y(x^8-2y^{12})}{(x^8+y^{12})\\sqrt{x^8+y^{12}}}$$\nAt $(0,0)$ we use the definition:\n$\\frac{\\partial f}{\\partial x}(0,0)=\\lim_{t\\to0}\\frac{f(t,0)-f(0,0)}{t}=\\lim_{t\\to0}\\frac{0-0}{t}=0$ and $\\frac{\\partial f}{\\partial y}(0,0)=\\lim_{t\\to0}\\frac{f(0,t)-f(0,0)}{t}=\\lim_{t\\to0}\\frac{0-0}{t}=0$.",
+     "rubric": [
+      "3p: $\\frac{\\partial f}{\\partial x}$ for $(x,y)\\neq(0,0)$ (any equivalent form)",
+      "3p: $\\frac{\\partial f}{\\partial y}$ for $(x,y)\\neq(0,0)$ (any equivalent form)",
+      "2p: $\\frac{\\partial f}{\\partial x}(0,0)$ from the definition",
+      "2p: $\\frac{\\partial f}{\\partial y}(0,0)$ from the definition"
+     ],
+     "refs": [
+      "c8 p13",
+      "s10 p2",
+      "s11 p3"
+     ]
+    },
+    {
+     "id": "3c",
+     "points": 5,
+     "q": "Study the differentiability of the function $f$ from part a).",
+     "answer": "$\\frac{\\partial f}{\\partial x}$ and $\\frac{\\partial f}{\\partial y}$ are continuous on $\\mathbb{R}^2\\setminus\\{(0,0)\\}$, which is open, so $f$ is differentiable on $\\mathbb{R}^2\\setminus\\{(0,0)\\}$.\nAt $(0,0)$: if $f$ were differentiable, then $df(0,0)(u,v)=0\\cdot u+0\\cdot v=0$. So $f$ is differentiable at $(0,0)$ if and only if\n$$\\lim_{(x,y)\\to(0,0)}\\frac{f(x,y)-f(0,0)-0}{\\|(x,y)\\|}=\\lim_{(x,y)\\to(0,0)}\\frac{x^5y^2}{\\sqrt{x^8+y^{12}}\\,\\sqrt{x^2+y^2}}=0.$$\nWith the bound from a) and $|x|\\le\\sqrt{x^2+y^2}$:\n$$0\\le\\frac{|f(x,y)|}{\\sqrt{x^2+y^2}}\\le\\frac{|x|\\,y^2}{\\sqrt{x^2+y^2}}\\le y^2\\to0.$$\nThe limit is 0, so $f$ is differentiable at $(0,0)$, with $df(0,0)=0$. Hence $f$ is **differentiable on $\\mathbb{R}^2$**.",
+     "rubric": [
+      "1p: differentiable on $\\mathbb{R}^2\\setminus\\{(0,0)\\}$ (continuous partial derivatives, open set)",
+      "2p: the only candidate for $df(0,0)$ and the limit that has to be studied",
+      "2p: bounds the quotient by $y^2$ (or similar), limit 0, so $f$ is differentiable at $(0,0)$ and on $\\mathbb{R}^2$"
+     ],
+     "refs": [
+      "c8 p14",
+      "c8 p19",
+      "s10 p4",
+      "s11 p6",
+      "s10 p14",
+      "s10 p15"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "title": "Extreme values on the closed disc",
+   "points": 20,
+   "parts": [
+    {
+     "id": "4",
+     "points": 20,
+     "q": "Let $f:\\mathbb{R}^2\\to\\mathbb{R}$, $f(x,y)=x^2+4xy-2y^2$. Determine the extreme values of the function $f|_{B[(0,0),1]}$, where $B[(0,0),1]=\\overline{B}((0,0),1)=\\{(x,y)\\in\\mathbb{R}^2\\mid x^2+y^2\\le1\\}$.",
+     "answer": "$B[(0,0),1]$ is closed and bounded in $\\mathbb{R}^2$, so it is compact. $f$ is continuous, so by the Weierstrass theorem $f|_{B[(0,0),1]}$ is bounded and attains its bounds.\n**Points in the open ball** $B((0,0),1)$ (open set, $f$ of class $C^2$): a global extremum point placed there is a critical point (Fermat). The system $2x+4y=0$, $4x-4y=0$ has only the solution $(0,0)$, and $f(0,0)=0$.\n**Points on the boundary**: let $g(x,y)=x^2+y^2-1$, $A=\\{(x,y)\\mid g(x,y)=0\\}$. $f,g$ are of class $C^2$ on the open set $\\mathbb{R}^2$ and $\\operatorname{rank}(2x\\ \\ 2y)=1$ on $A$ (because $(0,0)\\notin A$), so we can use Lagrange's Multipliers Theorem.\n$L(x,y)=x^2+4xy-2y^2+\\lambda(x^2+y^2-1)$. The system $\\frac{\\partial L}{\\partial x}=0$, $\\frac{\\partial L}{\\partial y}=0$, $g=0$ is, after dividing by 2:\n$$(1+\\lambda)x+2y=0,\\qquad 2x+(\\lambda-2)y=0,\\qquad x^2+y^2=1.$$\nWe need $(x,y)\\neq(0,0)$, so the determinant of the linear system is 0: $(1+\\lambda)(\\lambda-2)-4=\\lambda^2-\\lambda-6=0$, i.e. $\\lambda=-2\\text{ or }\\lambda=3$.\nFor $\\lambda=-2$: $x=2y$, $5y^2=1$, points $\\pm\\left(\\frac2{\\sqrt5},\\frac1{\\sqrt5}\\right)$, $f=\\frac{4+8-2}{5}=2$.\nFor $\\lambda=3$: $y=-2x$, $5x^2=1$, points $\\pm\\left(\\frac1{\\sqrt5},-\\frac2{\\sqrt5}\\right)$, $f=\\frac{1-8-8}{5}=-3$.\n**Comparison**: the values are $0$, $2$ and $-3$.\nThe maximum value of $f|_{B[(0,0),1]}$ is **2** and the minimum value is **-3**.",
+     "rubric": [
+      "3p: the closed disc is compact and $f$ is continuous, so the extreme values are attained",
+      "4p: interior: the only critical point is $(0,0)$, with $f(0,0)=0$",
+      "4p: boundary: Lagrange function, correct system, rank condition",
+      "6p: solves the system: $\\lambda=-2\\text{ or }\\lambda=3$ (3p), the points and the values of $f$ (3p)",
+      "3p: compares all values: maximum $2$, minimum $-3$"
+     ],
+     "refs": [
+      "c5 p17",
+      "c10 p23",
+      "c10 p24",
+      "s12 p14",
+      "s12 p15",
+      "s12 p17",
+      "s12 p18",
+      "s12 p19"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "title": "Double integral",
+   "points": 20,
+   "parts": [
+    {
+     "id": "5",
+     "points": 20,
+     "q": "Calculate $\\displaystyle\\iint_A2x\\,dx\\,dy$, where $A=\\{(x,y)\\in\\mathbb{R}^2\\mid x^2+y^2\\le25,\\ x\\ge5-y,\\ y\\le3\\}$.",
+     "answer": "The line $x+y=5$ meets the circle $x^2+y^2=25$ at $(5,0)$ and $(0,5)$; $A$ is the part of the disc beyond this line and below $y=3$.\nIf $y<0$, then $x\\ge5-y>5$ and $x^2+y^2>25$, impossible. So $y\\in[0,3]$. For such $y$, $5-y>0$ and $(5-y)^2\\le25-y^2$ (because $2y^2-10y\\le0$), so\n$$A=\\{(x,y)\\mid y\\in[0,3],\\ 5-y\\le x\\le\\sqrt{25-y^2}\\}.$$\n$\\varphi(y)=5-y$ and $\\psi(y)=\\sqrt{25-y^2}$ are continuous on $[0,3]$ with $\\varphi\\le\\psi$, so $A$ is Jordan measurable and compact. $f(x,y)=2x$ is continuous. By Fubini:\n$$\\iint_A2x\\,dx\\,dy=\\int_0^3\\left(x^2\\Big|_{x=5-y}^{x=\\sqrt{25-y^2}}\\right)dy=\\int_0^3\\left[25-y^2-(5-y)^2\\right]dy=\\int_0^3(10y-2y^2)\\,dy=45-18=27.$$",
+     "rubric": [
+      "6p: describes $A$ correctly: $y\\in[0,3]$, $5-y\\le x\\le\\sqrt{25-y^2}$",
+      "3p: continuous bounds, $A$ Jordan measurable and compact, $f$ continuous (Fubini)",
+      "5p: inner integral $25-y^2-(5-y)^2$",
+      "4p: simplifies to $10y-2y^2$ and integrates",
+      "2p: result $27$"
+     ],
+     "refs": [
+      "c12 p17",
+      "c12 p19",
+      "c12 p20",
+      "c12 p22"
+     ]
+    }
+   ]
+  }
+ ]
+}

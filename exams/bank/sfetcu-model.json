@@ -1,0 +1,151 @@
+{
+ "id": "sfetcu-model",
+ "title": "Exam model 2026-2027",
+ "kind": "past",
+ "prof": true,
+ "date": "2026-2027",
+ "focus": "The exam model for this year, with the official solutions typed out: a series with a parameter, a proof about uniform continuity, the Implicit Function Theorem, an improper integral, the Gamma function and a double integral.",
+ "minutes": 120,
+ "total": 90,
+ "subjects": [
+  {
+   "n": 1,
+   "title": "Series with a parameter; uniform continuity",
+   "points": 30,
+   "parts": [
+    {
+     "id": "1a",
+     "points": 20,
+     "q": "Study the convergence of the series $$\\sum_{n=1}^{\\infty}\\frac{n!(n+3)!}{(2n+1)!\\,x^n}$$ depending on the parameter values $x\\in(0,\\infty)$.",
+     "answer": "Let $x_n=\\frac{n!(n+3)!}{(2n+1)!\\,x^n}$ $\\forall n\\in\\mathbb{N}^\\ast$. All terms are positive.\n$$\\lim_{n\\to\\infty}\\frac{x_{n+1}}{x_n}=\\lim_{n\\to\\infty}\\frac{(n+1)!(n+4)!}{(2n+3)!\\,x^{n+1}}\\cdot\\frac{(2n+1)!\\,x^n}{n!(n+3)!}=\\lim_{n\\to\\infty}\\frac{(n+1)(n+4)}{(2n+2)(2n+3)x}=\\frac{1}{4x}.$$\nBy the Ratio Criterion we have:\n1. If $\\frac{1}{4x}<1$ (i.e. $x\\in(\\frac14,\\infty)$), then the series is convergent.\n2. If $\\frac{1}{4x}>1$ (i.e. $x\\in(0,\\frac14)$), then the series is divergent.\n3. If $\\frac{1}{4x}=1$ (i.e. $x=\\frac14$), then this criterion does not decide.\nIf $x=\\frac14$, the series becomes $\\sum_{n=1}^{\\infty}\\frac{n!(n+3)!}{(2n+1)!\\left(\\frac14\\right)^n}=\\sum_{n=1}^{\\infty}\\frac{n!(n+3)!\\,4^n}{(2n+1)!}$. Let $x_n=\\frac{n!(n+3)!\\,4^n}{(2n+1)!}$ $\\forall n\\in\\mathbb{N}^\\ast$.\n$$\\lim_{n\\to\\infty}n\\left(\\frac{x_n}{x_{n+1}}-1\\right)=\\lim_{n\\to\\infty}n\\left(\\frac{(2n+2)(2n+3)}{4(n+1)(n+4)}-1\\right)=\\lim_{n\\to\\infty}n\\left(\\frac{4n^2+10n+6}{4(n^2+5n+4)}-1\\right)$$\n$$=\\lim_{n\\to\\infty}n\\cdot\\frac{4n^2+10n+6-4n^2-20n-16}{4n^2+20n+16}=\\lim_{n\\to\\infty}\\frac{-10n^2-10n}{4n^2+20n+16}=-\\frac{10}{4}=-\\frac52<1.$$\nBy the Raabe-Duhamel Criterion it follows that the series $\\sum_{n=1}^{\\infty}\\frac{n!(n+3)!\\,4^n}{(2n+1)!}$ is divergent.\nWe obtained: the series is **convergent if $x\\in(\\frac14,\\infty)$** and **divergent if $x\\in(0,\\frac14]$**.",
+     "rubric": [
+      "6p: the limit of the ratio, $\\lim\\frac{x_{n+1}}{x_n}=\\frac{1}{4x}$",
+      "5p: Ratio Criterion: convergent for $x>\\frac14$, divergent for $x<\\frac14$, does not decide for $x=\\frac14$",
+      "6p: for $x=\\frac14$ the Raabe-Duhamel limit is $-\\frac52$",
+      "3p: $-\\frac52<1$, so divergent at $x=\\frac14$, and the final answer"
+     ],
+     "refs": [
+      "c2 p10",
+      "c2 p11",
+      "s3 p3",
+      "s3 p4",
+      "s3 p5"
+     ]
+    },
+    {
+     "id": "1b",
+     "points": 10,
+     "q": "Let $f:\\mathbb{R}\\to\\mathbb{R}$ be a continuous and non-constant function such that $f(x+1)=f(x)$ for any $x\\in\\mathbb{R}$. Show that the function $g:(0,1)\\to\\mathbb{R}$, $g(x)=f\\left(\\frac1x\\right)$, is continuous, but it is not uniformly continuous.",
+     "answer": "**$g$ is continuous.** Let $a\\in(0,1)$ and $(x_n)_n\\subset(0,1)$ such that $\\lim_{n\\to\\infty}x_n=a$. Hence $\\lim_{n\\to\\infty}\\frac{1}{x_n}=\\frac1a$.\n$$\\lim_{n\\to\\infty}g(x_n)=\\lim_{n\\to\\infty}f\\left(\\frac{1}{x_n}\\right)=f\\left(\\frac1a\\right)=g(a)\\quad(\\text{because }f\\text{ is continuous}),$$\nso $g$ is continuous at $a$. Because $a$ was chosen arbitrarily, it follows that $g$ is continuous on $(0,1)$.\n**$g$ is not uniformly continuous.** $f$ is non-constant $\\Rightarrow\\exists x,y\\in\\mathbb{R}$ such that $f(x)\\ne f(y)$.\nLet $x_n=\\frac{1}{x+n}$ and $y_n=\\frac{1}{y+n}$ $\\forall n\\ge n_0$, where $n_0\\in\\mathbb{N}$ is sufficiently large ($n_0\\ge\\max\\{|[x]|+2,|[y]|+2\\}$), so that $x+n>1$ and $y+n>1$, i.e. $x_n,y_n\\in(0,1)$.\n$$g(x_n)=f\\left(\\frac{1}{x_n}\\right)=f(x+n)=f((x+n-1)+1)=f(x+n-1)=f((x+n-2)+1)=f(x+n-2)=\\ldots=f(x)\\quad\\forall n\\ge n_0.$$\nAnalogously we obtain that $g(y_n)=f(y)$ $\\forall n\\ge n_0$.\nWe have $\\lim_{n\\to\\infty}(x_n-y_n)=0$ and $\\lim_{n\\to\\infty}(g(x_n)-g(y_n))=\\lim_{n\\to\\infty}(f(x)-f(y))=f(x)-f(y)\\ne0$.\nHence $g$ is **not uniformly continuous** (characterisation of uniform continuity with sequences).",
+     "rubric": [
+      "3p: $g$ is continuous (sequences, or composition of continuous functions)",
+      "2p: non-constant: there are $x,y$ with $f(x)\\ne f(y)$",
+      "3p: the sequences $x_n=\\frac{1}{x+n}$, $y_n=\\frac{1}{y+n}$ in $(0,1)$ for large $n$, with $g(x_n)=f(x)$ and $g(y_n)=f(y)$ by periodicity",
+      "2p: $x_n-y_n\\to0$ but $g(x_n)-g(y_n)\\to f(x)-f(y)\\ne0$, so $g$ is not uniformly continuous"
+     ],
+     "refs": [
+      "c5 p16",
+      "c6 p14",
+      "s7 p8",
+      "s7 p10"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "title": "Implicit function",
+   "points": 20,
+   "parts": [
+    {
+     "id": "2",
+     "points": 20,
+     "q": "Prove that the equation $5x^2+5y^2+5z^2-2xy-2xz-2yz-9=0$ defines in a neighborhood of $(1,1,1)$ the unique implicit function $z=z(x,y)$ and determine $\\frac{\\partial z}{\\partial x}(1,1)$, $\\frac{\\partial z}{\\partial y}(1,1)$, $dz(1,1)$.",
+     "answer": "Let $D=\\mathbb{R}^3$, $F:D\\to\\mathbb{R}$, $F(x,y,z)=5x^2+5y^2+5z^2-2xy-2xz-2yz-9$. $D=\\mathbb{R}^3$ is open, $(1,1,1)\\in D$.\n1) $F(1,1,1)=5+5+5-2-2-2-9=0$.\n2) $\\frac{\\partial F}{\\partial x}(x,y,z)=10x-2y-2z$, $\\frac{\\partial F}{\\partial y}(x,y,z)=10y-2x-2z$, $\\frac{\\partial F}{\\partial z}(x,y,z)=10z-2x-2y$ $\\forall(x,y,z)\\in\\mathbb{R}^3$.\nSince $\\frac{\\partial F}{\\partial x}$, $\\frac{\\partial F}{\\partial y}$ and $\\frac{\\partial F}{\\partial z}$ are continuous on $\\mathbb{R}^3$ and $\\mathbb{R}^3$ is open, it follows that $F$ is of class $C^1$ on $\\mathbb{R}^3$.\n3) $\\frac{\\partial F}{\\partial z}(1,1,1)=10-2-2=6\\ne0$.\nBy the Implicit Function Theorem, there exists $U$ an open neighborhood of $(1,1)$, there exists $V$ an open neighborhood of $1$ and there exists a unique function $z:U\\to V$ (the implicit function) such that:\na) $z(1,1)=1$.\nb) $F(x,y,z(x,y))=0$ $\\forall(x,y)\\in U$.\nc) $z$ is of class $C^1$ on $U$ and, $\\forall(x,y)\\in U$,\n$$\\frac{\\partial z}{\\partial x}(x,y)=-\\frac{\\frac{\\partial F}{\\partial x}(x,y,z(x,y))}{\\frac{\\partial F}{\\partial z}(x,y,z(x,y))},\\qquad\\frac{\\partial z}{\\partial y}(x,y)=-\\frac{\\frac{\\partial F}{\\partial y}(x,y,z(x,y))}{\\frac{\\partial F}{\\partial z}(x,y,z(x,y))}.$$\nHence, using $z(1,1)=1$,\n$$\\frac{\\partial z}{\\partial x}(1,1)=-\\frac{10\\cdot1-2\\cdot1-2z(1,1)}{10z(1,1)-2\\cdot1-2\\cdot1}=-\\frac{10-2-2}{10-2-2}=-1,$$\n$$\\frac{\\partial z}{\\partial y}(1,1)=-\\frac{10\\cdot1-2\\cdot1-2z(1,1)}{10z(1,1)-2\\cdot1-2\\cdot1}=-\\frac{10-2-2}{10-2-2}=-1.$$\nBecause $z$ is of class $C^1$ on $U$, it follows that $z$ is differentiable on $U$. Therefore $z$ is differentiable at $(1,1)$ and $dz(1,1):\\mathbb{R}^2\\to\\mathbb{R}$,\n$$dz(1,1)(u,v)=\\frac{\\partial z}{\\partial x}(1,1)u+\\frac{\\partial z}{\\partial y}(1,1)v=-u-v,$$\ni.e. $dz(1,1)=-dx-dy$.",
+     "rubric": [
+      "2p: define $F$ on the open set $\\mathbb{R}^3$ and check $F(1,1,1)=0$",
+      "5p: the three partial derivatives, continuous, so $F$ is of class $C^1$",
+      "2p: $\\frac{\\partial F}{\\partial z}(1,1,1)=6\\ne0$",
+      "3p: the Implicit Function Theorem named and its conclusion stated",
+      "5p: $\\frac{\\partial z}{\\partial x}(1,1)=-1$ and $\\frac{\\partial z}{\\partial y}(1,1)=-1$",
+      "3p: $dz(1,1)=-dx-dy$"
+     ],
+     "refs": [
+      "s12 p1",
+      "s12 p2",
+      "s12 p3",
+      "s12 p4",
+      "c10 p15",
+      "c10 p16",
+      "c10 p17"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "title": "Improper integrals and Gamma",
+   "points": 20,
+   "parts": [
+    {
+     "id": "3a",
+     "points": 10,
+     "q": "Calculate $$\\int_0^{\\infty}\\frac{\\operatorname{arctg}x}{1+x^2}\\,dx.$$",
+     "answer": "$$\\int_0^{\\infty}\\frac{\\operatorname{arctg}x}{1+x^2}\\,dx=\\int_0^{\\infty}(\\operatorname{arctg}x)'\\operatorname{arctg}x\\,dx=\\lim_{b\\to\\infty}\\int_0^b(\\operatorname{arctg}x)'\\operatorname{arctg}x\\,dx=\\lim_{b\\to\\infty}\\left.\\frac{\\operatorname{arctg}^2x}{2}\\right|_0^b$$\n$$=\\lim_{b\\to\\infty}\\frac12\\left(\\operatorname{arctg}^2b-\\operatorname{arctg}^20\\right)=\\frac12\\cdot\\left(\\frac{\\pi}{2}\\right)^2=\\frac{\\pi^2}{8}.$$\nThe integral is convergent and equals $\\frac{\\pi^2}{8}$.",
+     "rubric": [
+      "3p: the improper integral written as $\\lim_{b\\to\\infty}\\int_0^b$",
+      "4p: the antiderivative $\\frac{\\operatorname{arctg}^2x}{2}$",
+      "3p: the limit, $\\frac{\\pi^2}{8}$"
+     ],
+     "refs": [
+      "c11 p20",
+      "c11 p21",
+      "c11 p30"
+     ]
+    },
+    {
+     "id": "3b",
+     "points": 10,
+     "q": "Using the $\\Gamma$ function, if necessary, determine $$\\int_0^{\\infty}x^6e^{-x^2}\\,dx.$$",
+     "answer": "Substitution: $x^2=t\\Rightarrow x=\\sqrt t$; $2x\\,dx=dt\\Rightarrow dx=\\frac{1}{2\\sqrt t}\\,dt$; $x=0\\Rightarrow t=0$; $x\\to\\infty\\Rightarrow t\\to\\infty$.\n$$\\int_0^{\\infty}x^6e^{-x^2}\\,dx=\\int_0^{\\infty}\\left(t^{\\frac12}\\right)^6e^{-t}\\cdot\\frac{t^{-\\frac12}}{2}\\,dt=\\frac12\\int_0^{\\infty}t^{3-\\frac12}e^{-t}\\,dt=\\frac12\\int_0^{\\infty}t^{\\frac52}e^{-t}\\,dt=\\frac12\\int_0^{\\infty}t^{\\frac72-1}e^{-t}\\,dt=\\frac12\\Gamma\\left(\\frac72\\right).$$\nWe use $\\Gamma(1+x)=x\\Gamma(x)$ and $\\Gamma\\left(\\frac12\\right)=\\sqrt\\pi$:\n$$\\frac12\\Gamma\\left(1+\\frac52\\right)=\\frac12\\cdot\\frac52\\Gamma\\left(\\frac52\\right)=\\frac54\\Gamma\\left(1+\\frac32\\right)=\\frac54\\cdot\\frac32\\Gamma\\left(\\frac32\\right)=\\frac{15}{8}\\Gamma\\left(1+\\frac12\\right)=\\frac{15}{8}\\cdot\\frac12\\Gamma\\left(\\frac12\\right)=\\frac{15\\sqrt\\pi}{16}.$$",
+     "rubric": [
+      "3p: the substitution $t=x^2$ with $dx=\\frac{1}{2\\sqrt t}dt$ and the new limits",
+      "3p: the integral equals $\\frac12\\Gamma\\left(\\frac72\\right)$",
+      "3p: reduction with $\\Gamma(1+x)=x\\Gamma(x)$ to $\\Gamma\\left(\\frac12\\right)=\\sqrt\\pi$",
+      "1p: the result $\\frac{15\\sqrt\\pi}{16}$"
+     ],
+     "refs": [
+      "c11 p28",
+      "c11 p29"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "title": "Double integral",
+   "points": 20,
+   "parts": [
+    {
+     "id": "4",
+     "points": 20,
+     "q": "Calculate $$\\iint_A(xy+2y)\\,dx\\,dy,$$ where $A=\\{(x,y)\\in\\mathbb{R}^2\\mid y\\ge0,\\ x\\le y^2,\\ x\\ge-y^2,\\ y\\le x+2,\\ y\\le2-x\\}$.",
+     "answer": "(The official solution starts with a drawing: $A$ lies above the origin, between the parabolas $x=-y^2$ and $x=y^2$, under the lines $y=x+2$ and $y=2-x$, which meet at $(0,2)$.)\nWe determine the intersection points between the parabola $x=-y^2$ and the line $y=x+2$, and between the parabola $x=y^2$ and the line $y=2-x$.\n$x=-y^2$, $y=x+2$ $\\iff$ $x=-y^2$, $y^2+y-2=0$. $\\Delta=1+8=9$, so $y_1=\\frac{-1+3}{2}=1\\Rightarrow x_1=-1$ and $y_2=\\frac{-1-3}{2}=-2\\Rightarrow x_2=-4$.\n$x=y^2$, $y=2-x$ $\\iff$ $x=y^2$, $y^2+y-2=0$. We obtain $y_3=1\\Rightarrow x_3=1$ and $y_4=-2\\Rightarrow x_4=4$.\nSince $y\\ge0$, only $(-1,1)$ and $(1,1)$ count, and we cut $A$ along $y=1$.\nLet $A_1=\\{(x,y)\\in\\mathbb{R}^2\\mid y\\in[0,1],\\ -y^2\\le x\\le y^2\\}$ and $\\varphi,\\psi:[0,1]\\to\\mathbb{R}$, $\\varphi(y)=-y^2$, $\\psi(y)=y^2$. $\\varphi$ and $\\psi$ are continuous, so $A_1$ is a Jordan measurable and compact set.\nLet $A_2=\\{(x,y)\\in\\mathbb{R}^2\\mid y\\in[1,2],\\ y-2\\le x\\le2-y\\}$ and $\\theta,\\eta:[1,2]\\to\\mathbb{R}$, $\\theta(y)=y-2$, $\\eta(y)=2-y$. $\\theta$ and $\\eta$ are continuous, so $A_2$ is a Jordan measurable and compact set.\n$A=A_1\\cup A_2$ and $\\mu(A_1\\cap A_2)=0$. Let $f:A\\to\\mathbb{R}$, $f(x,y)=xy+2y$. $f$ is continuous. By Fubini's theorem:\n$$\\iint_A(xy+2y)\\,dx\\,dy=\\iint_{A_1}(xy+2y)\\,dx\\,dy+\\iint_{A_2}(xy+2y)\\,dx\\,dy=\\int_0^1\\left(\\int_{-y^2}^{y^2}(xy+2y)\\,dx\\right)dy+\\int_1^2\\left(\\int_{y-2}^{2-y}(xy+2y)\\,dx\\right)dy$$\n$$=\\int_0^1\\left(\\left.\\frac{x^2}{2}y\\right|_{x=-y^2}^{x=y^2}+\\left.2yx\\right|_{x=-y^2}^{x=y^2}\\right)dy+\\int_1^2\\left(\\left.\\frac{x^2}{2}y\\right|_{x=y-2}^{x=2-y}+\\left.2yx\\right|_{x=y-2}^{x=2-y}\\right)dy$$\n$$=\\int_0^12y(y^2+y^2)\\,dy+\\int_1^22y(2-y-y+2)\\,dy=4\\int_0^1y^3\\,dy+8\\int_1^2y\\,dy-4\\int_1^2y^2\\,dy$$\n$$=\\left.4\\frac{y^4}{4}\\right|_0^1+\\left.8\\frac{y^2}{2}\\right|_1^2-\\left.4\\frac{y^3}{3}\\right|_1^2=1+12-\\frac{28}{3}=\\frac{39-28}{3}=\\frac{11}{3}.$$",
+     "rubric": [
+      "4p: the intersection points $(-1,1)$ and $(1,1)$",
+      "5p: $A=A_1\\cup A_2$ cut at $y=1$, with the right bounds for $x$ on each piece",
+      "3p: continuous bounds, so $A_1,A_2$ are compact and Jordan measurable, $\\mu(A_1\\cap A_2)=0$, $f$ continuous (Fubini applies)",
+      "5p: the inner integrals: $4y^3$ on $[0,1]$ and $2y(4-2y)$ on $[1,2]$",
+      "3p: the final result $\\frac{11}{3}$"
+     ],
+     "refs": [
+      "c12 p17",
+      "c12 p19",
+      "c12 p20",
+      "c12 p23"
+     ]
+    }
+   ]
+  }
+ ]
+}

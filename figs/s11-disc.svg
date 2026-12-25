@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" font-family="Helvetica, Arial, sans-serif">
+<title>Signs of x^4 - y^4 in a disc around the origin</title>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#1f2937"/></marker></defs>
+<rect width="400" height="300" fill="#fff"/>
+<path d="M200 150 L267.2 82.8 A95 95 0 0 1 267.2 217.2 Z" fill="#dbeafe"/>
+<path d="M200 150 L132.8 217.2 A95 95 0 0 1 132.8 82.8 Z" fill="#dbeafe"/>
+<path d="M200 150 L132.8 82.8 A95 95 0 0 1 267.2 82.8 Z" fill="#ffedd5"/>
+<path d="M200 150 L267.2 217.2 A95 95 0 0 1 132.8 217.2 Z" fill="#ffedd5"/>
+<circle cx="200" cy="150" r="95" fill="none" stroke="#1f2937" stroke-width="1.6"/>
+<line x1="60" y1="150" x2="345" y2="150" stroke="#1f2937" stroke-width="1.6" marker-end="url(#ah)"/>
+<line x1="200" y1="282" x2="200" y2="18" stroke="#1f2937" stroke-width="1.6" marker-end="url(#ah)"/>
+<text x="352" y="155" fill="#1f2937" font-size="16" text-anchor="start" font-style="italic">x</text>
+<text x="212" y="26" fill="#1f2937" font-size="16" text-anchor="start" font-style="italic">y</text>
+<text x="189" y="168" fill="#1f2937" font-size="14" text-anchor="middle" >O</text>
+<circle cx="250" cy="150" r="4.5" fill="#1d4ed8"/><circle cx="200" cy="100" r="4.5" fill="#c2410c"/>
+<text x="262" y="137" fill="#1d4ed8" font-size="14" text-anchor="middle" >f &gt; 0</text>
+<text x="138" y="137" fill="#1d4ed8" font-size="14" text-anchor="middle" >f &gt; 0</text>
+<text x="228" y="88" fill="#c2410c" font-size="14" text-anchor="middle" >f &lt; 0</text>
+<text x="228" y="222" fill="#c2410c" font-size="14" text-anchor="middle" >f &lt; 0</text>
+</svg>

@@ -1,0 +1,185 @@
+{
+ "id": "model-03",
+ "title": "Model-style exam 3",
+ "kind": "practice",
+ "style": "model",
+ "focus": "Structure of the February and September 2026 papers: a uniform continuity proof, set of convergence of a power series, the continuity / partial derivatives / differentiability question, $\\Gamma$ and $B$, double integral over a triangle. Points are the real ones times 10; the missing 10 are ex officio (add 10 to your score). No materials or calculators, like at the exam.",
+ "minutes": 120,
+ "total": 90,
+ "subjects": [
+  {
+   "n": 1,
+   "title": "Uniform continuity proof",
+   "points": 10,
+   "parts": [
+    {
+     "id": "1",
+     "points": 10,
+     "q": "Let $f:\\mathbb{R}\\to\\mathbb{R}$ be a uniformly continuous function and let $g:\\mathbb{R}\\to\\mathbb{R}$, $g(x)=\\sqrt{1+f^2(x)}$. Prove that the function $g$ is uniformly continuous.",
+     "answer": "For $a,b\\in\\mathbb{R}$:\n$$\\left|\\sqrt{1+a^2}-\\sqrt{1+b^2}\\right|=\\frac{|a^2-b^2|}{\\sqrt{1+a^2}+\\sqrt{1+b^2}}\\le|a-b|\\cdot\\frac{|a|+|b|}{\\sqrt{1+a^2}+\\sqrt{1+b^2}}\\le|a-b|,$$\nbecause $|a|\\le\\sqrt{1+a^2}$ and $|b|\\le\\sqrt{1+b^2}$. (Also by Lagrange's theorem: the derivative $\\frac{t}{\\sqrt{1+t^2}}$ has absolute value less than 1.)\nLet $\\varepsilon>0$. $f$ is uniformly continuous, so there is $\\delta_\\varepsilon>0$ such that $|f(x)-f(y)|<\\varepsilon$ for all $x,y\\in\\mathbb{R}$ with $|x-y|<\\delta_\\varepsilon$. For the same $x,y$:\n$$|g(x)-g(y)|\\le|f(x)-f(y)|<\\varepsilon.$$\nSo $g$ is uniformly continuous.",
+     "rubric": [
+      "5p: proves $|\\sqrt{1+a^2}-\\sqrt{1+b^2}|\\le|a-b|$ (conjugate or Lagrange)",
+      "3p: writes the definition (or the sequence characterisation) for $f$",
+      "2p: transfers it to $g$ and concludes"
+     ],
+     "refs": [
+      "c6 p12",
+      "c6 p14",
+      "c6 p3"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "title": "Power series",
+   "points": 20,
+   "parts": [
+    {
+     "id": "2",
+     "points": 20,
+     "q": "Determine the set of convergence of the power series $\\displaystyle\\sum_{n=1}^{\\infty}\\frac{(-1)^n}{4^n(\\sqrt n+2)}\\cdot(x-3)^n$.",
+     "answer": "Let $y=x-3$: $\\sum_{n\\ge1}a_ny^n$ with $a_n=\\frac{(-1)^n}{4^n(\\sqrt n+2)}$.\n$$\\lim_{n\\to\\infty}\\frac{|a_{n+1}|}{|a_n|}=\\lim_{n\\to\\infty}\\frac{\\sqrt n+2}{4(\\sqrt{n+1}+2)}=\\frac14\\ \\Rightarrow\\ R=4.$$\nLet $B$ be the set of convergence in $y$. By Abel's First Theorem $(-4,4)\\subseteq B\\subseteq[-4,4]$.\n**$y=4$**: the series is $\\sum(-1)^n\\frac1{\\sqrt n+2}$. The sequence $\\frac1{\\sqrt n+2}$ is decreasing with limit 0, so by the **Leibniz Criterion** it is convergent: $4\\in B$.\n**$y=-4$**: the series is $\\sum\\frac1{\\sqrt n+2}$. $\\lim_{n\\to\\infty}\\frac{\\frac1{\\sqrt n+2}}{\\frac1{\\sqrt n}}=1\\in(0,\\infty)$ and $\\sum\\frac1{n^{1/2}}$ is divergent ($\\frac12\\le1$), so by the **Comparison Criterion with limits** it is divergent: $-4\\notin B$.\nSo $B=(-4,4]$. $x=y+3$, therefore the set of convergence is $A=(-1,7]$.",
+     "rubric": [
+      "2p: substitution $y=x-3$ and the coefficients",
+      "5p: radius of convergence $R=4$",
+      "2p: $(-4,4)\\subseteq B\\subseteq[-4,4]$ (Abel)",
+      "4p: $y=4$: convergent by Leibniz, hypotheses checked",
+      "4p: $y=-4$: divergent by comparison with $\\sum\\frac1{\\sqrt n}$",
+      "3p: back to $x$: $A=(-1,7]$"
+     ],
+     "refs": [
+      "c7 p17",
+      "c7 p18",
+      "c2 p13",
+      "c2 p15",
+      "s9 p8",
+      "s9 p9",
+      "s9 p10"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "title": "Continuity, partial derivatives, differentiability",
+   "points": 20,
+   "parts": [
+    {
+     "id": "3a",
+     "points": 5,
+     "q": "Let $f:\\mathbb{R}^2\\to\\mathbb{R}$, $f(x,y)=\\begin{cases}\\dfrac{x^2y^3}{\\sqrt{x^8+y^8}}, & (x,y)\\neq(0,0)\\\\ 0, & (x,y)=(0,0).\\end{cases}$\nStudy the continuity of the function $f$.",
+     "answer": "$f$ is continuous on $\\mathbb{R}^2\\setminus\\{(0,0)\\}$ (operations with elementary functions). We study the continuity at $(0,0)$. Let $(x,y)\\neq(0,0)$.\nFrom $\\frac{x^8+y^8}2\\ge\\sqrt{x^8y^8}=x^4y^4$ we get $\\sqrt{x^8+y^8}\\ge\\sqrt2\\,x^2y^2$, so $\\frac{x^2y^2}{\\sqrt{x^8+y^8}}\\le\\frac1{\\sqrt2}$ and\n$$|f(x,y)-f(0,0)|=|y|\\cdot\\frac{x^2y^2}{\\sqrt{x^8+y^8}}\\le\\frac{|y|}{\\sqrt2}\\xrightarrow[(x,y)\\to(0,0)]{}0.$$\nSo $f$ is continuous at $(0,0)$, hence on $\\mathbb{R}^2$.",
+     "rubric": [
+      "1p: continuous away from the origin (elementary functions)",
+      "3p: a correct upper bound of $|f(x,y)-f(0,0)|$, justified",
+      "1p: the bound tends to 0, so $f$ is continuous on $\\mathbb{R}^2$"
+     ],
+     "refs": [
+      "c8 p23",
+      "s10 p1",
+      "s11 p2"
+     ]
+    },
+    {
+     "id": "3b",
+     "points": 10,
+     "q": "For the function $f$ from part a), determine $\\frac{\\partial f}{\\partial x}$ and $\\frac{\\partial f}{\\partial y}$.",
+     "answer": "Let $(x,y)\\neq(0,0)$. By the quotient rule:\n$$\\frac{\\partial f}{\\partial x}(x,y)=\\frac{2xy^3\\sqrt{x^8+y^8}-x^2y^3\\cdot\\frac{8x^7}{2\\sqrt{x^8+y^8}}}{x^8+y^8}=\\frac{2xy^3(y^8-x^8)}{(x^8+y^8)\\sqrt{x^8+y^8}}$$\n$$\\frac{\\partial f}{\\partial y}(x,y)=\\frac{3x^2y^2\\sqrt{x^8+y^8}-x^2y^3\\cdot\\frac{8y^7}{2\\sqrt{x^8+y^8}}}{x^8+y^8}=\\frac{x^2y^2(3x^8-y^8)}{(x^8+y^8)\\sqrt{x^8+y^8}}$$\nAt $(0,0)$ we use the definition:\n$\\frac{\\partial f}{\\partial x}(0,0)=\\lim_{t\\to0}\\frac{f(t,0)-f(0,0)}{t}=\\lim_{t\\to0}\\frac{0-0}{t}=0$ and $\\frac{\\partial f}{\\partial y}(0,0)=\\lim_{t\\to0}\\frac{f(0,t)-f(0,0)}{t}=\\lim_{t\\to0}\\frac{0-0}{t}=0$.",
+     "rubric": [
+      "3p: $\\frac{\\partial f}{\\partial x}$ for $(x,y)\\neq(0,0)$ (any equivalent form)",
+      "3p: $\\frac{\\partial f}{\\partial y}$ for $(x,y)\\neq(0,0)$ (any equivalent form)",
+      "2p: $\\frac{\\partial f}{\\partial x}(0,0)$ from the definition",
+      "2p: $\\frac{\\partial f}{\\partial y}(0,0)$ from the definition"
+     ],
+     "refs": [
+      "c8 p13",
+      "s10 p2",
+      "s11 p3"
+     ]
+    },
+    {
+     "id": "3c",
+     "points": 5,
+     "q": "Study the differentiability of the function $f$ from part a).",
+     "answer": "$\\frac{\\partial f}{\\partial x}$ and $\\frac{\\partial f}{\\partial y}$ are continuous on $\\mathbb{R}^2\\setminus\\{(0,0)\\}$, which is open, so $f$ is differentiable on $\\mathbb{R}^2\\setminus\\{(0,0)\\}$.\nAt $(0,0)$: if $f$ were differentiable, then $df(0,0)(u,v)=0\\cdot u+0\\cdot v=0$. So $f$ is differentiable at $(0,0)$ if and only if\n$$\\lim_{(x,y)\\to(0,0)}\\frac{f(x,y)-f(0,0)-0}{\\|(x,y)\\|}=\\lim_{(x,y)\\to(0,0)}\\frac{x^2y^3}{\\sqrt{x^8+y^8}\\,\\sqrt{x^2+y^2}}=0.$$\nChoose $(x_n,y_n)=\\left(\\frac1n,\\frac1n\\right)\\to(0,0)$. The quotient is\n$$\\frac{\\frac1{n^5}}{\\sqrt{\\frac2{n^8}}\\cdot\\sqrt{\\frac2{n^2}}}=\\frac{\\frac1{n^5}}{\\frac2{n^5}}=\\frac12\\not\\to0.$$\nSo $f$ is **not differentiable at $(0,0)$**; it is differentiable exactly on $\\mathbb{R}^2\\setminus\\{(0,0)\\}$.",
+     "rubric": [
+      "1p: differentiable on $\\mathbb{R}^2\\setminus\\{(0,0)\\}$ (continuous partial derivatives, open set)",
+      "2p: the only candidate for $df(0,0)$ and the limit that has to be studied",
+      "2p: a sequence such as $(\\frac1n,\\frac1n)$ gives the limit $\\frac12\\neq0$, so $f$ is not differentiable at $(0,0)$"
+     ],
+     "refs": [
+      "c8 p14",
+      "c8 p19",
+      "s10 p4",
+      "s11 p6",
+      "s10 p5"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "title": "Gamma and Beta",
+   "points": 20,
+   "parts": [
+    {
+     "id": "4a",
+     "points": 10,
+     "q": "Using, if necessary, the functions $\\Gamma$ and $B$, determine $\\displaystyle\\int_0^{\\infty}x^9e^{-x^4}\\,dx$.",
+     "answer": "Substitution $x^4=t$: $x=t^{\\frac14}$, $dx=\\frac14t^{-\\frac34}dt$, $x=0\\Rightarrow t=0$, $x\\to\\infty\\Rightarrow t\\to\\infty$.\n$$\\int_0^\\infty x^9e^{-x^4}dx=\\frac14\\int_0^\\infty t^{\\frac94-\\frac34}e^{-t}dt=\\frac14\\int_0^\\infty t^{\\frac52-1}e^{-t}dt=\\frac14\\Gamma\\!\\left(\\frac52\\right).$$\n$\\Gamma\\left(\\frac52\\right)=\\frac32\\Gamma\\left(\\frac32\\right)=\\frac32\\cdot\\frac12\\Gamma\\left(\\frac12\\right)=\\frac{3\\sqrt\\pi}4$. Result: $\\frac{3\\sqrt\\pi}{16}$.",
+     "rubric": [
+      "4p: substitution $t=x^4$ with $dx$ and the limits",
+      "3p: $\\frac14\\Gamma(\\frac52)$",
+      "3p: $\\Gamma(\\frac52)=\\frac{3\\sqrt\\pi}4$, result $\\frac{3\\sqrt\\pi}{16}$"
+     ],
+     "refs": [
+      "c11 p28",
+      "c11 p29"
+     ]
+    },
+    {
+     "id": "4b",
+     "points": 10,
+     "q": "Using, if necessary, the functions $\\Gamma$ and $B$, determine $\\displaystyle\\int_0^4\\frac{x^2}{\\sqrt{4-x}}\\,dx$.",
+     "answer": "Substitution $x=4t$, $dx=4\\,dt$, $x=0\\Rightarrow t=0$, $x=4\\Rightarrow t=1$; $\\sqrt{4-4t}=2\\sqrt{1-t}$.\n$$\\int_0^4\\frac{x^2}{\\sqrt{4-x}}dx=\\int_0^1\\frac{16t^2}{2(1-t)^{\\frac12}}\\cdot4\\,dt=32\\int_0^1t^{3-1}(1-t)^{\\frac12-1}dt=32\\,B\\!\\left(3,\\frac12\\right).$$\n$$B\\!\\left(3,\\frac12\\right)=\\frac{\\Gamma(3)\\Gamma(\\frac12)}{\\Gamma(\\frac72)}=\\frac{2\\sqrt\\pi}{\\frac52\\cdot\\frac32\\cdot\\frac12\\sqrt\\pi}=\\frac{2}{\\frac{15}8}=\\frac{16}{15}.$$\nResult: $32\\cdot\\frac{16}{15}=\\frac{512}{15}$.",
+     "rubric": [
+      "4p: substitution $x=4t$ with $dx$ and the limits",
+      "3p: $32\\,B(3,\\frac12)$",
+      "3p: $B(3,\\frac12)=\\frac{16}{15}$ through $\\Gamma$, result $\\frac{512}{15}$"
+     ],
+     "refs": [
+      "c11 p28",
+      "c11 p29"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "title": "Double integral",
+   "points": 20,
+   "parts": [
+    {
+     "id": "5",
+     "points": 20,
+     "q": "Calculate $\\displaystyle\\iint_Axy\\,dx\\,dy$, where $A$ is the planar set bounded by the triangle $BCD$, $B(0,0)$, $C(3,1)$, $D(1,3)$.",
+     "answer": "The sides: $BC$: $y=\\frac x3$; $BD$: $y=3x$; $CD$: $y=4-x$. We split at $x=1$ (the vertex $D$):\n$A_1=\\{x\\in[0,1],\\ \\frac x3\\le y\\le3x\\}$, $A_2=\\{x\\in[1,3],\\ \\frac x3\\le y\\le4-x\\}$, $A=A_1\\cup A_2$.\nThe bounding functions are continuous, so $A_1,A_2$ are Jordan measurable and compact; $\\mu(A_1\\cap A_2)=0$; $f(x,y)=xy$ is continuous. By Fubini:\n$$\\iint_{A_1}xy=\\int_0^1\\frac x2\\left(9x^2-\\frac{x^2}9\\right)dx=\\frac{40}9\\int_0^1x^3dx=\\frac{10}9.$$\n$$\\iint_{A_2}xy=\\int_1^3\\frac x2\\left((4-x)^2-\\frac{x^2}9\\right)dx=\\int_1^3\\left(8x-4x^2+\\frac49x^3\\right)dx=32-\\frac{104}3+\\frac{80}9=\\frac{56}9.$$\n$$\\iint_Axy\\,dx\\,dy=\\frac{10}9+\\frac{56}9=\\frac{66}9=\\frac{22}3.$$",
+     "rubric": [
+      "5p: equations of the three sides",
+      "4p: splits the triangle correctly, measurable and compact sets, continuous $f$",
+      "4p: integral over $A_1$ is $\\frac{10}9$",
+      "5p: integral over $A_2$ is $\\frac{56}9$",
+      "2p: result $\\frac{22}3$"
+     ],
+     "refs": [
+      "c12 p17",
+      "c12 p19",
+      "c12 p22",
+      "c12 p23"
+     ]
+    }
+   ]
+  }
+ ]
+}

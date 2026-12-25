@@ -1,0 +1,147 @@
+{
+ "id": "model-01",
+ "title": "Model-style exam 1",
+ "kind": "practice",
+ "style": "model",
+ "focus": "Structure of the official exam model: series with a parameter, a uniform continuity proof, implicit function, improper integral and $\\Gamma$, double integral over a region that must be split. Points are the real ones times 10; the missing 10 are ex officio (add 10 to your score). No materials or calculators, like at the exam.",
+ "minutes": 120,
+ "total": 90,
+ "subjects": [
+  {
+   "n": 1,
+   "title": "Series and uniform continuity",
+   "points": 30,
+   "parts": [
+    {
+     "id": "1a",
+     "points": 20,
+     "q": "Study the convergence of the series $\\displaystyle\\sum_{n=1}^{\\infty}\\frac{(2n)!}{n!\\,(n+1)!}\\,x^n$ depending on the parameter values $x\\in(0,\\infty)$.",
+     "answer": "Let $x_n=\\frac{(2n)!}{n!(n+1)!}x^n>0$ for all $n\\in\\mathbb{N}^{\\ast}$.\n$$\\lim_{n\\to\\infty}\\frac{x_{n+1}}{x_n}=\\lim_{n\\to\\infty}\\frac{(2n+1)(2n+2)}{(n+1)(n+2)}\\,x=\\lim_{n\\to\\infty}\\frac{2(2n+1)}{n+2}\\,x=4x.$$\nBy the **Ratio Criterion**:\n1. If $4x<1$, i.e. $x\\in(0,\\frac14)$, the series is convergent.\n2. If $4x>1$, i.e. $x\\in(\\frac14,\\infty)$, the series is divergent.\n3. If $x=\\frac14$, the criterion does not decide.\nFor $x=\\frac14$: $\\frac{x_n}{x_{n+1}}=\\frac{4(n+2)}{2(2n+1)}=\\frac{2n+4}{2n+1}$, so\n$$\\lim_{n\\to\\infty}n\\left(\\frac{x_n}{x_{n+1}}-1\\right)=\\lim_{n\\to\\infty}\\frac{3n}{2n+1}=\\frac32>1.$$\nBy the **Raabe-Duhamel Criterion** the series is convergent for $x=\\frac14$.\nResult: convergent for $x\\in(0,\\frac14]$, divergent for $x\\in(\\frac14,\\infty)$.",
+     "rubric": [
+      "6p: $\\lim\\frac{x_{n+1}}{x_n}=4x$",
+      "5p: Ratio Criterion: convergent for $x<\\frac14$, divergent for $x>\\frac14$, no decision at $x=\\frac14$",
+      "7p: Raabe-Duhamel at $x=\\frac14$: the limit is $\\frac32>1$, convergent",
+      "2p: final answer: convergent if and only if $x\\in(0,\\frac14]$"
+     ],
+     "refs": [
+      "c2 p10",
+      "c2 p11",
+      "s3 p3",
+      "s3 p4",
+      "s3 p5"
+     ]
+    },
+    {
+     "id": "1b",
+     "points": 10,
+     "q": "Let $f:\\mathbb{R}\\to\\mathbb{R}$ be a continuous and non-constant function such that $f(x+2)=f(x)$ for any $x\\in\\mathbb{R}$. Show that the function $g:[0,\\infty)\\to\\mathbb{R}$, $g(x)=f(x^2)$, is continuous, but it is not uniformly continuous.",
+     "answer": "**Continuity.** Let $a\\in[0,\\infty)$ and $(x_n)_n\\subset[0,\\infty)$ with $x_n\\to a$. Then $x_n^2\\to a^2$ and, since $f$ is continuous, $g(x_n)=f(x_n^2)\\to f(a^2)=g(a)$. So $g$ is continuous at every $a$.\n**Not uniformly continuous.** $f$ is non-constant, so there are $p,q\\in\\mathbb{R}$ with $f(p)\\neq f(q)$. For $n\\geq n_0$, with $n_0$ large enough that $p+2n>0$ and $q+2n>0$, let\n$$x_n=\\sqrt{p+2n},\\qquad y_n=\\sqrt{q+2n}.$$\nThen $x_n-y_n=\\frac{p-q}{\\sqrt{p+2n}+\\sqrt{q+2n}}\\to0$.\nUsing $f(x+2)=f(x)$ repeatedly: $g(x_n)=f(p+2n)=f(p)$ and $g(y_n)=f(q+2n)=f(q)$.\nSo $g(x_n)-g(y_n)=f(p)-f(q)\\neq0$ for all $n\\ge n_0$, and the difference does not tend to 0. By the characterisation with sequences, $g$ is not uniformly continuous.",
+     "rubric": [
+      "3p: $g$ is continuous (composition or sequences)",
+      "3p: chooses $x_n=\\sqrt{p+2n}$, $y_n=\\sqrt{q+2n}$ with $f(p)\\neq f(q)$ (or an equivalent pair)",
+      "2p: shows $x_n-y_n\\to0$",
+      "2p: $g(x_n)-g(y_n)=f(p)-f(q)\\not\\to0$, conclusion"
+     ],
+     "refs": [
+      "c5 p16",
+      "c6 p14",
+      "s7 p10"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "title": "Implicit function",
+   "points": 20,
+   "parts": [
+    {
+     "id": "2",
+     "points": 20,
+     "q": "Prove that the equation $z^3+2xz-y^2+xy-1=0$ defines in a neighborhood of $(1,2,1)$ the unique implicit function $z=z(x,y)$ and determine $\\frac{\\partial z}{\\partial x}(1,2)$, $\\frac{\\partial z}{\\partial y}(1,2)$, $dz(1,2)$.",
+     "answer": "Let $D=\\mathbb{R}^3$ and $F:D\\to\\mathbb{R}$, $F(x,y,z)=z^3+2xz-y^2+xy-1$. $D$ is open and $(1,2,1)\\in D$.\n1) $F(1,2,1)=1+2-4+2-1=0$.\n2) $\\frac{\\partial F}{\\partial x}=2z+y$, $\\frac{\\partial F}{\\partial y}=-2y+x$, $\\frac{\\partial F}{\\partial z}=3z^2+2x$ for all $(x,y,z)\\in\\mathbb{R}^3$. They are continuous on the open set $\\mathbb{R}^3$, so $F$ is of class $C^1$.\n3) $\\frac{\\partial F}{\\partial z}(1,2,1)=5\\neq 0$.\nBy the **Implicit Function Theorem** there are an open neighborhood $U$ of $(1,2)$, an open neighborhood $V$ of $1$ and a unique function $z:U\\to V$ such that:\na) $z(1,2)=1$; b) $F(x,y,z(x,y))=0$ for all $(x,y)\\in U$; c) $z$ is of class $C^1$ on $U$ and\n$$\\frac{\\partial z}{\\partial x}(x,y)=-\\frac{\\frac{\\partial F}{\\partial x}(x,y,z(x,y))}{\\frac{\\partial F}{\\partial z}(x,y,z(x,y))},\\qquad \\frac{\\partial z}{\\partial y}(x,y)=-\\frac{\\frac{\\partial F}{\\partial y}(x,y,z(x,y))}{\\frac{\\partial F}{\\partial z}(x,y,z(x,y))}.$$\nAt the point: $\\frac{\\partial F}{\\partial x}(1,2,1)=4$ and $\\frac{\\partial F}{\\partial y}(1,2,1)=(-3)$, hence\n$\\frac{\\partial z}{\\partial x}(1,2)=-\\frac{4}{5}=-\\frac45$ and $\\frac{\\partial z}{\\partial y}(1,2)=-\\frac{(-3)}{5}=\\frac35$.\n$z$ is of class $C^1$ on $U$, so it is differentiable at $(1,2)$ and $dz(1,2)=-\\frac45\\,dx+\\frac35\\,dy$.",
+     "rubric": [
+      "3p: defines $F$ on an open set and checks $F(1,2,1)=0$",
+      "4p: the three partial derivatives of $F$, continuous, so $F$ is of class $C^1$",
+      "3p: $\\frac{\\partial F}{\\partial z}(1,2,1)=5\\neq 0$",
+      "3p: applies the Implicit Function Theorem (existence, uniqueness, class $C^1$, formulas)",
+      "5p: $\\frac{\\partial z}{\\partial x}(1,2)=-\\frac45$ (2.5p) and $\\frac{\\partial z}{\\partial y}(1,2)=\\frac35$ (2.5p)",
+      "2p: $dz(1,2)=-\\frac45\\,dx+\\frac35\\,dy$"
+     ],
+     "refs": [
+      "c10 p15",
+      "c10 p17",
+      "s12 p1",
+      "s12 p2",
+      "s12 p3",
+      "s12 p4"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "title": "Improper integrals",
+   "points": 20,
+   "parts": [
+    {
+     "id": "3a",
+     "points": 10,
+     "q": "Calculate $\\displaystyle\\int_0^{\\infty}\\frac{e^x}{1+e^{2x}}\\,dx$.",
+     "answer": "Since $(\\operatorname{arctg}(e^x))'=\\frac{e^x}{1+e^{2x}}$:\n$$\\int_0^{\\infty}\\frac{e^x}{1+e^{2x}}\\,dx=\\lim_{b\\to\\infty}\\int_0^b\\frac{e^x}{1+e^{2x}}\\,dx=\\lim_{b\\to\\infty}\\left(\\operatorname{arctg}(e^b)-\\operatorname{arctg}1\\right)=\\frac{\\pi}{2}-\\frac{\\pi}{4}=\\frac{\\pi}{4}.$$",
+     "rubric": [
+      "3p: writes the improper integral as a limit",
+      "4p: antiderivative $\\operatorname{arctg}(e^x)$ (or the substitution $t=e^x$)",
+      "3p: limit and result $\\frac{\\pi}{4}$"
+     ],
+     "refs": [
+      "c11 p20",
+      "c11 p21",
+      "c11 p30"
+     ]
+    },
+    {
+     "id": "3b",
+     "points": 10,
+     "q": "Using the $\\Gamma$ function, if necessary, determine $\\displaystyle\\int_0^{\\infty}\\sqrt{x}\\;e^{-x^3}\\,dx$.",
+     "answer": "Substitution $x^3=t$, so $x=t^{\\frac13}$, $dx=\\frac13t^{-\\frac23}dt$; $x=0\\Rightarrow t=0$, $x\\to\\infty\\Rightarrow t\\to\\infty$. Also $\\sqrt x=t^{\\frac16}$.\n$$\\int_0^{\\infty}\\sqrt x\\,e^{-x^3}dx=\\frac13\\int_0^{\\infty}t^{\\frac16-\\frac23}e^{-t}dt=\\frac13\\int_0^{\\infty}t^{\\frac12-1}e^{-t}dt=\\frac13\\,\\Gamma\\!\\left(\\frac12\\right)=\\frac{\\sqrt\\pi}{3}.$$",
+     "rubric": [
+      "4p: substitution $t=x^3$ with $dx$ and the limits",
+      "4p: recognises $\\frac13\\Gamma(\\frac12)$",
+      "2p: $\\Gamma(\\frac12)=\\sqrt\\pi$, result $\\frac{\\sqrt\\pi}{3}$"
+     ],
+     "refs": [
+      "c11 p28",
+      "c11 p29"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "title": "Double integral",
+   "points": 20,
+   "parts": [
+    {
+     "id": "4",
+     "points": 20,
+     "q": "Calculate $\\displaystyle\\iint_A(2xy+x)\\,dx\\,dy$, where $A=\\{(x,y)\\in\\mathbb{R}^2\\mid x\\ge0,\\ y\\ge0,\\ y\\le x^2,\\ y\\le2-x\\}$.",
+     "answer": "Intersection of $y=x^2$ and $y=2-x$: $x^2+x-2=0$, so $x=1$ (or $x=-2$, excluded by $x\\ge0$). The line meets $y=0$ at $x=2$.\nFor $x\\in[0,1]$ the smaller upper bound is $x^2$; for $x\\in[1,2]$ it is $2-x$. So $A=A_1\\cup A_2$ with\n$A_1=\\{x\\in[0,1],\\ 0\\le y\\le x^2\\}$ and $A_2=\\{x\\in[1,2],\\ 0\\le y\\le2-x\\}$.\nThe bounding functions are continuous, so $A_1,A_2$ are Jordan measurable and compact, and $\\mu(A_1\\cap A_2)=0$. The function $f(x,y)=2xy+x$ is continuous, so by Fubini:\n$$\\iint_{A_1}f=\\int_0^1\\left(xy^2+xy\\right)\\Big|_{y=0}^{y=x^2}dx=\\int_0^1(x^5+x^3)\\,dx=\\frac16+\\frac14=\\frac5{12}.$$\n$$\\iint_{A_2}f=\\int_1^2\\left[x(2-x)^2+x(2-x)\\right]dx=\\int_1^2(x^3-5x^2+6x)\\,dx=\\frac{15}4-\\frac{35}3+9=\\frac{13}{12}.$$\n$$\\iint_A(2xy+x)\\,dx\\,dy=\\frac5{12}+\\frac{13}{12}=\\frac{18}{12}=\\frac32.$$",
+     "rubric": [
+      "4p: intersection points $x=1$ and $x=2$, correct description of the region",
+      "4p: splits $A=A_1\\cup A_2$ (or writes $0\\le y\\le1$, $\\sqrt y\\le x\\le2-y$), measurable and compact sets, continuous $f$",
+      "5p: integral over $A_1$ is $\\frac5{12}$",
+      "5p: integral over $A_2$ is $\\frac{13}{12}$",
+      "2p: result $\\frac32$"
+     ],
+     "refs": [
+      "c12 p17",
+      "c12 p19",
+      "c12 p22",
+      "c12 p23"
+     ]
+    }
+   ]
+  }
+ ]
+}

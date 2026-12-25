@@ -1,0 +1,146 @@
+{
+ "id": "model-04",
+ "title": "Model-style exam 4",
+ "kind": "practice",
+ "style": "model",
+ "focus": "Structure of the official exam model, second set: a series with products and a parameter, a uniform continuity proof for periodic functions, implicit function, improper integral and $B$, double integral over a region that must be split. Points are the real ones times 10; the missing 10 are ex officio (add 10 to your score). No materials or calculators, like at the exam.",
+ "minutes": 120,
+ "total": 90,
+ "subjects": [
+  {
+   "n": 1,
+   "title": "Series and uniform continuity",
+   "points": 30,
+   "parts": [
+    {
+     "id": "1a",
+     "points": 20,
+     "q": "Study the convergence of the series $\\displaystyle\\sum_{n=1}^{\\infty}\\frac{3\\cdot7\\cdot11\\cdot\\ldots\\cdot(4n-1)}{n!\\,x^n}$ depending on the parameter values $x\\in(0,\\infty)$.",
+     "answer": "Let $x_n=\\frac{3\\cdot7\\cdot\\ldots\\cdot(4n-1)}{n!\\,x^n}>0$ for all $n\\in\\mathbb{N}^{\\ast}$.\n$$\\lim_{n\\to\\infty}\\frac{x_{n+1}}{x_n}=\\lim_{n\\to\\infty}\\frac{4n+3}{(n+1)x}=\\frac4x.$$\nBy the **Ratio Criterion**:\n1. If $\\frac4x<1$, i.e. $x\\in(4,\\infty)$, the series is convergent.\n2. If $\\frac4x>1$, i.e. $x\\in(0,4)$, the series is divergent.\n3. If $x=4$, the criterion does not decide.\nFor $x=4$: $\\frac{x_n}{x_{n+1}}=\\frac{4(n+1)}{4n+3}$, so\n$$\\lim_{n\\to\\infty}n\\left(\\frac{x_n}{x_{n+1}}-1\\right)=\\lim_{n\\to\\infty}\\frac{n}{4n+3}=\\frac14<1.$$\nBy the **Raabe-Duhamel Criterion** the series is divergent for $x=4$.\nResult: convergent for $x\\in(4,\\infty)$, divergent for $x\\in(0,4]$.",
+     "rubric": [
+      "6p: $\\lim\\frac{x_{n+1}}{x_n}=\\frac4x$",
+      "5p: Ratio Criterion: convergent for $x>4$, divergent for $x<4$, no decision at $x=4$",
+      "7p: Raabe-Duhamel at $x=4$: the limit is $\\frac14<1$, divergent",
+      "2p: final answer: convergent if and only if $x\\in(4,\\infty)$"
+     ],
+     "refs": [
+      "c2 p10",
+      "c2 p11",
+      "c2 p16",
+      "s3 p3",
+      "s3 p4",
+      "s3 p5"
+     ]
+    },
+    {
+     "id": "1b",
+     "points": 10,
+     "q": "Let $f:\\mathbb{R}\\to\\mathbb{R}$ be a continuous function such that $f(x+1)=f(x)$ for any $x\\in\\mathbb{R}$. Show that $f$ is uniformly continuous.",
+     "answer": "$[0,2]$ is compact and $f$ is continuous, so $f|_{[0,2]}$ is uniformly continuous. Let $\\varepsilon>0$. There is $\\delta_\\varepsilon\\in(0,1)$ such that $|f(s)-f(t)|<\\varepsilon$ for all $s,t\\in[0,2]$ with $|s-t|<\\delta_\\varepsilon$ (if necessary we make $\\delta_\\varepsilon$ smaller).\nLet $x,y\\in\\mathbb{R}$ with $|x-y|<\\delta_\\varepsilon$; we may assume $x\\le y$. Let $k=[x]\\in\\mathbb{Z}$, $s=x-k$, $t=y-k$. Then $s\\in[0,1)$ and $s\\le t<s+\\delta_\\varepsilon<2$, so $s,t\\in[0,2]$ and $|s-t|=|x-y|<\\delta_\\varepsilon$.\nApplying $f(x+1)=f(x)$ several times, $f(x)=f(s)$ and $f(y)=f(t)$. Hence\n$$|f(x)-f(y)|=|f(s)-f(t)|<\\varepsilon.$$\nSo $f$ is uniformly continuous on $\\mathbb{R}$.",
+     "rubric": [
+      "4p: $f$ is uniformly continuous on a compact interval longer than one period, for example $[0,2]$",
+      "4p: moves $x$ and $y$ by the same integer into that interval, keeping the distance (needs $\\delta<1$)",
+      "2p: periodicity gives $|f(x)-f(y)|<\\varepsilon$, conclusion"
+     ],
+     "refs": [
+      "c6 p12",
+      "c6 p13"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "title": "Implicit function",
+   "points": 20,
+   "parts": [
+    {
+     "id": "2",
+     "points": 20,
+     "q": "Prove that the equation $xe^z+yz^2+z-y=0$ defines in a neighborhood of $(2,2,0)$ the unique implicit function $z=z(x,y)$ and determine $\\frac{\\partial z}{\\partial x}(2,2)$, $\\frac{\\partial z}{\\partial y}(2,2)$, $dz(2,2)$.",
+     "answer": "Let $D=\\mathbb{R}^3$ and $F:D\\to\\mathbb{R}$, $F(x,y,z)=xe^z+yz^2+z-y$. $D$ is open and $(2,2,0)\\in D$.\n1) $F(2,2,0)=2+0+0-2=0$.\n2) $\\frac{\\partial F}{\\partial x}=e^z$, $\\frac{\\partial F}{\\partial y}=z^2-1$, $\\frac{\\partial F}{\\partial z}=xe^z+2yz+1$ for all $(x,y,z)\\in\\mathbb{R}^3$. They are continuous on the open set $\\mathbb{R}^3$, so $F$ is of class $C^1$.\n3) $\\frac{\\partial F}{\\partial z}(2,2,0)=3\\neq 0$.\nBy the **Implicit Function Theorem** there are an open neighborhood $U$ of $(2,2)$, an open neighborhood $V$ of $0$ and a unique function $z:U\\to V$ such that:\na) $z(2,2)=0$; b) $F(x,y,z(x,y))=0$ for all $(x,y)\\in U$; c) $z$ is of class $C^1$ on $U$ and\n$$\\frac{\\partial z}{\\partial x}(x,y)=-\\frac{\\frac{\\partial F}{\\partial x}(x,y,z(x,y))}{\\frac{\\partial F}{\\partial z}(x,y,z(x,y))},\\qquad \\frac{\\partial z}{\\partial y}(x,y)=-\\frac{\\frac{\\partial F}{\\partial y}(x,y,z(x,y))}{\\frac{\\partial F}{\\partial z}(x,y,z(x,y))}.$$\nAt the point: $\\frac{\\partial F}{\\partial x}(2,2,0)=1$ and $\\frac{\\partial F}{\\partial y}(2,2,0)=(-1)$, hence\n$\\frac{\\partial z}{\\partial x}(2,2)=-\\frac{1}{3}=-\\frac13$ and $\\frac{\\partial z}{\\partial y}(2,2)=-\\frac{(-1)}{3}=\\frac13$.\n$z$ is of class $C^1$ on $U$, so it is differentiable at $(2,2)$ and $dz(2,2)=-\\frac13\\,dx+\\frac13\\,dy$.",
+     "rubric": [
+      "3p: defines $F$ on an open set and checks $F(2,2,0)=0$",
+      "4p: the three partial derivatives of $F$, continuous, so $F$ is of class $C^1$",
+      "3p: $\\frac{\\partial F}{\\partial z}(2,2,0)=3\\neq 0$",
+      "3p: applies the Implicit Function Theorem (existence, uniqueness, class $C^1$, formulas)",
+      "5p: $\\frac{\\partial z}{\\partial x}(2,2)=-\\frac13$ (2.5p) and $\\frac{\\partial z}{\\partial y}(2,2)=\\frac13$ (2.5p)",
+      "2p: $dz(2,2)=-\\frac13\\,dx+\\frac13\\,dy$"
+     ],
+     "refs": [
+      "c10 p15",
+      "c10 p17",
+      "s12 p1",
+      "s12 p2",
+      "s12 p3",
+      "s12 p4"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "title": "Improper integral, Gamma and Beta",
+   "points": 20,
+   "parts": [
+    {
+     "id": "3a",
+     "points": 10,
+     "q": "Calculate $\\displaystyle\\int_e^{\\infty}\\frac{1}{x\\ln^3x}\\,dx$.",
+     "answer": "$\\frac1{x\\ln^3x}=(\\ln x)'(\\ln x)^{-3}$, with antiderivative $-\\frac1{2\\ln^2x}$ on $[e,\\infty)$.\n$$\\int_e^\\infty\\frac{dx}{x\\ln^3x}=\\lim_{b\\to\\infty}\\int_e^b(\\ln x)'(\\ln x)^{-3}dx=\\lim_{b\\to\\infty}\\left(-\\frac1{2\\ln^2b}+\\frac1{2\\ln^2e}\\right)=0+\\frac12=\\frac12.$$",
+     "rubric": [
+      "3p: writes the improper integral as a limit",
+      "4p: antiderivative $-\\frac1{2\\ln^2x}$ (or the substitution $t=\\ln x$)",
+      "3p: limit and result $\\frac12$"
+     ],
+     "refs": [
+      "c11 p20",
+      "c11 p21",
+      "c11 p30"
+     ]
+    },
+    {
+     "id": "3b",
+     "points": 10,
+     "q": "Using, if necessary, the functions $\\Gamma$ and $B$, determine $\\displaystyle\\int_0^{\\frac\\pi2}\\sin^4t\\,\\cos^2t\\,dt$.",
+     "answer": "We use $B(x,y)=2\\int_0^{\\pi/2}(\\sin t)^{2x-1}(\\cos t)^{2y-1}dt$ with $2x-1=4$ and $2y-1=2$, i.e. $x=\\frac52$, $y=\\frac32$:\n$$\\int_0^{\\frac\\pi2}\\sin^4t\\cos^2t\\,dt=\\frac12B\\!\\left(\\frac52,\\frac32\\right)=\\frac12\\cdot\\frac{\\Gamma(\\frac52)\\Gamma(\\frac32)}{\\Gamma(4)}.$$\n$\\Gamma(\\frac32)=\\frac12\\Gamma(\\frac12)=\\frac{\\sqrt\\pi}2$, $\\Gamma(\\frac52)=\\frac32\\Gamma(\\frac32)=\\frac{3\\sqrt\\pi}4$, $\\Gamma(4)=3!=6$.\nResult: $\\frac12\\cdot\\frac{\\frac{3\\pi}8}{6}=\\frac{\\pi}{32}$.",
+     "rubric": [
+      "4p: identifies $\\frac12B(\\frac52,\\frac32)$",
+      "2p: expresses $B$ through $\\Gamma$",
+      "4p: $\\Gamma(\\frac52)=\\frac{3\\sqrt\\pi}4$, $\\Gamma(\\frac32)=\\frac{\\sqrt\\pi}2$, $\\Gamma(4)=6$, result $\\frac\\pi{32}$"
+     ],
+     "refs": [
+      "c11 p28",
+      "c11 p29"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "title": "Double integral",
+   "points": 20,
+   "parts": [
+    {
+     "id": "4",
+     "points": 20,
+     "q": "Calculate $\\displaystyle\\iint_A2xy\\,dx\\,dy$, where $A=\\{(x,y)\\in\\mathbb{R}^2\\mid 0\\le x\\le3,\\ y\\ge-x,\\ y\\le x^2,\\ y\\le6-x\\}$.",
+     "answer": "Intersection of $y=x^2$ and $y=6-x$: $x^2+x-6=0$, $\\Delta=25$, so $x=2$ (or $x=-3$, excluded). For $x\\in[0,2]$ the smaller upper bound is $x^2$; for $x\\in[2,3]$ it is $6-x$. So $A=A_1\\cup A_2$ with\n$A_1=\\{x\\in[0,2],\\ -x\\le y\\le x^2\\}$, $A_2=\\{x\\in[2,3],\\ -x\\le y\\le6-x\\}$.\nThe bounding functions are continuous, so $A_1$ and $A_2$ are Jordan measurable and compact; $\\mu(A_1\\cap A_2)=0$; $f(x,y)=2xy$ is continuous. By Fubini:\n$$\\iint_{A_1}2xy=\\int_0^2\\left(xy^2\\Big|_{y=-x}^{y=x^2}\\right)dx=\\int_0^2(x^5-x^3)\\,dx=\\frac{32}3-4=\\frac{20}3.$$\n$$\\iint_{A_2}2xy=\\int_2^3x\\left[(6-x)^2-x^2\\right]dx=\\int_2^3(36x-12x^2)\\,dx=90-76=14.$$\n$$\\iint_A2xy\\,dx\\,dy=\\frac{20}3+14=\\frac{62}3.$$",
+     "rubric": [
+      "4p: intersection at $x=2$, correct description of the region",
+      "4p: splits $A=A_1\\cup A_2$, measurable and compact sets, continuous $f$",
+      "5p: integral over $A_1$ is $\\frac{20}3$",
+      "5p: integral over $A_2$ is $14$",
+      "2p: result $\\frac{62}3$"
+     ],
+     "refs": [
+      "c12 p17",
+      "c12 p19",
+      "c12 p22",
+      "c12 p23"
+     ]
+    }
+   ]
+  }
+ ]
+}

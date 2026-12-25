@@ -123,6 +123,17 @@
    "topics": []
   },
   {
+   "id": "c12",
+   "pdf": "Course 12.pdf",
+   "kind": "lecture",
+   "n": 12,
+   "label": "Course 12",
+   "title": "Course 12",
+   "blurb": "",
+   "topics": [],
+   "typed": true
+  },
+  {
    "id": "s1",
    "pdf": "Seminar 1.pdf",
    "src": "Seminars/Seminar 1.pdf",
@@ -231,6 +242,28 @@
    "title": "Seminar 10",
    "blurb": "",
    "topics": []
+  },
+  {
+   "id": "s11",
+   "pdf": "Seminar 11.pdf",
+   "kind": "seminar",
+   "n": 11,
+   "label": "Seminar 11",
+   "title": "Seminar 11",
+   "blurb": "",
+   "topics": [],
+   "typed": true
+  },
+  {
+   "id": "s12",
+   "pdf": "Seminar 12.pdf",
+   "kind": "seminar",
+   "n": 12,
+   "label": "Seminar 12",
+   "title": "Seminar 12",
+   "blurb": "",
+   "topics": [],
+   "typed": true
   }
  ]
 }

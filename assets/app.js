@@ -103,6 +103,7 @@ function slideHtml(lines, d, n) {
       if (t) line(t);
     }
     else if ((m = /^@scan\s+([\d.]+)\s+([\d.]+)/.exec(l))) html += crop(d, n, +m[1], +m[2]);
+    else if ((m = /^@fig\s+([\w-]+)(?:\s+(.+))?$/.exec(l))) html += `<figure class="sfig"><img src="figs/${m[1]}.svg" alt="${esc(m[2] || 'Drawing')}" loading="lazy"></figure>`;
     else if (l.startsWith('~ ')) html += `<p class="sfoot">${inline(l.slice(2))}</p>`;
     else line(l);
   });
@@ -241,7 +242,7 @@ function home() {
     </article>`;
   };
 
-  const docCard = d => { const s = (seen[d.id] || []).length, nd = DRILLS.filter(x => x.lesson === d.id).length; return `<a class="doc" href="#/doc/${d.id}/${pos[d.id] || 1}"><img src="${thumb(d, 1)}" alt="" style="aspect-ratio:${d.ar}"><div><h3>${esc(d.title)}</h3><p>${fmt(d.blurb || '')}</p><span>${d.pages.length} pages${s ? ` · ${s} viewed` : ''}${nd ? ` · ${nd} drills` : ''}</span></div></a>`; };
+  const docCard = d => { const s = (seen[d.id] || []).length, nd = DRILLS.filter(x => x.lesson === d.id).length; return `<a class="doc" href="#/doc/${d.id}/${pos[d.id] || 1}">${d.typed ? `<span class="doc-t" style="aspect-ratio:${d.ar}">${esc(lecNum(d))}</span>` : `<img src="${thumb(d, 1)}" alt="" style="aspect-ratio:${d.ar}">`}<div><h3>${esc(d.title)}</h3><p>${fmt(d.blurb || '')}</p><span>${d.pages.length} pages${s ? ` · ${s} viewed` : ''}${nd ? ` · ${nd} drills` : ''}</span></div></a>`; };
   app.innerHTML = `
   <section class="page home">
     <header class="hero">
@@ -285,7 +286,7 @@ function viewer(doc, start) {
   let n = 0;
   const hasDeck = !!DECK[doc.id];
   app.innerHTML = `
-  <section class="viewer${doc.ar < 1 ? ' portrait' : ''}${store.get('rail', true) ? '' : ' no-rail'}${store.get('notes', true) ? ' with-notes' : ''}${hasDeck && !store.get('orig', false) ? ' typed-on' : ''}" style="--ar:${doc.ar}">
+  <section class="viewer${doc.ar < 1 ? ' portrait' : ''}${store.get('rail', true) ? '' : ' no-rail'}${store.get('notes', true) ? ' with-notes' : ''}${hasDeck && (doc.typed || !store.get('orig', false)) ? ' typed-on' : ''}" style="--ar:${doc.ar}">
     <div class="v-head">
       <div>
         <a class="back" href="#/">← All notes</a>
@@ -294,7 +295,7 @@ function viewer(doc, start) {
       <div class="v-actions">
         <button class="btn ghost" id="railBtn" type="button">Pages</button>
         <button class="btn ghost" id="notesBtn" type="button" aria-pressed="${store.get('notes', true)}">Explanation</button>
-        ${hasDeck ? `<button class="btn ghost" id="origBtn" type="button" aria-pressed="${!!store.get('orig', false)}" title="Show the handwritten page instead of the typed slide (O)">Original</button>` : ''}
+        ${hasDeck && !doc.typed ? `<button class="btn ghost" id="origBtn" type="button" aria-pressed="${!!store.get('orig', false)}" title="Show the handwritten page instead of the typed slide (O)">Original</button>` : ''}
         ${qs.length ? `<a class="btn ghost" href="#/quiz/${doc.id}">Quiz · ${qs.length}</a>` : ''}
         ${DRILLS.some(x => x.doc === doc.id || x.lesson === doc.id) ? `<a class="btn ghost" href="#/drills/${doc.id}">Practice · ${DRILLS.filter(x => (doc.kind === 'lecture' ? x.lesson : x.doc) === doc.id).length}</a>` : ''}
         ${doc.url ? `<a class="btn ghost" href="${esc(doc.url)}" target="_blank" rel="noopener">Original PDF</a>` : ''}
@@ -302,7 +303,7 @@ function viewer(doc, start) {
       </div>
     </div>
     <div class="v-body">
-      <aside class="rail" aria-label="Pages">${doc.pages.map((p, i) => `<button type="button" data-n="${i + 1}" title="${esc(pageTitle(doc, i + 1))}"><img loading="lazy" src="${thumb(doc, i + 1)}" alt=""><span>${i + 1}</span><em>${fmt(pageTitle(doc, i + 1))}</em></button>`).join('')}</aside>
+      <aside class="rail" aria-label="Pages">${doc.pages.map((p, i) => `<button type="button" data-n="${i + 1}" title="${esc(pageTitle(doc, i + 1))}">${doc.typed ? '' : `<img loading="lazy" src="${thumb(doc, i + 1)}" alt="">`}<span>${i + 1}</span><em>${fmt(pageTitle(doc, i + 1))}</em></button>`).join('')}</aside>
       <div class="v-main">
         <div class="v-slide">
           <div class="stage-wrap">
@@ -324,7 +325,7 @@ function viewer(doc, start) {
         </div>
         <aside class="notes" id="notes" aria-label="Explanation of this page"></aside>
         <div class="v-extra" id="extra"></div>
-        <p class="hint">← → move between pages · E explanation${hasDeck ? ' · O original handwriting' : ''} · F full screen · T page list</p>
+        <p class="hint">← → move between pages · E explanation${hasDeck && !doc.typed ? ' · O original handwriting' : ''} · F full screen · T page list</p>
       </div>
     </div>
   </section>`;
@@ -336,7 +337,7 @@ function viewer(doc, start) {
     k = Math.max(1, Math.min(N, k));
     if (k === n) return;
     n = k;
-    slide.src = img(doc, n);
+    if (!doc.typed) slide.src = img(doc, n);
     const deck = deckOf(doc, n);
     $('#typed').innerHTML = deck ? slideHtml(deck, doc, n) : '<p class="sfoot">This page has no typed version yet: switch to Original.</p>';
     $('#typed').scrollTop = 0;
@@ -353,7 +354,7 @@ function viewer(doc, start) {
     document.title = `${docLabel(doc)} · page ${n} – ${HUB.name}`;
     markSeen(doc, n);
     if (location.hash !== url && !setUrl(url)) location.hash = url;
-    [n + 1, n - 1].forEach(m => { if (m >= 1 && m <= N) new Image().src = img(doc, m); });
+    [n + 1, n - 1].forEach(m => { if (m >= 1 && m <= N && !doc.typed) new Image().src = img(doc, m); });
     drawNotes();
     drawExtra();
   }
@@ -406,7 +407,7 @@ function viewer(doc, start) {
     try { const r = f.call(wrap); if (r && r.catch) r.catch(fallback); } catch { setFake(true); return; }
     setTimeout(fallback, 400);
   };
-  const toggleOrig = () => { if (!hasDeck) return; const on = !root.classList.toggle('typed-on'); store.set('orig', on); $('#origBtn').setAttribute('aria-pressed', on); };
+  const toggleOrig = () => { if (!hasDeck || doc.typed) return; const on = !root.classList.toggle('typed-on'); store.set('orig', on); $('#origBtn').setAttribute('aria-pressed', on); };
   const toggleRail = () => { const off = root.classList.toggle('no-rail'); store.set('rail', !off); };
   const toggleNotes = () => { const on = root.classList.toggle('with-notes'); store.set('notes', on); $('#notesBtn').setAttribute('aria-pressed', on); };
 
@@ -418,7 +419,7 @@ function viewer(doc, start) {
   $('.fs-close').onclick = toggleFs;
   $('#railBtn').onclick = toggleRail;
   $('#notesBtn').onclick = toggleNotes;
-  if (hasDeck) $('#origBtn').onclick = toggleOrig;
+  if (hasDeck && !doc.typed) $('#origBtn').onclick = toggleOrig;
 
   let tx = null;
   wrap.addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, { passive: true });
@@ -690,7 +691,7 @@ function drills(only) {
   let lvl = store.get('drills.lvl', 0), orig = store.get('drills.orig', false);
   if (pick && !docs.some(d => d.id === pick) && !(bySem(pick) && DRILLS.some(x => x.doc === pick))) pick = '';
   const marks = store.get('drills', {});
-  const nOrig = DRILLS.filter(x => x.orig).length;
+  const nOrig = DRILLS.filter(x => x.orig || x.from).length;
   app.innerHTML = `
   <section class="page narrow">
     <header class="page-head"><h1>Practice exercises</h1><p>${DRILLS.length} exercises for every lesson, from easy to hard${nOrig ? `. The ${nOrig} marked <span class="drill-orig">From the seminar</span> are the ones actually solved in class, typed out with their solutions` : ''}. Try each one on paper first. Hints open one at a time; the full solution is underneath. Mark what you solved on your own, and the rest stays on your list.</p></header>
@@ -701,17 +702,17 @@ function drills(only) {
   </section>`;
   $('#dTodo').checked = todo;
   if (nOrig) $('#dOrig').checked = orig;
-  const inPick = x => (!pick || (bySem(pick) ? x.doc : x.lesson) === pick) && (!lvl || x.lvl === lvl) && (!orig || x.orig);
+  const inPick = x => (!pick || (bySem(pick) ? x.doc : x.lesson) === pick) && (!lvl || x.lvl === lvl) && (!orig || x.orig || x.from);
   const count = () => { const all = DRILLS.filter(inPick); $('#dCount').textContent = `${all.filter(y => marks[y.id] === 2).length} of ${all.length} solved`; };
   // within a lesson: what the seminars did first (in seminar and page order), then the rest from easy to hard
-  const order = (a, b) => (b.orig ? 1 : 0) - (a.orig ? 1 : 0) || (a.orig ? DOCS.indexOf(byId[a.doc]) - DOCS.indexOf(byId[b.doc]) || a.p - b.p : (a.lvl || 2) - (b.lvl || 2));
+  const order = (a, b) => (b.orig ? 2 : b.from ? 1 : 0) - (a.orig ? 2 : a.from ? 1 : 0) || (a.orig ? DOCS.indexOf(byId[a.doc]) - DOCS.indexOf(byId[b.doc]) || a.p - b.p : (a.lvl || 2) - (b.lvl || 2));
   // the method is not shown up front: it is the first hint
   const hintsOf = x => (x.topic ? [`Method: ${x.topic.charAt(0).toUpperCase() + x.topic.slice(1)}.`] : []).concat(x.hints || []);
   const card = (x, i) => {
     const d = byId[x.doc];
     const where = x.orig ? `in ${fromLabel(d)}, page ${x.p || 1} →` : d.kind === 'lecture' ? `${docLabel(d)}, page ${x.p || 1} →` : `like ${fromLabel(d)}, page ${x.p || 1} →`;
-    const tag = x.orig ? `<span class="drill-orig">From ${esc(fromLabel(d))}</span>` : d.kind !== 'lecture' ? `<span class="drill-sem">${esc(fromLabel(d))} type</span>` : '';
-    return `<article class="drill${x.orig ? ' orig' : ''}${marks[x.id] === 2 ? ' solved' : ''}" data-id="${esc(x.id)}">
+    const tag = x.from ? `<span class="drill-orig">${esc(x.from)}</span>` : x.orig ? `<span class="drill-orig">From ${esc(fromLabel(d))}</span>` : d.kind !== 'lecture' ? `<span class="drill-sem">${esc(fromLabel(d))} type</span>` : '';
+    return `<article class="drill${x.orig || x.from ? ' orig' : ''}${marks[x.id] === 2 ? ' solved' : ''}" data-id="${esc(x.id)}">
         <div class="drill-head"><span class="q-num">${i + 1}</span>${x.lvl ? `<span class="lvl l${x.lvl}"><i class="lvl-dot l${x.lvl}"></i>${LEVEL[x.lvl]}</span>` : ''}${tag}<a href="#/doc/${d.id}/${x.p || 1}">${esc(where)}</a></div>
         <div class="drill-q">${paras(x.q)}</div>
         <div class="drill-more"></div>
@@ -893,7 +894,7 @@ function search(q) {
     <header class="page-head"><h1>${hits.length} ${hits.length === 1 ? 'page' : 'pages'} for “${esc(q)}”</h1>${hits.length > shown.length ? `<p>Showing the first ${shown.length}. Add a word to narrow it down.</p>` : ''}</header>
     ${gls.length ? `<div class="sheet found">${gls.map(g => glossRow(g, terms)).join('')}</div>` : ''}
     ${cmds.length ? `<div class="sheet found">${cmds.map(c => cheatRow(c, terms)).join('')}</div>` : ''}
-    ${shown.length ? `<div class="results">${shown.map(e => `<a class="res" href="#/doc/${e.d.id}/${e.n}"><img loading="lazy" src="${thumb(e.d, e.n)}" alt="" style="aspect-ratio:${e.d.ar}"><div><span class="res-where">${esc(docLabel(e.d))} · page ${e.n}</span><h3>${hl(pageTitle(e.d, e.n), terms)}</h3><p>${snippet(e)}</p></div></a>`).join('')}</div>` : (cmds.length || gls.length ? '' : `<div class="empty"><p>No page mentions that. Try a shorter word.</p></div>`)}
+    ${shown.length ? `<div class="results">${shown.map(e => `<a class="res" href="#/doc/${e.d.id}/${e.n}">${e.d.typed ? `<span class="doc-t" style="aspect-ratio:${e.d.ar}">${e.n}</span>` : `<img loading="lazy" src="${thumb(e.d, e.n)}" alt="" style="aspect-ratio:${e.d.ar}">`}<div><span class="res-where">${esc(docLabel(e.d))} · page ${e.n}</span><h3>${hl(pageTitle(e.d, e.n), terms)}</h3><p>${snippet(e)}</p></div></a>`).join('')}</div>` : (cmds.length || gls.length ? '' : `<div class="empty"><p>No page mentions that. Try a shorter word.</p></div>`)}
   </section>`;
 }
 

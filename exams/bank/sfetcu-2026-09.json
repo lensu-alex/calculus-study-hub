@@ -1,0 +1,183 @@
+{
+ "id": "sfetcu-2026-09",
+ "title": "Resit / grade improvement 05.09.2026",
+ "kind": "past",
+ "prof": true,
+ "date": "5 September 2026",
+ "focus": "The resit and grade improvement paper given by Răzvan Sfetcu on 5 September 2026. A proof about uniform continuity, the set of convergence of a power series, continuity and differentiability of a function of two variables, extreme values on the closed disc, a double integral over a triangle.",
+ "minutes": 120,
+ "total": 90,
+ "subjects": [
+  {
+   "n": 1,
+   "title": "Uniform continuity",
+   "points": 10,
+   "parts": [
+    {
+     "id": "1",
+     "points": 10,
+     "q": "Let $f:\\mathbb{R}\\to\\mathbb{R}$ be a uniformly continuous function and let $g:\\mathbb{R}\\to\\mathbb{R}$, $g(x)=\\operatorname{arctg}(f(x))$. Prove that the function $g$ is uniformly continuous.",
+     "answer": "**Step 1:** $|\\operatorname{arctg}u-\\operatorname{arctg}v|\\le|u-v|$ $\\forall u,v\\in\\mathbb{R}$.\nFor $u=v$ it is clear. For $u<v$ (the other case is symmetric), $\\operatorname{arctg}$ is continuous on $[u,v]$ and differentiable on $(u,v)$, so by Lagrange's theorem there exists $c\\in(u,v)$ such that $\\operatorname{arctg}v-\\operatorname{arctg}u=\\frac{1}{1+c^2}(v-u)$. Since $0<\\frac{1}{1+c^2}\\le1$, the inequality follows.\n**Step 2:** Let $\\varepsilon>0$. $f$ is uniformly continuous, so there exists $\\delta_\\varepsilon>0$ such that $\\forall x,y\\in\\mathbb{R}$ with $|x-y|<\\delta_\\varepsilon$ we have $|f(x)-f(y)|<\\varepsilon$.\nThen, for all $x,y\\in\\mathbb{R}$ with $|x-y|<\\delta_\\varepsilon$, by step 1 with $u=f(x)$, $v=f(y)$:\n$$|g(x)-g(y)|=|\\operatorname{arctg}(f(x))-\\operatorname{arctg}(f(y))|\\le|f(x)-f(y)|<\\varepsilon.$$\nSince $\\varepsilon>0$ was arbitrary, $g$ is **uniformly continuous**.\nAnother way, with sequences: if $x_n-y_n\\to0$, then $f(x_n)-f(y_n)\\to0$ because $f$ is uniformly continuous. The function $\\operatorname{arctg}$ has a bounded derivative ($0<\\frac{1}{1+t^2}\\le1$), so it is uniformly continuous, hence $\\operatorname{arctg}(f(x_n))-\\operatorname{arctg}(f(y_n))\\to0$, i.e. $g(x_n)-g(y_n)\\to0$.",
+     "rubric": [
+      "2p: the definition (or the criterion with sequences) of uniform continuity written for $f$",
+      "4p: $|\\operatorname{arctg}u-\\operatorname{arctg}v|\\le|u-v|$ by Lagrange (or: arctg is uniformly continuous because its derivative is bounded)",
+      "3p: $|g(x)-g(y)|\\le|f(x)-f(y)|<\\varepsilon$ for $|x-y|<\\delta_\\varepsilon$",
+      "1p: conclusion: $g$ is uniformly continuous"
+     ],
+     "refs": [
+      "c6 p12",
+      "c6 p14",
+      "c6 p3",
+      "s7 p2"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "title": "Power series",
+   "points": 20,
+   "parts": [
+    {
+     "id": "2",
+     "points": 20,
+     "q": "Determine the set of convergence of the power series $$\\sum_{n=1}^{\\infty}\\frac{(-5)^n}{(n+1)\\sqrt[3]{n+5}}\\cdot(x+5)^n.$$",
+     "answer": "We denote $y=x+5$. The series becomes $\\sum_{n=1}^{\\infty}a_ny^n$, with $a_n=\\frac{(-5)^n}{(n+1)\\sqrt[3]{n+5}}$ $\\forall n\\in\\mathbb{N}^\\ast$.\n**The radius.**\n$$\\lim_{n\\to\\infty}\\frac{|a_{n+1}|}{|a_n|}=\\lim_{n\\to\\infty}\\frac{5^{n+1}}{(n+2)\\sqrt[3]{n+6}}\\cdot\\frac{(n+1)\\sqrt[3]{n+5}}{5^n}=\\lim_{n\\to\\infty}5\\cdot\\frac{n+1}{n+2}\\cdot\\sqrt[3]{\\frac{n+5}{n+6}}=5\\Rightarrow R=\\frac15.$$\nLet $B$ be the set of convergence of the series in $y$. Then $\\left(-\\frac15,\\frac15\\right)\\subseteq B\\subseteq\\left[-\\frac15,\\frac15\\right]$. We study the endpoints.\n**If $y=-\\frac15$**, then $(-5)^n\\left(-\\frac15\\right)^n=1$ and the series becomes $\\sum_{n=1}^{\\infty}\\frac{1}{(n+1)\\sqrt[3]{n+5}}$. We compare with $\\sum_{n=1}^{\\infty}\\frac{1}{n^{4/3}}$:\n$$\\lim_{n\\to\\infty}\\frac{\\frac{1}{(n+1)\\sqrt[3]{n+5}}}{\\frac{1}{n\\sqrt[3]n}}=\\lim_{n\\to\\infty}\\frac{n}{n+1}\\cdot\\sqrt[3]{\\frac{n}{n+5}}=1\\in(0,\\infty).$$\nBy the comparison criterion with limits the two series have the same nature, and $\\sum\\frac{1}{n^{4/3}}$ is convergent (generalised harmonic series, $\\frac43>1$). So the series is convergent and $-\\frac15\\in B$.\n**If $y=\\frac15$**, then $(-5)^n\\left(\\frac15\\right)^n=(-1)^n$ and the series becomes $\\sum_{n=1}^{\\infty}\\frac{(-1)^n}{(n+1)\\sqrt[3]{n+5}}$. The series of absolute values is the one above, which is convergent, so this series is absolutely convergent, hence convergent (the Leibniz Criterion works too). So $\\frac15\\in B$.\nHence $B=\\left[-\\frac15,\\frac15\\right]$. Back to $x$: $-\\frac15\\le x+5\\le\\frac15\\iff-\\frac{26}{5}\\le x\\le-\\frac{24}{5}$.\nThe set of convergence is $A=\\left[-\\frac{26}{5},-\\frac{24}{5}\\right]$.",
+     "rubric": [
+      "2p: the substitution $y=x+5$",
+      "5p: the radius of convergence $R=\\frac15$",
+      "5p: $y=-\\frac15$ ($x=-\\frac{26}{5}$): convergent by comparison with $\\sum\\frac{1}{n^{4/3}}$",
+      "5p: $y=\\frac15$ ($x=-\\frac{24}{5}$): convergent, absolutely or by Leibniz",
+      "3p: the set of convergence $\\left[-\\frac{26}{5},-\\frac{24}{5}\\right]$"
+     ],
+     "refs": [
+      "c7 p17",
+      "c7 p18",
+      "c2 p8",
+      "c2 p13",
+      "c2 p15",
+      "s9 p8",
+      "s9 p10",
+      "s9 p11",
+      "s9 p13"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "title": "Continuity, partial derivatives, differentiability",
+   "points": 20,
+   "parts": [
+    {
+     "id": "3a",
+     "points": 5,
+     "q": "Let $f:\\mathbb{R}^2\\to\\mathbb{R}$, $$f(x,y)=\\begin{cases}\\dfrac{xy^8}{\\sqrt{x^{32}+y^{16}}}&;\\ \\text{if }(x,y)\\neq(0,0)\\\\[2ex]0&;\\ \\text{if }(x,y)=(0,0).\\end{cases}$$\nStudy the continuity of the function $f$.",
+     "answer": "$f$ is continuous on $\\mathbb{R}^2\\setminus\\{(0,0)\\}$ (operations with elementary functions). We study the continuity at $(0,0)$.\nLet $(x,y)\\in\\mathbb{R}^2\\setminus\\{(0,0)\\}$. We have $\\sqrt{x^{32}+y^{16}}\\ge\\sqrt{y^{16}}=y^8$, so $\\frac{y^8}{\\sqrt{x^{32}+y^{16}}}\\le1$. Then\n$$|f(x,y)-f(0,0)|=|x|\\cdot\\frac{y^8}{\\sqrt{x^{32}+y^{16}}}\\le|x|\\xrightarrow[(x,y)\\to(0,0)]{}0.$$\nBy the squeeze criterion $\\lim_{(x,y)\\to(0,0)}f(x,y)=0=f(0,0)$, so $f$ is continuous at $(0,0)$. Hence $f$ is **continuous on $\\mathbb{R}^2$**.",
+     "rubric": [
+      "1p: continuous on $\\mathbb{R}^2\\setminus\\{(0,0)\\}$ (elementary functions)",
+      "3p: a correct bound, $|f(x,y)|\\le|x|$, tending to $0$",
+      "1p: conclusion: continuous at $(0,0)$, so on $\\mathbb{R}^2$"
+     ],
+     "refs": [
+      "s11 p2",
+      "s10 p1",
+      "c5 p17"
+     ]
+    },
+    {
+     "id": "3b",
+     "points": 10,
+     "q": "For the function $f$ from a), determine $\\frac{\\partial f}{\\partial x}$ and $\\frac{\\partial f}{\\partial y}$.",
+     "answer": "Let $(x,y)\\in\\mathbb{R}^2\\setminus\\{(0,0)\\}$. By the quotient rule:\n$$\\frac{\\partial f}{\\partial x}(x,y)=\\frac{y^8\\sqrt{x^{32}+y^{16}}-xy^8\\cdot\\frac{32x^{31}}{2\\sqrt{x^{32}+y^{16}}}}{x^{32}+y^{16}}=\\frac{y^8(x^{32}+y^{16})-16x^{32}y^8}{(x^{32}+y^{16})\\sqrt{x^{32}+y^{16}}},$$\n$$\\frac{\\partial f}{\\partial y}(x,y)=\\frac{8xy^7\\sqrt{x^{32}+y^{16}}-xy^8\\cdot\\frac{16y^{15}}{2\\sqrt{x^{32}+y^{16}}}}{x^{32}+y^{16}}=\\frac{8xy^7(x^{32}+y^{16})-8xy^{23}}{(x^{32}+y^{16})\\sqrt{x^{32}+y^{16}}}.$$\nAt $(0,0)$ we use the definition:\n$$\\frac{\\partial f}{\\partial x}(0,0)=\\lim_{t\\to0}\\frac{f((0,0)+te_1)-f(0,0)}{t}=\\lim_{t\\to0}\\frac{f(t,0)-0}{t}=\\lim_{t\\to0}\\frac{\\frac{t\\cdot0}{\\sqrt{t^{32}+0}}}{t}=\\lim_{t\\to0}\\frac0t=0,$$\n$$\\frac{\\partial f}{\\partial y}(0,0)=\\lim_{t\\to0}\\frac{f((0,0)+te_2)-f(0,0)}{t}=\\lim_{t\\to0}\\frac{f(0,t)-0}{t}=\\lim_{t\\to0}\\frac{\\frac{0\\cdot t^8}{\\sqrt{0+t^{16}}}}{t}=\\lim_{t\\to0}\\frac0t=0.$$\nSo both partial derivatives exist on the whole of $\\mathbb{R}^2$, with the formulas above away from the origin and the value $0$ at $(0,0)$.\nSimplified: $\\frac{\\partial f}{\\partial x}=\\frac{y^8(y^{16}-15x^{32})}{(x^{32}+y^{16})^{3/2}}$ and $\\frac{\\partial f}{\\partial y}=\\frac{8x^{33}y^7}{(x^{32}+y^{16})^{3/2}}$ for $(x,y)\\ne(0,0)$.",
+     "rubric": [
+      "3p: $\\frac{\\partial f}{\\partial x}=\\frac{y^8(y^{16}-15x^{32})}{(x^{32}+y^{16})^{3/2}}$ for $(x,y)\\ne(0,0)$ (any equivalent form)",
+      "3p: $\\frac{\\partial f}{\\partial y}=\\frac{8x^{33}y^7}{(x^{32}+y^{16})^{3/2}}$ for $(x,y)\\ne(0,0)$ (any equivalent form)",
+      "2p: $\\frac{\\partial f}{\\partial x}(0,0)=0$ from the definition",
+      "2p: $\\frac{\\partial f}{\\partial y}(0,0)=0$ from the definition"
+     ],
+     "refs": [
+      "s11 p3",
+      "s11 p4",
+      "c8 p13"
+     ]
+    },
+    {
+     "id": "3c",
+     "points": 5,
+     "q": "For the function $f$ from a), study the differentiability of $f$.",
+     "answer": "$\\frac{\\partial f}{\\partial x}$ and $\\frac{\\partial f}{\\partial y}$ are continuous on $\\mathbb{R}^2\\setminus\\{(0,0)\\}$ (operations with elementary functions) and $\\mathbb{R}^2\\setminus\\{(0,0)\\}$ is open, so by the differentiability criterion $f$ is differentiable on $\\mathbb{R}^2\\setminus\\{(0,0)\\}$.\nWe study the differentiability at $(0,0)$. If $f$ were differentiable at $(0,0)$, its differential would be $df(0,0):\\mathbb{R}^2\\to\\mathbb{R}$, $df(0,0)(u,v)=\\frac{\\partial f}{\\partial x}(0,0)u+\\frac{\\partial f}{\\partial y}(0,0)v=0$. So we study\n$$\\lim_{(x,y)\\to(0,0)}\\frac{f(x,y)-f(0,0)-df(0,0)((x,y)-(0,0))}{\\|(x,y)-(0,0)\\|}=\\lim_{(x,y)\\to(0,0)}\\frac{xy^8}{\\sqrt{x^{32}+y^{16}}\\cdot\\sqrt{x^2+y^2}}.$$\nWe choose $(x_n,y_n)=\\left(\\frac1n,\\frac1n\\right)$ $\\forall n\\in\\mathbb{N}^\\ast$. We have $\\lim_{n\\to\\infty}(x_n,y_n)=(0,0)$ and\n$$\\lim_{n\\to\\infty}\\frac{x_ny_n^8}{\\sqrt{x_n^{32}+y_n^{16}}\\sqrt{x_n^2+y_n^2}}=\\lim_{n\\to\\infty}\\frac{\\frac{1}{n^9}}{\\frac{1}{n^8}\\sqrt{\\frac{1}{n^{16}}+1}\\cdot\\frac{\\sqrt2}{n}}=\\lim_{n\\to\\infty}\\frac{1}{\\sqrt2\\sqrt{\\frac{1}{n^{16}}+1}}=\\frac{1}{\\sqrt2}\\ne0.$$\nHence the limit above is not $0$ (it does not equal $0$ along this sequence), i.e. $f$ is **not differentiable at $(0,0)$**. Conclusion: $f$ is differentiable exactly on $\\mathbb{R}^2\\setminus\\{(0,0)\\}$.",
+     "rubric": [
+      "1p: differentiable on $\\mathbb{R}^2\\setminus\\{(0,0)\\}$: continuous partial derivatives on an open set",
+      "2p: candidate $df(0,0)=0$ and the right limit to study, with $\\sqrt{x^2+y^2}$ in the denominator",
+      "2p: along $\\left(\\frac1n,\\frac1n\\right)$ the quotient tends to $\\frac{1}{\\sqrt2}\\ne0$, so $f$ is not differentiable at $(0,0)$"
+     ],
+     "refs": [
+      "s11 p4",
+      "s11 p5",
+      "s11 p6",
+      "c8 p14",
+      "c8 p19"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "title": "Extreme values on the closed disc",
+   "points": 20,
+   "parts": [
+    {
+     "id": "4",
+     "points": 20,
+     "q": "Let $f:\\mathbb{R}^2\\to\\mathbb{R}$, $$f(x,y)=5x^2+9xy+5y^2.$$ Determine the extreme values of the function $f|_{B[(0,0),1]}$, where $B[(0,0),1]=\\overline{B}((0,0),1)=\\{(x,y)\\in\\mathbb{R}^2\\mid x^2+y^2\\le1\\}$.",
+     "answer": "$\\overline{B}((0,0),1)$ is closed and bounded, so it is compact (Heine-Borel). $f$ is continuous, so by the Weierstrass theorem $f|_{\\overline{B}((0,0),1)}$ is bounded and attains its bounds: the maximum and the minimum exist. We look for the points where they can be attained.\n**I. In the interior** $B((0,0),1)=\\{(x,y)\\mid x^2+y^2<1\\}$, which is open. $f$ is of class $C^2$ there, and by Fermat's theorem an extremum point in the interior is a critical point:\n$\\frac{\\partial f}{\\partial x}=10x+9y=0$, $\\frac{\\partial f}{\\partial y}=9x+10y=0$.\nThe determinant of this homogeneous system is $10\\cdot10-9\\cdot9=19\\ne0$, so the only critical point is $(0,0)$.\n**II. On the boundary** $A=\\{(x,y)\\mid g(x,y)=0\\}$, where $g:\\mathbb{R}^2\\to\\mathbb{R}$, $g(x,y)=x^2+y^2-1$. $\\mathbb{R}^2$ is open and $f,g$ are of class $C^2$. The rank condition holds: $\\text{rank}\\left(\\frac{\\partial g}{\\partial x}\\ \\ \\frac{\\partial g}{\\partial y}\\right)=\\text{rank}(2x\\ \\ 2y)=1$ for all $(x,y)\\in A$, because $(0,0)\\notin A$. So we can apply Lagrange's Multipliers Theorem.\nLet $L:\\mathbb{R}^2\\to\\mathbb{R}$, $L(x,y)=f(x,y)+\\lambda g(x,y)=5x^2+9xy+5y^2+\\lambda(x^2+y^2-1)$. The system is\n$$\\begin{cases}\\frac{\\partial L}{\\partial x}=0\\\\\\frac{\\partial L}{\\partial y}=0\\\\g(x,y)=0\\end{cases}\\iff\\begin{cases}2(5+\\lambda)x+9y=0\\\\9x+2(5+\\lambda)y=0\\\\x^2+y^2=1.\\end{cases}$$\nSince $(x,y)\\ne(0,0)$, the determinant of the first two equations must be $0$: $4(5+\\lambda)^2-81=0\\iff5+\\lambda=\\pm\\frac92\\iff\\lambda\\in\\left\\{-\\frac12,-\\frac{19}{2}\\right\\}$.\nIf $\\lambda=-\\frac{19}{2}$: $-9x+9y=0\\Rightarrow y=x$, and $2x^2=1$, so the points are $\\pm\\left(\\frac{1}{\\sqrt2},\\frac{1}{\\sqrt2}\\right)$.\nIf $\\lambda=-\\frac12$: $9x+9y=0\\Rightarrow y=-x$, and $2x^2=1$, so the points are $\\pm\\left(\\frac{1}{\\sqrt2},-\\frac{1}{\\sqrt2}\\right)$.\n**III. We compare the values.** $f(0,0)=0$; $f\\left(\\pm\\left(\\frac{1}{\\sqrt2},\\frac{1}{\\sqrt2}\\right)\\right)=\\frac52+\\frac92+\\frac52=\\frac{19}{2}$; $f\\left(\\pm\\left(\\frac{1}{\\sqrt2},-\\frac{1}{\\sqrt2}\\right)\\right)=\\frac52-\\frac92+\\frac52=\\frac12$.\nTherefore the **maximum value** of $f|_{\\overline{B}((0,0),1)}$ is $\\frac{19}{2}$ and the **minimum value** is $0$ (attained at the interior point $(0,0)$; the value $\\frac12$ is only the minimum on the circle).",
+     "rubric": [
+      "3p: the closed disc is compact and $f$ is continuous, so the extreme values are attained (Weierstrass)",
+      "4p: the interior: the only critical point is $(0,0)$",
+      "3p: the boundary: the function $L=f+\\lambda g$, with the rank condition checked",
+      "6p: the system solved: $\\lambda=-\\frac{19}{2}$ gives $\\pm(\\frac{1}{\\sqrt2},\\frac{1}{\\sqrt2})$, $\\lambda=-\\frac12$ gives $\\pm(\\frac{1}{\\sqrt2},-\\frac{1}{\\sqrt2})$",
+      "4p: comparing the values $0,\\frac{19}{2},\\frac12$: maximum $\\frac{19}{2}$, minimum $0$"
+     ],
+     "refs": [
+      "s12 p14",
+      "s12 p15",
+      "s12 p16",
+      "s12 p17",
+      "s12 p18",
+      "s12 p19",
+      "c5 p17",
+      "c10 p20",
+      "c10 p23"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "title": "Double integral",
+   "points": 20,
+   "parts": [
+    {
+     "id": "5",
+     "points": 20,
+     "q": "Calculate $$\\iint_Axy\\,dx\\,dy,$$ where $A$ is the planar set bounded by the triangle $BCD$, $B(1,2)$, $C(4,3)$, $D(3,5)$.",
+     "answer": "**The sides.**\n$BC$: slope $\\frac{3-2}{4-1}=\\frac13$, so $y=2+\\frac13(x-1)=\\frac{x+5}{3}$.\n$BD$: slope $\\frac{5-2}{3-1}=\\frac32$, so $y=2+\\frac32(x-1)=\\frac{3x+1}{2}$.\n$CD$: slope $\\frac{5-3}{3-4}=-2$, so $y=3-2(x-4)=11-2x$.\n$BC$ is the lower side for all $x\\in[1,4]$; the upper side is $BD$ for $x\\in[1,3]$ and $CD$ for $x\\in[3,4]$. So we cut $A$ along $x=3$:\n$$A_1=\\left\\{(x,y)\\mid x\\in[1,3],\\ \\frac{x+5}{3}\\le y\\le\\frac{3x+1}{2}\\right\\},\\qquad A_2=\\left\\{(x,y)\\mid x\\in[3,4],\\ \\frac{x+5}{3}\\le y\\le11-2x\\right\\}.$$\nThe bounds are continuous functions of $x$, so $A_1$ and $A_2$ are Jordan measurable and compact sets. $A=A_1\\cup A_2$ and $\\mu(A_1\\cap A_2)=0$. $f:A\\to\\mathbb{R}$, $f(x,y)=xy$, is continuous. By Fubini's theorem:\n$$\\iint_{A_1}xy\\,dx\\,dy=\\int_1^3\\left(\\int_{\\frac{x+5}{3}}^{\\frac{3x+1}{2}}xy\\,dy\\right)dx=\\int_1^3\\frac x2\\left(\\frac{(3x+1)^2}{4}-\\frac{(x+5)^2}{9}\\right)dx=\\frac{1}{72}\\int_1^3(77x^3+14x^2-91x)\\,dx$$\n$$=\\frac{1}{72}\\left(77\\cdot20+14\\cdot\\frac{26}{3}-91\\cdot4\\right)=\\frac{1}{72}\\cdot\\frac{3892}{3}=\\frac{973}{54}.$$\n$$\\iint_{A_2}xy\\,dx\\,dy=\\int_3^4\\left(\\int_{\\frac{x+5}{3}}^{11-2x}xy\\,dy\\right)dx=\\int_3^4\\frac x2\\left((11-2x)^2-\\frac{(x+5)^2}{9}\\right)dx=\\frac{1}{18}\\int_3^4(35x^3-406x^2+1064x)\\,dx$$\n$$=\\frac{1}{18}\\left(35\\cdot\\frac{175}{4}-406\\cdot\\frac{37}{3}+1064\\cdot\\frac72\\right)=\\frac{1}{18}\\cdot\\frac{2975}{12}=\\frac{2975}{216}.$$\n$$\\iint_Axy\\,dx\\,dy=\\frac{973}{54}+\\frac{2975}{216}=\\frac{3892+2975}{216}=\\frac{6867}{216}=\\frac{763}{24}\\approx31.79.$$",
+     "rubric": [
+      "5p: the equations of the three sides",
+      "4p: the set cut at $x=3$, with the right bounds for $y$ on each piece",
+      "2p: continuous bounds, compact Jordan measurable pieces, $\\mu(A_1\\cap A_2)=0$, $f$ continuous (Fubini applies)",
+      "6p: the two integrals $\\frac{973}{54}$ and $\\frac{2975}{216}$ (3p each)",
+      "3p: the final result $\\frac{763}{24}$"
+     ],
+     "refs": [
+      "c12 p17",
+      "c12 p19",
+      "c12 p23",
+      "c12 p24"
+     ]
+    }
+   ]
+  }
+ ]
+}

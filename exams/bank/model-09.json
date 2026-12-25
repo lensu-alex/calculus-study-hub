@@ -1,0 +1,186 @@
+{
+ "id": "model-09",
+ "title": "Variation 3",
+ "kind": "practice",
+ "style": "model",
+ "focus": "What is different: a series that converges but not absolutely (Leibniz and condensation), a proof about uniform convergence of functions, Lagrange multipliers with a linear constraint for a product, a differentiability question with nonzero partial derivatives at the origin, an improper integral at 0, a linear change of variables. None was asked in this form in the model or the 2026 papers. Points are the real ones times 10; the missing 10 are ex officio (add 10 to your score). No materials or calculators, like at the exam.",
+ "minutes": 120,
+ "total": 90,
+ "subjects": [
+  {
+   "n": 1,
+   "title": "Alternating series; proof about uniform convergence",
+   "points": 20,
+   "parts": [
+    {
+     "id": "1a",
+     "points": 10,
+     "q": "Study the convergence and the absolute convergence of the series $\\displaystyle\\sum_{n=2}^{\\infty}\\frac{(-1)^n}{n\\ln n}$.",
+     "answer": "**Convergence.** Let $a_n=\\frac1{n\\ln n}>0$, $n\\ge2$. $n$ and $\\ln n$ are positive and increasing, so $(a_n)_n$ is decreasing, and $a_n\\to0$. By the **Leibniz Criterion** $\\sum(-1)^na_n$ is convergent.\n**Absolute convergence.** $\\sum\\left|\\frac{(-1)^n}{n\\ln n}\\right|=\\sum\\frac1{n\\ln n}$. $(a_n)_n$ is decreasing with positive terms, so by the **Condensation Criterion** the series has the same nature as\n$$\\sum2^na_{2^n}=\\sum\\frac{2^n}{2^n\\ln2^n}=\\frac1{\\ln2}\\sum\\frac1n,$$\nwhich is divergent (harmonic series). So the series is not absolutely convergent.\nThe series is **convergent, but not absolutely convergent**.",
+     "rubric": [
+      "4p: Leibniz Criterion with decreasing and limit 0 checked",
+      "5p: the series of absolute values diverges (Condensation Criterion)",
+      "1p: conclusion: convergent, not absolutely convergent"
+     ],
+     "refs": [
+      "c2 p12",
+      "c2 p14",
+      "c2 p15",
+      "s3 p6"
+     ]
+    },
+    {
+     "id": "1b",
+     "points": 10,
+     "q": "Let $\\emptyset\\neq A\\subset\\mathbb{R}$ and $f_n,f:A\\to\\mathbb{R}$ for any $n\\in\\mathbb{N}$ be such that the sequence of functions $(f_n)_{n\\in\\mathbb{N}}$ converges uniformly to the function $f$. We consider $g_n,g:A\\to\\mathbb{R}$, $g_n(x)=2f_n(x)+\\cos(f_n(x))$ and $g(x)=2f(x)+\\cos(f(x))$. Show that the sequence of functions $(g_n)_{n\\in\\mathbb{N}}$ converges uniformly to the function $g$.",
+     "answer": "For $a,b\\in\\mathbb{R}$, by Lagrange's theorem there is $c$ between $a$ and $b$ with $\\cos a-\\cos b=-\\sin c\\cdot(a-b)$, so $|\\cos a-\\cos b|\\le|a-b|$ (also true for $a=b$).\nFor every $x\\in A$ and $n\\in\\mathbb{N}$:\n$$|g_n(x)-g(x)|\\le2|f_n(x)-f(x)|+|\\cos f_n(x)-\\cos f(x)|\\le3|f_n(x)-f(x)|.$$\nLet $\\varepsilon>0$. Since $f_n\\xrightarrow{u}f$, there is $n_\\varepsilon\\in\\mathbb{N}$ such that $|f_n(x)-f(x)|<\\frac\\varepsilon3$ for all $n\\ge n_\\varepsilon$ and all $x\\in A$. Then\n$$|g_n(x)-g(x)|<\\varepsilon\\quad\\forall n\\ge n_\\varepsilon,\\ \\forall x\\in A.$$\n$n_\\varepsilon$ does not depend on $x$, so $g_n\\xrightarrow{u}g$.",
+     "rubric": [
+      "3p: $|\\cos a-\\cos b|\\le|a-b|$ with proof",
+      "3p: $|g_n(x)-g(x)|\\le3|f_n(x)-f(x)|$ for all $x\\in A$",
+      "4p: uses the definition (or the supremum) with a rank independent of $x$ and concludes"
+     ],
+     "refs": [
+      "c6 p18",
+      "c6 p19",
+      "c7 p1",
+      "c6 p3"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "title": "Constrained extrema, linear constraint",
+   "points": 20,
+   "parts": [
+    {
+     "id": "2",
+     "points": 20,
+     "q": "Let $f:(0,\\infty)^3\\to\\mathbb{R}$, $f(x,y,z)=xyz^2$. Determine the local extremum points of the function $f$ constrained by $x+y+2z=4$ and specify their nature, where $(0,\\infty)^3=(0,\\infty)\\times(0,\\infty)\\times(0,\\infty)$.",
+     "answer": "$E=(0,\\infty)^3$ is open; $g(x,y,z)=x+y+2z-4$; $f,g$ are of class $C^2$ on $E$.\n$L(x,y,z)=xyz^2+\\lambda(x+y+2z-4)$. System:\n$$yz^2+\\lambda=0,\\quad xz^2+\\lambda=0,\\quad2xyz+2\\lambda=0,\\quad x+y+2z=4.$$\nThe first two equations give $yz^2=xz^2$, so $x=y$ ($z>0$). The second and the third give $xz^2=xyz$, so $z=y$ ($x,z>0$). Then $4x=4$, so $x=y=z=1$ and $\\lambda=-1$.\n$\\operatorname{rank}(1\\ 1\\ 2)=1$, so $(1,1,1)$ is the only constrained critical point.\n**Nature.** $\\frac{\\partial^2L}{\\partial x^2}=\\frac{\\partial^2L}{\\partial y^2}=0$, $\\frac{\\partial^2L}{\\partial z^2}=2xy$, $\\frac{\\partial^2L}{\\partial x\\partial y}=z^2$, $\\frac{\\partial^2L}{\\partial x\\partial z}=2yz$, $\\frac{\\partial^2L}{\\partial y\\partial z}=2xz$. At $(1,1,1)$:\n$$F(1,1,1)=2(dz)^2+2\\,dx\\,dy+4\\,dx\\,dz+4\\,dy\\,dz.$$\nFrom the constraint $dx+dy+2dz=0$, so $dz=-\\frac12(dx+dy)$. Replacing:\n$$F(1,1,1)_{\\text{constrained}}=\\frac12(dx+dy)^2+2\\,dx\\,dy-2(dx+dy)^2=-\\frac32(dx+dy)^2+2\\,dx\\,dy=-\\frac32(dx)^2-dx\\,dy-\\frac32(dy)^2,$$\ni.e. $F(1,1,1)_{\\text{constrained}}(u,v)=-\\left[\\frac12(u+v)^2+u^2+v^2\\right]\\le0$, with equality if and only if $u=v=0$.\nSo $(1,1,1)$ is a **local maximum point** of $f$ constrained by $x+y+2z=4$, with $f(1,1,1)=1$. It is the only constrained local extremum point.",
+     "rubric": [
+      "3p: Lagrange function with the constraint, class $C^2$ on an open set",
+      "6p: solves the system: $x=y=z=1$, $\\lambda=-1$",
+      "2p: rank condition",
+      "4p: second differential of $L$ at $(1,1,1)$",
+      "3p: replaces $dz=-\\frac12(dx+dy)$",
+      "2p: negative definite, so $(1,1,1)$ is a constrained local maximum point"
+     ],
+     "refs": [
+      "c10 p23",
+      "c10 p24",
+      "c10 p28",
+      "c10 p29",
+      "c11 p4",
+      "c11 p5",
+      "c11 p6",
+      "s12 p7",
+      "s12 p11"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "title": "Continuity, partial derivatives, differentiability",
+   "points": 20,
+   "parts": [
+    {
+     "id": "3a",
+     "points": 5,
+     "q": "Let $f:\\mathbb{R}^2\\to\\mathbb{R}$, $f(x,y)=\\begin{cases}\\dfrac{x^3-2y^3}{x^2+y^2}, & (x,y)\\neq(0,0)\\\\ 0, & (x,y)=(0,0).\\end{cases}$\nStudy the continuity of the function $f$.",
+     "answer": "$f$ is continuous on $\\mathbb{R}^2\\setminus\\{(0,0)\\}$ (operations with elementary functions). We study the continuity at $(0,0)$. Let $(x,y)\\neq(0,0)$.\nSince $x^2\\le x^2+y^2$ and $y^2\\le x^2+y^2$:\n$$|f(x,y)-f(0,0)|\\le|x|\\frac{x^2}{x^2+y^2}+2|y|\\frac{y^2}{x^2+y^2}\\le|x|+2|y|\\xrightarrow[(x,y)\\to(0,0)]{}0.$$\nSo $f$ is continuous at $(0,0)$, hence on $\\mathbb{R}^2$.",
+     "rubric": [
+      "1p: continuous away from the origin (elementary functions)",
+      "3p: a correct upper bound of $|f(x,y)-f(0,0)|$, justified",
+      "1p: the bound tends to 0, so $f$ is continuous on $\\mathbb{R}^2$"
+     ],
+     "refs": [
+      "c8 p23",
+      "s10 p11"
+     ]
+    },
+    {
+     "id": "3b",
+     "points": 10,
+     "q": "For the function $f$ from part a), determine $\\frac{\\partial f}{\\partial x}$ and $\\frac{\\partial f}{\\partial y}$.",
+     "answer": "Let $(x,y)\\neq(0,0)$. By the quotient rule:\n$$\\frac{\\partial f}{\\partial x}(x,y)=\\frac{3x^2(x^2+y^2)-2x(x^3-2y^3)}{(x^2+y^2)^2}=\\frac{x^4+3x^2y^2+4xy^3}{(x^2+y^2)^2}$$\n$$\\frac{\\partial f}{\\partial y}(x,y)=\\frac{-6y^2(x^2+y^2)-2y(x^3-2y^3)}{(x^2+y^2)^2}=\\frac{-2y^4-6x^2y^2-2x^3y}{(x^2+y^2)^2}$$\nAt $(0,0)$ we use the definition:\n$\\frac{\\partial f}{\\partial x}(0,0)=\\lim_{t\\to0}\\frac{f(t,0)-f(0,0)}t=\\lim_{t\\to0}\\frac{\\frac{t^3}{t^2}}t=1$ and $\\frac{\\partial f}{\\partial y}(0,0)=\\lim_{t\\to0}\\frac{f(0,t)-f(0,0)}t=\\lim_{t\\to0}\\frac{\\frac{-2t^3}{t^2}}t=-2$.",
+     "rubric": [
+      "3p: $\\frac{\\partial f}{\\partial x}$ for $(x,y)\\neq(0,0)$ (any equivalent form)",
+      "3p: $\\frac{\\partial f}{\\partial y}$ for $(x,y)\\neq(0,0)$ (any equivalent form)",
+      "2p: $\\frac{\\partial f}{\\partial x}(0,0)$ from the definition",
+      "2p: $\\frac{\\partial f}{\\partial y}(0,0)$ from the definition"
+     ],
+     "refs": [
+      "c8 p13",
+      "s10 p12"
+     ]
+    },
+    {
+     "id": "3c",
+     "points": 5,
+     "q": "Study the differentiability of the function $f$ from part a).",
+     "answer": "$\\frac{\\partial f}{\\partial x}$ and $\\frac{\\partial f}{\\partial y}$ are continuous on $\\mathbb{R}^2\\setminus\\{(0,0)\\}$, which is open, so $f$ is differentiable on $\\mathbb{R}^2\\setminus\\{(0,0)\\}$.\nAt $(0,0)$: if $f$ were differentiable, then $df(0,0)(u,v)=1\\cdot u+(-2)\\cdot v=u-2v$. We study\n$$\\lim_{(x,y)\\to(0,0)}\\frac{f(x,y)-f(0,0)-(x-2y)}{\\sqrt{x^2+y^2}}.$$\nThe numerator is $\\frac{x^3-2y^3-(x-2y)(x^2+y^2)}{x^2+y^2}=\\frac{2x^2y-xy^2}{x^2+y^2}$, so the quotient is $\\frac{xy(2x-y)}{(x^2+y^2)\\sqrt{x^2+y^2}}$.\nChoose $(x_n,y_n)=\\left(\\frac1n,\\frac1n\\right)\\to(0,0)$: the quotient is $\\frac{\\frac1{n^3}}{\\frac2{n^2}\\cdot\\frac{\\sqrt2}n}=\\frac1{2\\sqrt2}\\not\\to0$.\nSo $f$ is **not differentiable at $(0,0)$**; it is differentiable exactly on $\\mathbb{R}^2\\setminus\\{(0,0)\\}$.",
+     "rubric": [
+      "1p: differentiable on $\\mathbb{R}^2\\setminus\\{(0,0)\\}$ (continuous partial derivatives, open set)",
+      "2p: the only candidate for $df(0,0)$ and the limit that has to be studied",
+      "2p: a sequence such as $(\\frac1n,\\frac1n)$ gives $\\frac1{2\\sqrt2}\\neq0$, so $f$ is not differentiable at $(0,0)$"
+     ],
+     "refs": [
+      "c8 p14",
+      "c8 p19",
+      "s10 p5",
+      "s10 p13"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "title": "Improper integral of the second type",
+   "points": 10,
+   "parts": [
+    {
+     "id": "4",
+     "points": 10,
+     "q": "Calculate $\\displaystyle\\int_0^1\\frac{1}{\\sqrt x\\,(1+x)}\\,dx$.",
+     "answer": "The function is defined on $(0,1]$ and unbounded near 0, so this is an improper integral of the second type:\n$$\\int_0^1\\frac{dx}{\\sqrt x(1+x)}=\\lim_{c\\to0,\\,c>0}\\int_c^1\\frac{dx}{\\sqrt x(1+x)}.$$\nSubstitution $\\sqrt x=t$, $x=t^2$, $dx=2t\\,dt$:\n$$\\int_c^1\\frac{dx}{\\sqrt x(1+x)}=\\int_{\\sqrt c}^1\\frac{2t}{t(1+t^2)}dt=2\\operatorname{arctg}1-2\\operatorname{arctg}\\sqrt c.$$\nFor $c\\to0$: $2\\cdot\\frac\\pi4-0=\\frac\\pi2$. The integral is convergent and equals $\\frac\\pi2$.",
+     "rubric": [
+      "3p: sees the problem at 0 and writes the limit $c\\to0$, $c>0$",
+      "4p: substitution $t=\\sqrt x$ (or the antiderivative $2\\operatorname{arctg}\\sqrt x$)",
+      "3p: limit and result $\\frac\\pi2$"
+     ],
+     "refs": [
+      "c11 p21",
+      "c11 p22"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "title": "Double integral with a change of variables",
+   "points": 20,
+   "parts": [
+    {
+     "id": "5",
+     "points": 20,
+     "q": "Using the change of variables $u=x+y$, $v=x-y$, calculate $\\displaystyle\\iint_A(x^2-y^2)\\,dx\\,dy$, where $A=\\{(x,y)\\in\\mathbb{R}^2\\mid1\\le x+y\\le2,\\ 0\\le x-y\\le1\\}$.",
+     "answer": "$u=x+y$, $v=x-y$ gives $x=\\frac{u+v}2$, $y=\\frac{u-v}2$. This is a bijection of class $C^1$ between $B=[1,2]\\times[0,1]$ (in $u,v$) and $A$, with Jacobian\n$$\\frac{D(x,y)}{D(u,v)}=\\begin{vmatrix}\\frac12&\\frac12\\\\\\frac12&-\\frac12\\end{vmatrix}=-\\frac12,\\qquad\\left|-\\frac12\\right|=\\frac12.$$\n$B$ is a compact rectangle, so $A$ is compact and Jordan measurable; $f(x,y)=x^2-y^2=(x+y)(x-y)=uv$ is continuous. By the change of variables formula and Fubini:\n$$\\iint_A(x^2-y^2)\\,dx\\,dy=\\iint_Buv\\cdot\\frac12\\,du\\,dv=\\frac12\\int_1^2u\\,du\\cdot\\int_0^1v\\,dv=\\frac12\\cdot\\frac32\\cdot\\frac12=\\frac38.$$",
+     "rubric": [
+      "4p: expresses $x,y$ in $u,v$ and finds $B=[1,2]\\times[0,1]$",
+      "6p: Jacobian $-\\frac12$ and its absolute value $\\frac12$ in the formula",
+      "4p: $x^2-y^2=uv$",
+      "6p: Fubini on the rectangle, result $\\frac38$"
+     ],
+     "refs": [
+      "c12 p15",
+      "c12 p18",
+      "c12 p19"
+     ],
+     "note": "The change of variables formula is not in Course 12 yet: $\\iint_Af(x,y)\\,dx\\,dy=\\iint_Bf(x(u,v),y(u,v))\\cdot\\left|\\frac{D(x,y)}{D(u,v)}\\right|du\\,dv$. Polar coordinates are a particular case."
+    }
+   ]
+  }
+ ]
+}

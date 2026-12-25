@@ -1,0 +1,172 @@
+{
+ "id": "model-07",
+ "title": "Variation 1",
+ "kind": "practice",
+ "style": "model",
+ "focus": "What is different: uniform convergence of a series of functions (Weierstrass), a limit moved under the integral, Lagrange multipliers with a linear constraint, a Taylor polynomial of order 2, convergence of an improper integral by comparison. All are taught in the course, none was asked in the model or the 2026 papers. Points are the real ones times 10; the missing 10 are ex officio (add 10 to your score). No materials or calculators, like at the exam.",
+ "minutes": 120,
+ "total": 90,
+ "subjects": [
+  {
+   "n": 1,
+   "title": "Series of functions; limit and integral",
+   "points": 20,
+   "parts": [
+    {
+     "id": "1a",
+     "points": 10,
+     "q": "Show that the series of functions $\\displaystyle\\sum_{n=1}^{\\infty}\\frac{x}{n(1+nx^2)}$, $x\\in\\mathbb{R}$, converges uniformly on $\\mathbb{R}$ and that its sum is a continuous function.",
+     "answer": "Let $f_n:\\mathbb{R}\\to\\mathbb{R}$, $f_n(x)=\\frac x{n(1+nx^2)}$. By the inequality of means $1+nx^2\\ge2\\sqrt n\\,|x|$, so for $x\\neq0$\n$$|f_n(x)|=\\frac{|x|}{n(1+nx^2)}\\le\\frac{|x|}{2n\\sqrt n\\,|x|}=\\frac1{2n^{\\frac32}},$$\nand for $x=0$ we have $f_n(0)=0\\le\\frac1{2n^{3/2}}$.\nThe series $\\sum\\frac1{2n^{3/2}}$ is convergent (generalised harmonic series, $\\frac32>1$). By the **Weierstrass Theorem** $\\sum f_n$ converges absolutely and uniformly on $\\mathbb{R}$.\nEvery $f_n$ is continuous on $\\mathbb{R}$ and the convergence is uniform, so the sum of the series is continuous on $\\mathbb{R}$.",
+     "rubric": [
+      "5p: a bound independent of $x$: $|f_n(x)|\\le\\frac1{2n^{3/2}}$, with $x=0$ covered",
+      "3p: the numerical series converges and the Weierstrass Theorem gives uniform convergence",
+      "2p: $f_n$ continuous and uniform convergence, so the sum is continuous"
+     ],
+     "refs": [
+      "c7 p12",
+      "s9 p1",
+      "c2 p8"
+     ]
+    },
+    {
+     "id": "1b",
+     "points": 10,
+     "q": "Determine $\\displaystyle\\lim_{n\\to\\infty}\\int_0^1\\frac{n\\,e^x+\\sin(nx)}{n+x}\\,dx$.",
+     "answer": "Let $f_n:[0,1]\\to\\mathbb{R}$, $f_n(x)=\\frac{ne^x+\\sin(nx)}{n+x}$, $n\\in\\mathbb{N}^{\\ast}$.\n**Pointwise**: $f_n(x)=\\frac{e^x+\\frac{\\sin(nx)}n}{1+\\frac xn}\\to e^x$. Let $f(x)=e^x$.\n**Uniform**: for $x\\in[0,1]$\n$$|f_n(x)-f(x)|=\\left|\\frac{\\sin(nx)-xe^x}{n+x}\\right|\\le\\frac{1+e}n\\to0,$$\nso $f_n\\xrightarrow{u}f$ on $[0,1]$.\nEvery $f_n$ is continuous, so integrable on $[0,1]$. By the theorem of permutation of the limit with the integral:\n$$\\lim_{n\\to\\infty}\\int_0^1f_n(x)\\,dx=\\int_0^1e^x\\,dx=e-1.$$",
+     "rubric": [
+      "2p: pointwise limit $e^x$",
+      "4p: uniform convergence, for example the bound $\\frac{1+e}n$",
+      "2p: $f_n$ integrable, names the theorem that moves the limit under the integral",
+      "2p: result $e-1$"
+     ],
+     "refs": [
+      "c11 p11",
+      "c11 p12",
+      "c6 p19"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "title": "Constrained extrema, linear constraint",
+   "points": 20,
+   "parts": [
+    {
+     "id": "2",
+     "points": 20,
+     "q": "Let $f:\\mathbb{R}^3\\to\\mathbb{R}$, $f(x,y,z)=x^2+2y^2+3z^2$. Determine the local extremum points of the function $f$ subject to $x+2y+3z=6$ and specify their nature.",
+     "answer": "Let $E=\\mathbb{R}^3$ (open), $g(x,y,z)=x+2y+3z-6$, $A=\\{(x,y,z)\\mid g(x,y,z)=0\\}$. $f,g$ are of class $C^2$ on $E$.\n$L(x,y,z)=x^2+2y^2+3z^2+\\lambda(x+2y+3z-6)$. We solve\n$$2x+\\lambda=0,\\quad4y+2\\lambda=0,\\quad6z+3\\lambda=0,\\quad x+2y+3z=6.$$\nThe first three equations give $x=y=z=-\\frac\\lambda2$; then $6\\cdot\\left(-\\frac\\lambda2\\right)=6$, so $\\lambda=-2$ and $x=y=z=1$.\n$\\operatorname{rank}\\left(\\frac{\\partial g}{\\partial x}\\ \\frac{\\partial g}{\\partial y}\\ \\frac{\\partial g}{\\partial z}\\right)=\\operatorname{rank}(1\\ 2\\ 3)=1$, so $(1,1,1)$ is the only critical point of $f$ constrained by $g=0$.\n**Nature.** $\\frac{\\partial^2L}{\\partial x^2}=2$, $\\frac{\\partial^2L}{\\partial y^2}=4$, $\\frac{\\partial^2L}{\\partial z^2}=6$, the mixed derivatives are 0, so\n$$F(1,1,1)=d^2L(1,1,1)=2(dx)^2+4(dy)^2+6(dz)^2.$$\nDifferentiating the constraint: $dx+2dy+3dz=0$, so $dx=-2dy-3dz$ and\n$$F(1,1,1)_{\\text{constrained}}(v,w)=2(2v+3w)^2+4v^2+6w^2\\ge0,$$\nwith equality if and only if $v=w=0$. So $(1,1,1)$ is a **local minimum point** of $f$ subject to $x+2y+3z=6$, with $f(1,1,1)=6$. It is the only constrained local extremum point.",
+     "rubric": [
+      "3p: Lagrange function with the constraint $g$, class $C^2$",
+      "6p: solves the system: $\\lambda=-2$, $(x,y,z)=(1,1,1)$",
+      "2p: rank condition",
+      "4p: second differential of $L$ at the point",
+      "3p: differentiates the constraint and substitutes",
+      "2p: positive definite, so $(1,1,1)$ is a constrained local minimum point"
+     ],
+     "refs": [
+      "c10 p23",
+      "c10 p24",
+      "c10 p26",
+      "c10 p28",
+      "c10 p29",
+      "s12 p7",
+      "s12 p8",
+      "s12 p11"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "title": "Taylor polynomial of order 2",
+   "points": 20,
+   "parts": [
+    {
+     "id": "3a",
+     "points": 10,
+     "q": "Let $f:\\mathbb{R}^2\\to\\mathbb{R}$, $f(x,y)=x^2y+e^{x-y}$. Determine the partial derivatives of order 1 and 2 of the function $f$, then $df(1,1)$.",
+     "answer": "For all $(x,y)\\in\\mathbb{R}^2$:\n$\\frac{\\partial f}{\\partial x}=2xy+e^{x-y}$, $\\frac{\\partial f}{\\partial y}=x^2-e^{x-y}$.\n$\\frac{\\partial^2f}{\\partial x^2}=2y+e^{x-y}$, $\\frac{\\partial^2f}{\\partial y^2}=e^{x-y}$, $\\frac{\\partial^2f}{\\partial x\\partial y}=2x-e^{x-y}=\\frac{\\partial^2f}{\\partial y\\partial x}$ (Schwarz).\nThe partial derivatives of order 1 are continuous on the open set $\\mathbb{R}^2$, so $f$ is differentiable. $\\frac{\\partial f}{\\partial x}(1,1)=2+1=3$, $\\frac{\\partial f}{\\partial y}(1,1)=1-1=0$, hence $df(1,1)=3\\,dx+0\\,dy=3\\,dx$.",
+     "rubric": [
+      "3p: partial derivatives of order 1",
+      "5p: partial derivatives of order 2",
+      "2p: $df(1,1)=3\\,dx$"
+     ],
+     "refs": [
+      "c9 p20",
+      "c9 p22",
+      "c9 p27",
+      "c9 p28"
+     ]
+    },
+    {
+     "id": "3b",
+     "points": 10,
+     "q": "For the function $f$ from part a), determine $d^2f(1,1)$ and the Taylor polynomial of order 2 associated to $f$ at the point $(1,1)$.",
+     "answer": "$\\frac{\\partial^2f}{\\partial x^2}(1,1)=3$, $\\frac{\\partial^2f}{\\partial x\\partial y}(1,1)=1$, $\\frac{\\partial^2f}{\\partial y^2}(1,1)=1$, so\n$$d^2f(1,1)(u,v)^2=3u^2+2uv+v^2,\\quad\\text{i.e. }d^2f(1,1)=3(dx)^2+2\\,dx\\,dy+(dy)^2.$$\n$f(1,1)=1+1=2$. Therefore\n$$T_2(x,y)=f(1,1)+\\frac1{1!}df(1,1)(x-1,y-1)+\\frac1{2!}d^2f(1,1)(x-1,y-1)^2$$\n$$=2+3(x-1)+\\frac12\\left[3(x-1)^2+2(x-1)(y-1)+(y-1)^2\\right].$$",
+     "rubric": [
+      "4p: $d^2f(1,1)=3(dx)^2+2dx\\,dy+(dy)^2$",
+      "3p: correct Taylor formula of order 2",
+      "3p: $T_2(x,y)=2+3(x-1)+\\frac32(x-1)^2+(x-1)(y-1)+\\frac12(y-1)^2$"
+     ],
+     "refs": [
+      "c9 p24",
+      "c9 p26",
+      "c9 p29",
+      "c9 p30"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "title": "Improper integral",
+   "points": 10,
+   "parts": [
+    {
+     "id": "4",
+     "points": 10,
+     "q": "Study the convergence of the improper integral $\\displaystyle\\int_1^{\\infty}\\frac{\\sqrt x+1}{x^2+3}\\,dx$.",
+     "answer": "Let $f,g:[1,\\infty)\\to[0,\\infty)$, $f(x)=\\frac{\\sqrt x+1}{x^2+3}$, $g(x)=\\frac1{x^{3/2}}>0$. Both are continuous, so integrable on every $[1,d]$.\n$$\\lim_{x\\to\\infty}\\frac{f(x)}{g(x)}=\\lim_{x\\to\\infty}\\frac{x^{\\frac32}(\\sqrt x+1)}{x^2+3}=\\lim_{x\\to\\infty}\\frac{x^2+x^{\\frac32}}{x^2+3}=1\\in(0,\\infty).$$\nBy the Comparison Criterion with limits the two integrals have the same nature.\n$$\\int_1^\\infty\\frac{dx}{x^{3/2}}=\\lim_{d\\to\\infty}\\left(2-\\frac2{\\sqrt d}\\right)=2\\in\\mathbb{R},$$\nso it is convergent, and the given integral is **convergent**.",
+     "rubric": [
+      "3p: comparison function $\\frac1{x^{3/2}}$, both functions positive",
+      "4p: the limit of the quotient is 1 (or a correct inequality)",
+      "2p: $\\int_1^\\infty x^{-3/2}dx$ is convergent",
+      "1p: conclusion: convergent"
+     ],
+     "refs": [
+      "c11 p26",
+      "c11 p27",
+      "c11 p30"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "title": "Double integral",
+   "points": 20,
+   "parts": [
+    {
+     "id": "5",
+     "points": 20,
+     "q": "Calculate $\\displaystyle\\iint_A\\frac{x^2}{y^2}\\,dx\\,dy$, where $A$ is the planar set bounded by the curves $y=x$, $xy=1$ and $x=2$.",
+     "answer": "For $x>0$ the hyperbola is $y=\\frac1x$. It meets $y=x$ at $x=1$ (from $x^2=1$). For $x\\in[1,2]$, $\\frac1x\\le x$, so\n$$A=\\left\\{(x,y)\\mid x\\in[1,2],\\ \\frac1x\\le y\\le x\\right\\}.$$\n$\\alpha(x)=\\frac1x$ and $\\beta(x)=x$ are continuous on $[1,2]$, so $A$ is Jordan measurable and compact. $f(x,y)=\\frac{x^2}{y^2}$ is continuous on $A$ ($y\\ge\\frac12>0$). By Fubini:\n$$\\iint_A\\frac{x^2}{y^2}\\,dx\\,dy=\\int_1^2x^2\\left(-\\frac1y\\Big|_{y=\\frac1x}^{y=x}\\right)dx=\\int_1^2x^2\\left(x-\\frac1x\\right)dx=\\int_1^2(x^3-x)\\,dx=\\frac{15}4-\\frac32=\\frac94.$$",
+     "rubric": [
+      "6p: intersection $x=1$ and $A$: $x\\in[1,2]$, $\\frac1x\\le y\\le x$",
+      "3p: continuous bounds, measurable and compact set, $f$ continuous on $A$ (Fubini)",
+      "6p: inner integral $x^2(x-\\frac1x)$",
+      "5p: outer integral, result $\\frac94$"
+     ],
+     "refs": [
+      "c12 p17",
+      "c12 p19",
+      "c12 p22",
+      "c12 p23"
+     ]
+    }
+   ]
+  }
+ ]
+}

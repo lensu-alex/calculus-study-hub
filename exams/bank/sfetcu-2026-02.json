@@ -1,0 +1,189 @@
+{
+ "id": "sfetcu-2026-02",
+ "title": "Resit 18.02.2026",
+ "kind": "past",
+ "prof": true,
+ "date": "18 February 2026",
+ "focus": "The resit paper given by Răzvan Sfetcu on 18 February 2026. A convergence proof (ratio criterion), the set of convergence of a power series, continuity and differentiability of a function of two variables, Gamma and Beta integrals, a double integral in polar coordinates.",
+ "minutes": 120,
+ "total": 90,
+ "subjects": [
+  {
+   "n": 1,
+   "title": "Convergence of a sequence",
+   "points": 10,
+   "parts": [
+    {
+     "id": "1",
+     "points": 10,
+     "q": "Let $\\alpha\\in(0,\\infty)$ and $x\\in\\mathbb{R}$ be arbitrary fixed values and $$x_n=\\frac{x}{\\alpha+2}+\\frac{x^2}{(\\alpha+2)(\\alpha+4)}+\\ldots+\\frac{x^n}{(\\alpha+2)(\\alpha+4)\\cdot\\ldots\\cdot(\\alpha+2n)}$$ for any $n\\in\\mathbb{N}^\\ast$. Prove that the sequence of real numbers $(x_n)_{n\\in\\mathbb{N}^\\ast}$ is convergent.",
+     "answer": "Let $a_n=\\frac{x^n}{(\\alpha+2)(\\alpha+4)\\cdot\\ldots\\cdot(\\alpha+2n)}$ $\\forall n\\in\\mathbb{N}^\\ast$. Then $x_n=a_1+a_2+\\ldots+a_n$ is the sequence of partial sums of the series $\\sum_{n=1}^{\\infty}a_n$, so $(x_n)_n$ is convergent if and only if this series is convergent.\n**Case 1:** $x=0$. Then $x_n=0$ $\\forall n\\in\\mathbb{N}^\\ast$, so $(x_n)_n$ is convergent.\n**Case 2:** $x\\ne0$. We study the absolute convergence. $|a_n|=\\frac{|x|^n}{(\\alpha+2)(\\alpha+4)\\cdot\\ldots\\cdot(\\alpha+2n)}>0$ (because $\\alpha>0$) and\n$$\\lim_{n\\to\\infty}\\frac{|a_{n+1}|}{|a_n|}=\\lim_{n\\to\\infty}\\frac{|x|^{n+1}}{(\\alpha+2)\\cdot\\ldots\\cdot(\\alpha+2n)(\\alpha+2n+2)}\\cdot\\frac{(\\alpha+2)\\cdot\\ldots\\cdot(\\alpha+2n)}{|x|^n}=\\lim_{n\\to\\infty}\\frac{|x|}{\\alpha+2n+2}=0<1.$$\nBy the Ratio Criterion $\\sum_{n=1}^{\\infty}|a_n|$ is convergent, i.e. $\\sum_{n=1}^{\\infty}a_n$ is absolutely convergent, hence convergent.\nSo its sequence of partial sums $(x_n)_n$ is **convergent**, for every $\\alpha\\in(0,\\infty)$ and $x\\in\\mathbb{R}$.",
+     "rubric": [
+      "3p: $x_n$ is the partial sum of the series $\\sum a_n$",
+      "1p: the case $x=0$ treated separately",
+      "4p: the ratio criterion for $\\sum|a_n|$: the limit is $0<1$",
+      "2p: absolutely convergent implies convergent, so $(x_n)$ converges"
+     ],
+     "refs": [
+      "c2 p2",
+      "c2 p3",
+      "c2 p10",
+      "c2 p14",
+      "s9 p5"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "title": "Power series",
+   "points": 20,
+   "parts": [
+    {
+     "id": "2",
+     "points": 20,
+     "q": "Determine the set of convergence of the power series $$\\sum_{n=1}^{\\infty}\\frac{(-1)^n}{1+\\sqrt{n+3}}\\cdot(x+2)^n.$$",
+     "answer": "We denote $y=x+2$. The series becomes $\\sum_{n=1}^{\\infty}a_ny^n$, with $a_n=\\frac{(-1)^n}{1+\\sqrt{n+3}}$ $\\forall n\\in\\mathbb{N}^\\ast$.\n**The radius.**\n$$\\lim_{n\\to\\infty}\\frac{|a_{n+1}|}{|a_n|}=\\lim_{n\\to\\infty}\\frac{1+\\sqrt{n+3}}{1+\\sqrt{n+4}}=1\\Rightarrow R=\\frac11=1.$$\nLet $B$ be the set of convergence of the series in $y$. Then $(-1,1)\\subseteq B\\subseteq[-1,1]$. We study the endpoints.\n**If $y=1$**, the series becomes $\\sum_{n=1}^{\\infty}(-1)^n\\frac{1}{1+\\sqrt{n+3}}$. The sequence $\\left(\\frac{1}{1+\\sqrt{n+3}}\\right)_n$ has positive terms, is decreasing and tends to $0$, so by the Leibniz Criterion the series is convergent. Hence $1\\in B$.\n**If $y=-1$**, the series becomes $\\sum_{n=1}^{\\infty}\\frac{(-1)^n(-1)^n}{1+\\sqrt{n+3}}=\\sum_{n=1}^{\\infty}\\frac{1}{1+\\sqrt{n+3}}$. We compare with $\\sum_{n=1}^{\\infty}\\frac{1}{\\sqrt n}$:\n$$\\lim_{n\\to\\infty}\\frac{\\frac{1}{1+\\sqrt{n+3}}}{\\frac{1}{\\sqrt n}}=\\lim_{n\\to\\infty}\\frac{\\sqrt n}{1+\\sqrt{n+3}}=1\\in(0,\\infty).$$\nBy the comparison criterion with limits the two series have the same nature, and $\\sum\\frac{1}{n^{1/2}}$ is divergent (generalised harmonic series, $\\frac12\\le1$). So the series is divergent and $-1\\notin B$.\nHence $B=(-1,1]$. Back to $x$: $-1<x+2\\le1\\iff-3<x\\le-1$.\nThe set of convergence is $A=(-3,-1]$.",
+     "rubric": [
+      "2p: the substitution $y=x+2$",
+      "5p: the radius of convergence $R=1$",
+      "5p: $y=1$ ($x=-1$): convergent by Leibniz, with the hypotheses checked",
+      "5p: $y=-1$ ($x=-3$): divergent by comparison with $\\sum\\frac{1}{\\sqrt n}$",
+      "3p: the set of convergence $(-3,-1]$"
+     ],
+     "refs": [
+      "c7 p17",
+      "c7 p18",
+      "c2 p13",
+      "c2 p15",
+      "s9 p8",
+      "s9 p9",
+      "s9 p10"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "title": "Continuity, partial derivatives, differentiability",
+   "points": 20,
+   "parts": [
+    {
+     "id": "3a",
+     "points": 5,
+     "q": "Let $f:\\mathbb{R}^2\\to\\mathbb{R}$, $$f(x,y)=\\begin{cases}\\dfrac{x^7y^2}{\\sqrt{x^{14}+y^{16}}}&;\\ \\text{if }(x,y)\\neq(0,0)\\\\[2ex]0&;\\ \\text{if }(x,y)=(0,0).\\end{cases}$$\nStudy the continuity of the function $f$.",
+     "answer": "$f$ is continuous on $\\mathbb{R}^2\\setminus\\{(0,0)\\}$ (operations with elementary functions). We study the continuity at $(0,0)$.\nLet $(x,y)\\in\\mathbb{R}^2\\setminus\\{(0,0)\\}$. We have $\\sqrt{x^{14}+y^{16}}\\ge\\sqrt{x^{14}}=|x|^7$, so $\\frac{|x|^7}{\\sqrt{x^{14}+y^{16}}}\\le1$. Then\n$$|f(x,y)-f(0,0)|=\\frac{|x|^7y^2}{\\sqrt{x^{14}+y^{16}}}\\le y^2\\xrightarrow[(x,y)\\to(0,0)]{}0.$$\nBy the squeeze criterion $\\lim_{(x,y)\\to(0,0)}f(x,y)=0=f(0,0)$, so $f$ is continuous at $(0,0)$. Hence $f$ is **continuous on $\\mathbb{R}^2$**.",
+     "rubric": [
+      "1p: continuous on $\\mathbb{R}^2\\setminus\\{(0,0)\\}$ (elementary functions)",
+      "3p: a correct bound, $|f(x,y)|\\le y^2$, tending to $0$",
+      "1p: conclusion: continuous at $(0,0)$, so on $\\mathbb{R}^2$"
+     ],
+     "refs": [
+      "s11 p2",
+      "s10 p1",
+      "c5 p17"
+     ]
+    },
+    {
+     "id": "3b",
+     "points": 10,
+     "q": "For the function $f$ from a), determine $\\frac{\\partial f}{\\partial x}$ and $\\frac{\\partial f}{\\partial y}$.",
+     "answer": "Let $(x,y)\\in\\mathbb{R}^2\\setminus\\{(0,0)\\}$. By the quotient rule:\n$$\\frac{\\partial f}{\\partial x}(x,y)=\\frac{7x^6y^2\\sqrt{x^{14}+y^{16}}-x^7y^2\\cdot\\frac{14x^{13}}{2\\sqrt{x^{14}+y^{16}}}}{x^{14}+y^{16}}=\\frac{7x^6y^2(x^{14}+y^{16})-7x^{20}y^2}{(x^{14}+y^{16})\\sqrt{x^{14}+y^{16}}},$$\n$$\\frac{\\partial f}{\\partial y}(x,y)=\\frac{2x^7y\\sqrt{x^{14}+y^{16}}-x^7y^2\\cdot\\frac{16y^{15}}{2\\sqrt{x^{14}+y^{16}}}}{x^{14}+y^{16}}=\\frac{2x^7y(x^{14}+y^{16})-8x^7y^{17}}{(x^{14}+y^{16})\\sqrt{x^{14}+y^{16}}}.$$\nAt $(0,0)$ we use the definition:\n$$\\frac{\\partial f}{\\partial x}(0,0)=\\lim_{t\\to0}\\frac{f((0,0)+te_1)-f(0,0)}{t}=\\lim_{t\\to0}\\frac{f(t,0)-0}{t}=\\lim_{t\\to0}\\frac{\\frac{t^7\\cdot0}{\\sqrt{t^{14}+0}}}{t}=\\lim_{t\\to0}\\frac0t=0,$$\n$$\\frac{\\partial f}{\\partial y}(0,0)=\\lim_{t\\to0}\\frac{f((0,0)+te_2)-f(0,0)}{t}=\\lim_{t\\to0}\\frac{f(0,t)-0}{t}=\\lim_{t\\to0}\\frac{\\frac{0\\cdot t^2}{\\sqrt{0+t^{16}}}}{t}=\\lim_{t\\to0}\\frac0t=0.$$\nSo both partial derivatives exist on the whole of $\\mathbb{R}^2$, with the formulas above away from the origin and the value $0$ at $(0,0)$.\nSimplified: $\\frac{\\partial f}{\\partial x}=\\frac{7x^6y^{18}}{(x^{14}+y^{16})^{3/2}}$ and $\\frac{\\partial f}{\\partial y}=\\frac{2x^7y(x^{14}-3y^{16})}{(x^{14}+y^{16})^{3/2}}$ for $(x,y)\\ne(0,0)$.",
+     "rubric": [
+      "3p: $\\frac{\\partial f}{\\partial x}=\\frac{7x^6y^{18}}{(x^{14}+y^{16})^{3/2}}$ for $(x,y)\\ne(0,0)$ (any equivalent form)",
+      "3p: $\\frac{\\partial f}{\\partial y}=\\frac{2x^7y(x^{14}-3y^{16})}{(x^{14}+y^{16})^{3/2}}$ for $(x,y)\\ne(0,0)$ (any equivalent form)",
+      "2p: $\\frac{\\partial f}{\\partial x}(0,0)=0$ from the definition",
+      "2p: $\\frac{\\partial f}{\\partial y}(0,0)=0$ from the definition"
+     ],
+     "refs": [
+      "s11 p3",
+      "s11 p4",
+      "c8 p13"
+     ]
+    },
+    {
+     "id": "3c",
+     "points": 5,
+     "q": "For the function $f$ from a), study the differentiability of $f$.",
+     "answer": "$\\frac{\\partial f}{\\partial x}$ and $\\frac{\\partial f}{\\partial y}$ are continuous on $\\mathbb{R}^2\\setminus\\{(0,0)\\}$ (operations with elementary functions) and $\\mathbb{R}^2\\setminus\\{(0,0)\\}$ is open, so by the differentiability criterion $f$ is differentiable on $\\mathbb{R}^2\\setminus\\{(0,0)\\}$.\nWe study the differentiability at $(0,0)$. If $f$ were differentiable at $(0,0)$, its differential would be $df(0,0):\\mathbb{R}^2\\to\\mathbb{R}$, $df(0,0)(u,v)=\\frac{\\partial f}{\\partial x}(0,0)u+\\frac{\\partial f}{\\partial y}(0,0)v=0$. So we study\n$$\\lim_{(x,y)\\to(0,0)}\\frac{f(x,y)-f(0,0)-df(0,0)((x,y)-(0,0))}{\\|(x,y)-(0,0)\\|}=\\lim_{(x,y)\\to(0,0)}\\frac{x^7y^2}{\\sqrt{x^{14}+y^{16}}\\cdot\\sqrt{x^2+y^2}}.$$\nWith the bound from a) and $\\frac{|y|}{\\sqrt{x^2+y^2}}\\le1$:\n$$0\\le\\left|\\frac{x^7y^2}{\\sqrt{x^{14}+y^{16}}\\sqrt{x^2+y^2}}\\right|\\le\\frac{y^2}{\\sqrt{x^2+y^2}}=|y|\\cdot\\frac{|y|}{\\sqrt{x^2+y^2}}\\le|y|\\xrightarrow[(x,y)\\to(0,0)]{}0.$$\nBy the squeeze criterion the limit is $0$, so $f$ is differentiable at $(0,0)$, with $df(0,0)=0$. Hence $f$ is **differentiable on $\\mathbb{R}^2$**.",
+     "rubric": [
+      "1p: differentiable on $\\mathbb{R}^2\\setminus\\{(0,0)\\}$: continuous partial derivatives on an open set",
+      "2p: candidate $df(0,0)=0$ and the right limit to study, with $\\sqrt{x^2+y^2}$ in the denominator",
+      "2p: the quotient is at most $|y|\\to0$, so $f$ is differentiable at $(0,0)$ and on $\\mathbb{R}^2$"
+     ],
+     "refs": [
+      "s11 p4",
+      "s11 p5",
+      "s11 p6",
+      "c8 p14",
+      "c8 p19"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "title": "Gamma and Beta",
+   "points": 20,
+   "parts": [
+    {
+     "id": "4a",
+     "points": 10,
+     "q": "Using, if necessary, the functions $\\Gamma$ and $B$, determine: $$\\int_0^{\\infty}x^{11}e^{-x^8}\\,dx.$$",
+     "answer": "Substitution: $x^8=t\\Rightarrow x=t^{\\frac18}$, $dx=\\frac18t^{\\frac18-1}\\,dt=\\frac18t^{-\\frac78}\\,dt$; $x=0\\Rightarrow t=0$; $x\\to\\infty\\Rightarrow t\\to\\infty$.\n$$\\int_0^{\\infty}x^{11}e^{-x^8}\\,dx=\\int_0^{\\infty}t^{\\frac{11}{8}}e^{-t}\\cdot\\frac18t^{-\\frac78}\\,dt=\\frac18\\int_0^{\\infty}t^{\\frac12}e^{-t}\\,dt=\\frac18\\int_0^{\\infty}t^{\\frac32-1}e^{-t}\\,dt=\\frac18\\Gamma\\left(\\frac32\\right).$$\nWe use $\\Gamma(1+x)=x\\Gamma(x)$ and $\\Gamma\\left(\\frac12\\right)=\\sqrt\\pi$:\n$$\\frac18\\Gamma\\left(1+\\frac12\\right)=\\frac18\\cdot\\frac12\\Gamma\\left(\\frac12\\right)=\\frac{\\sqrt\\pi}{16}.$$",
+     "rubric": [
+      "3p: the substitution $t=x^8$ with $dx=\\frac18t^{-7/8}dt$ and the new limits",
+      "4p: the integral equals $\\frac18\\Gamma\\left(\\frac32\\right)$",
+      "3p: $\\Gamma\\left(\\frac32\\right)=\\frac{\\sqrt\\pi}{2}$ and the result $\\frac{\\sqrt\\pi}{16}$"
+     ],
+     "refs": [
+      "c11 p28",
+      "c11 p29"
+     ]
+    },
+    {
+     "id": "4b",
+     "points": 10,
+     "q": "Using, if necessary, the functions $\\Gamma$ and $B$, determine: $$\\frac{1}{3^{16}}\\int_0^{27}\\frac{x^3}{\\sqrt[3]{27-x}}\\,dx.$$",
+     "answer": "Substitution: $x=27t$, $dx=27\\,dt$; $x=0\\Rightarrow t=0$; $x\\to27\\Rightarrow t\\to1$. We have $\\sqrt[3]{27-27t}=3(1-t)^{\\frac13}$.\n$$\\int_0^{27}\\frac{x^3}{\\sqrt[3]{27-x}}\\,dx=\\int_0^1\\frac{27^3t^3}{3(1-t)^{\\frac13}}\\cdot27\\,dt=\\frac{27^4}{3}\\int_0^1t^3(1-t)^{-\\frac13}\\,dt=3^{11}\\int_0^1t^{4-1}(1-t)^{\\frac23-1}\\,dt=3^{11}B\\left(4,\\frac23\\right).$$\nBy $B(x,y)=\\frac{\\Gamma(x)\\Gamma(y)}{\\Gamma(x+y)}$, $\\Gamma(4)=3!=6$ and $\\Gamma(1+x)=x\\Gamma(x)$ applied four times:\n$$\\Gamma\\left(4+\\frac23\\right)=\\Gamma\\left(\\frac{14}{3}\\right)=\\frac{11}{3}\\cdot\\frac83\\cdot\\frac53\\cdot\\frac23\\,\\Gamma\\left(\\frac23\\right)=\\frac{880}{81}\\Gamma\\left(\\frac23\\right),$$\n$$B\\left(4,\\frac23\\right)=\\frac{6\\,\\Gamma\\left(\\frac23\\right)}{\\frac{880}{81}\\Gamma\\left(\\frac23\\right)}=\\frac{486}{880}=\\frac{243}{440}=\\frac{3^5}{440}.$$\nTherefore\n$$\\frac{1}{3^{16}}\\int_0^{27}\\frac{x^3}{\\sqrt[3]{27-x}}\\,dx=\\frac{1}{3^{16}}\\cdot3^{11}\\cdot\\frac{3^5}{440}=\\frac{1}{440}.$$",
+     "rubric": [
+      "3p: the substitution $x=27t$, with the limits $0$ and $1$",
+      "3p: the integral equals $3^{11}B\\left(4,\\frac23\\right)$",
+      "3p: $B\\left(4,\\frac23\\right)=\\frac{\\Gamma(4)\\Gamma(2/3)}{\\Gamma(14/3)}=\\frac{243}{440}$",
+      "1p: the result $\\frac{1}{440}$"
+     ],
+     "refs": [
+      "c11 p28",
+      "c11 p29"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "title": "Double integral",
+   "points": 20,
+   "parts": [
+    {
+     "id": "5",
+     "points": 20,
+     "q": "Calculate $$\\iint_Axy^2\\,dx\\,dy,$$ where $A=\\{(x,y)\\in\\mathbb{R}^2\\mid1\\le x^2+y^2\\le9,\\ y\\ge x\\}$.",
+     "note": "Polar coordinates (change of variables) are not in Course 12 or Seminars 11 and 12; the references are for Fubini's theorem. The formula is explained in the answer.",
+     "answer": "$A$ is half of the ring between the circles of radius $1$ and $3$, the half above the line $y=x$. $A$ is compact and Jordan measurable, and $f:A\\to\\mathbb{R}$, $f(x,y)=xy^2$, is continuous, so $f$ is integrable on $A$.\n**Polar coordinates:** $x=r\\cos\\theta$, $y=r\\sin\\theta$, with $r\\ge0$ and $\\theta$ in an interval of length $2\\pi$. The Jacobian determinant is\n$$\\frac{D(x,y)}{D(r,\\theta)}=\\begin{vmatrix}\\cos\\theta&-r\\sin\\theta\\\\\\sin\\theta&r\\cos\\theta\\end{vmatrix}=r(\\cos^2\\theta+\\sin^2\\theta)=r,\\quad\\text{so }dx\\,dy=r\\,dr\\,d\\theta.$$\nThe conditions become: $1\\le x^2+y^2\\le9\\iff1\\le r^2\\le9\\iff r\\in[1,3]$; $y\\ge x\\iff\\sin\\theta\\ge\\cos\\theta\\iff\\theta\\in\\left[\\frac{\\pi}{4},\\frac{5\\pi}{4}\\right]$ (we take $\\theta\\in[0,2\\pi)$).\nSo the new domain is the rectangle $[1,3]\\times\\left[\\frac{\\pi}{4},\\frac{5\\pi}{4}\\right]$ and, by the change of variables theorem and Fubini's theorem,\n$$\\iint_Axy^2\\,dx\\,dy=\\int_{\\frac{\\pi}{4}}^{\\frac{5\\pi}{4}}\\left(\\int_1^3r\\cos\\theta\\cdot r^2\\sin^2\\theta\\cdot r\\,dr\\right)d\\theta=\\int_1^3r^4\\,dr\\cdot\\int_{\\frac{\\pi}{4}}^{\\frac{5\\pi}{4}}\\sin^2\\theta\\cos\\theta\\,d\\theta.$$\n$$\\int_1^3r^4\\,dr=\\left.\\frac{r^5}{5}\\right|_1^3=\\frac{243-1}{5}=\\frac{242}{5},$$\n$$\\int_{\\frac{\\pi}{4}}^{\\frac{5\\pi}{4}}\\sin^2\\theta\\,(\\sin\\theta)'\\,d\\theta=\\left.\\frac{\\sin^3\\theta}{3}\\right|_{\\frac{\\pi}{4}}^{\\frac{5\\pi}{4}}=\\frac13\\left(\\left(-\\frac{\\sqrt2}{2}\\right)^3-\\left(\\frac{\\sqrt2}{2}\\right)^3\\right)=\\frac13\\left(-\\frac{\\sqrt2}{4}-\\frac{\\sqrt2}{4}\\right)=-\\frac{\\sqrt2}{6}.$$\n$$\\iint_Axy^2\\,dx\\,dy=\\frac{242}{5}\\cdot\\left(-\\frac{\\sqrt2}{6}\\right)=-\\frac{121\\sqrt2}{15}.$$",
+     "rubric": [
+      "4p: polar coordinates with the Jacobian, $dx\\,dy=r\\,dr\\,d\\theta$",
+      "5p: the new domain: $r\\in[1,3]$, $\\theta\\in[\\frac{\\pi}{4},\\frac{5\\pi}{4}]$",
+      "4p: the integral becomes $\\int_1^3r^4\\,dr\\cdot\\int\\sin^2\\theta\\cos\\theta\\,d\\theta$",
+      "4p: $\\frac{242}{5}$ and $-\\frac{\\sqrt2}{6}$",
+      "3p: the final result $-\\frac{121\\sqrt2}{15}$"
+     ],
+     "refs": [
+      "c12 p15",
+      "c12 p18",
+      "c12 p19"
+     ]
+    }
+   ]
+  }
+ ]
+}
