@@ -264,7 +264,7 @@ function home() {
 
     <div class="duo">
       <a class="feature" href="#/drills"><h3>Practice exercises</h3><p>Exercises for every course and seminar, from easy to hard, with hints that unlock one at a time and a full worked solution. The ones solved in the seminars are marked.</p><span>Start practising →</span></a>
-      <a class="feature" href="exams.html"><h3>Practice tests</h3><p>Written papers in the style of the course: write your solutions and Claude grades them on your laptop, with corrections and what to revise.</p><span>Practice tests →</span></a>
+      <a class="feature" href="exams.html"><h3>Practice tests</h3><p>Written papers in the style of the course: write your solutions, then check them against the model solutions and rubrics.</p><span>Practice tests →</span></a>
     </div>
 
     <h2 class="sec">Course notes</h2>
