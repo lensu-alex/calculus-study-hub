@@ -2,7 +2,7 @@
 
 **2026-12-25 (Teams materials):** the professor's own files from Teams (Class Materials) are in: exam model with official solutions + the four 2026 papers
 (`exams/bank/sfetcu-*`, field `prof`), 10 new exams like them (`model-01..10`, field `style`), exercise lists 1-5 as 105 practice exercises (`data/drills-15/16.js`,
-field `from`), Course 12 (Jordan measure, multiple integrals, Fubini), Seminars 11 and 12. exams.html shows these first. Documents with `"typed": true` in
+field `from`; own section `#/lists`, "Exercise lists" in the menu, not mixed into `#/drills`), Course 12 (Jordan measure, multiple integrals, Fubini), Seminars 11 and 12. exams.html shows these first. Documents with `"typed": true` in
 tools/docs.json have no scans on the site on purpose (the originals are behind the university login; local copies in `pdfs/`); drawings are `figs/*.svg` (`@fig` in decks).
 Polar coordinates (needed in the February 2026 paper) are not in the notes yet; the exam answers explain them. Not added: group 152's Seminar 13.
 

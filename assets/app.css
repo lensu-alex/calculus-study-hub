@@ -465,3 +465,5 @@ details.written p { margin-top: 8px; color: var(--muted); }
 .sfig { margin: 14px auto; text-align: center; } .sfig img { max-width: min(100%, 460px); height: auto; background: #fff; border-radius: 8px; padding: 8px; }
 .stage .sfig img { width: 460px; aspect-ratio: auto; margin: 0 auto; }
 .results .res > div { min-width: 0; overflow: hidden; }
+@media (min-width: 901px) { .stats.five { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+@media (min-width: 901px) and (max-width: 1240px) { .brand small, .brand span:not([class]) { display: none; } .nav a { padding: 7px 8px; font-size: 14px; } }
