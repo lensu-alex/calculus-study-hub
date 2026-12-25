@@ -6,7 +6,7 @@ field `from`), Course 12 (Jordan measure, multiple integrals, Fubini), Seminars 
 tools/docs.json have no scans on the site on purpose (the originals are behind the university login; local copies in `pdfs/`); drawings are `figs/*.svg` (`@fig` in decks).
 Polar coordinates (needed in the February 2026 paper) are not in the notes yet; the exam answers explain them. Not added: group 152's Seminar 13.
 
-**2026-12-25 (evening):** one Desktop shortcut, "Study Hubs", opens the front page with all hubs at http://localhost:8640 and Claude corrects exams in each of them (server: `../lensu-alex.github.io/local/`, shortcut: `sh ../lensu-alex.github.io/local/make-shortcut.sh`, once per laptop). `exams/start.sh` now opens that server; the per-hub shortcut and script are gone. This hub's `exams/server.py` still does its own grading logic. Every page links back to "All subjects".
+**2026-12-25 (evening):** one Desktop shortcut, "Exam Prep", opens the front page with all hubs at http://localhost:8640 and Claude corrects exams in each of them (server: `../lensu-alex.github.io/local/`, shortcut: `sh ../lensu-alex.github.io/local/make-shortcut.sh`, once per laptop). `exams/start.sh` now opens that server; the per-hub shortcut and script are gone. This hub's `exams/server.py` still does its own grading logic. Every page links back to "All subjects".
 
 **2026-12-25:** the public exam page is self-check only (model answers and rubrics, no mention of Claude). Claude grading works when the page is opened through the local server / Desktop shortcut.
 
